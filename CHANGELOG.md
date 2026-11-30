@@ -19,6 +19,26 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Added
+
+- ADR-022 (Accepted 30 November 2026): worker dan jadwal (cron) per project.
+  Worker adalah container tambahan dari image yang sama dengan `web`, dengan
+  perintah, replika, dan resource sendiri, tanpa route, dihitung ke kuota
+  container, dan ikut tidur bersama project. Jadwal disimpan di API,
+  dijalankan sebagai container sekali jalan dari image yang live (command
+  Agent `RunJob`), paling banyak sekali per slot, tanpa tumpang tindih,
+  dengan batas waktu, riwayat, dan pemberitahuan gagal. ADR ini memuat
+  hitungan kapasitas node production, field profil batas baru, dan kuota
+  bawaan opsi A (1 container worker, 2 jadwal aktif, jarak minimal 15 menit,
+  1 run bersamaan per workspace). Statusnya Accepted karena worker dan
+  jadwal sudah berjalan di `sakala.dev` sejak 30 November 2026.
+
+### Changed
+
+- Roadmap Horizon G dan fase 9: worker dan cron per project tersedia di
+  `sakala.dev` sejak 30 November 2026; Redis atau Valkey terkelola dan custom
+  domain belum.
+
 ## [0.3.14] - 2026-11-30
 
 ### Changed
