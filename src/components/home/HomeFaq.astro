@@ -2,7 +2,7 @@
 import Chapter from "../landing/Chapter.astro";
 import HomeIcon from "./HomeIcon.astro";
 import { localizePath, type Lang } from "../../i18n";
-import type { HomeCopy } from "../../i18n/home-id";
+import type { HomeCopy } from "../../i18n/home";
 
 interface Props {
   c: HomeCopy["faq"];
@@ -15,7 +15,7 @@ const { c, lang } = Astro.props;
 <!-- Keberatan yang paling sering, dijawab jujur sebelum orang mendaftar.
      Memakai <details> bawaan browser: bisa dibuka dengan keyboard, terbaca
      pembaca layar, dan berfungsi tanpa JavaScript. -->
-<Chapter size="compact" tone="soft" labelledby="faq-title">
+<Chapter tone="soft" labelledby="faq-title">
   <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-14">
     <h2
       id="faq-title"

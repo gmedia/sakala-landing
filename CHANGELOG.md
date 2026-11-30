@@ -19,6 +19,35 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Changed
+
+- Beranda bahasa Inggris (`/en/`) memakai susunan v5 yang sama dengan
+  beranda Indonesia: h1 "From your laptop to a link anyone can open.",
+  putaran deployment di hero dengan aliran di kisinya, tiga langkah, diagram
+  satu proyek, kartu "Deployment failed", fakta keterbukaan dengan "Recently
+  shipped" dari koleksi changelog Inggris, FAQ "Before you sign up", dan
+  penutup. Komponen dan geraknya dipakai bersama; salinannya ditulis natif di
+  `src/i18n/home-en.ts`. Tangkapan Console tetap tangkapan asli berbahasa
+  Indonesia, dan keterangan serta teks alt-nya mengatakan begitu. Tinggi
+  halaman desktop turun dari sekitar 9.250 px menjadi sekitar 6.300 px.
+- Halaman Produk (Inggris): label pilar Connect, Build, Run, Explore, Learn,
+  tangkapan Console asli menggantikan kartu rancangan berlabel "Not a
+  screenshot", status per 30 November 2026, dan bucket berlabel pilot mulai
+  7 Desember.
+- Halaman Filosofi (Inggris) memuat tiga kalimat yang dulu menjadi judul bab
+  beranda Inggris.
+- Deskripsi meta beranda Inggris menyebut GitHub, alamat `*.sakala.app`, dan
+  pilot terbuka.
+
+### Removed
+
+- Enam bab beranda v4 (`Chapter*` selain `Chapter.astro`), artefak yang
+  hanya dipakai bab itu (`PossibilityArtifact`, `ThresholdArtifact`,
+  `AnalysisArtifact`, `DeploymentArtifact`, `LineageArtifact`,
+  `ProjectCardsArtifact`), skrip `becoming.ts` yang dulu dimuat di setiap
+  halaman, CSS yang hanya melayani bab itu, dan salinan beranda v4 di
+  `id.ts` dan `en.ts`.
+
 ## [0.3.17] - 2026-11-30
 
 ### Added

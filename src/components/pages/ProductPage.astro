@@ -1,7 +1,5 @@
 ---
-import ArtifactFigure from "../artifact/ArtifactFigure.astro";
 import ConsoleShot from "../artifact/ConsoleShot.astro";
-import ProjectCardsArtifact from "../artifact/ProjectCardsArtifact.astro";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
 import PageHeader from "../ui/PageHeader.astro";
@@ -9,7 +7,6 @@ import StatusPill from "../ui/StatusPill.astro";
 import LandingLayout from "../../layouts/LandingLayout.astro";
 import { localizePath, useTranslations, type Lang } from "../../i18n";
 import type { Dictionary } from "../../i18n/id";
-import { homeId } from "../../i18n/home-id";
 import ringkasan from "../../assets/console/ringkasan-desktop.png";
 
 interface Props {
@@ -83,10 +80,9 @@ const breadcrumbs = [
     </Container>
   </section>
 
-  <!-- Versi Indonesia memakai tangkapan Console asli, sama dengan hero
-       beranda, sehingga label "rancangan, bukan tangkapan layar" tidak
-       diperlukan lagi. Versi Inggris masih memakai kartu rancangan berlabel
-       sampai halamannya diperbarui. -->
+  <!-- Tangkapan Console asli, sama dengan hero beranda, sehingga label
+       "rancangan, bukan tangkapan layar" tidak diperlukan lagi. Console baru
+       berbahasa Indonesia; keterangan versi Inggris mengatakannya. -->
   <section class="border-b border-border py-20 sm:py-24">
     <Container>
       <div class="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-16">
@@ -98,18 +94,12 @@ const breadcrumbs = [
             {p.cardsLead}
           </p>
         </div>
-        {lang === "id" ? (
-          <ConsoleShot
-            src={ringkasan}
-            alt={homeId.hero.shotAlt}
-            caption={p.cardsCaption}
-            maxWidth={640}
-          />
-        ) : (
-          <ArtifactFigure caption={p.cardsCaption} note={p.cardsNote}>
-            <ProjectCardsArtifact cards={p.cards} action={p.cardsAction} />
-          </ArtifactFigure>
-        )}
+        <ConsoleShot
+          src={ringkasan}
+          alt={t.home.hero.shotAlt}
+          caption={p.cardsCaption}
+          maxWidth={640}
+        />
       </div>
     </Container>
   </section>

@@ -1,17 +1,11 @@
 /**
  * Salinan beranda versi 5 (Bahasa Indonesia), keputusan maintainer
- * 30 November 2026. Lihat `docs/landing/HOME_V5_AMENDMENT.md`.
- *
- * Disimpan terpisah dari `id.ts` karena beranda bahasa Inggris masih memakai
- * susunan enam bab (`id.home` dan `en.home`). Begitu beranda Inggris ikut
- * disusun ulang, berkas ini menjadi `home.id` dan `home.en` di kamus utama,
- * dan komponen bab lama dihapus.
- *
- * Aturan salinannya: h1 dan judul bagian literal, satu kalimat per gagasan,
- * frasa tebal membawa arti. Status fitur sama dengan halaman Produk; fitur
- * yang masih pilot selalu berlabel pilot.
+ * 30 November 2026. Lihat `docs/landing/HOME_V5_AMENDMENT.md`; bentuknya di
+ * `home.ts`, padanan Inggrisnya di `home-en.ts`.
  */
-export const homeId = {
+import type { HomeCopy } from "./home";
+
+export const homeId: HomeCopy = {
   hero: {
     kicker: "Platform deployment open-source",
     title: "Project di laptop, sekarang bisa dibuka orang lain.",
@@ -271,6 +265,4 @@ export const homeId = {
     cta: "Daftar dan deploy",
     examples: "Lihat project contoh",
   },
-} as const;
-
-export type HomeCopy = typeof homeId;
+};

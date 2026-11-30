@@ -88,8 +88,10 @@ The homepage follows one conceptual project through its life.
 Amended 2026-11-30 (`docs/landing/HOME_V5_AMENDMENT.md`): the homepage h1
 and section headings are literal and name the product's work; the poetic
 lines live in the closing section and on the Philosophy page. The homepage
-shows real Console screenshots. The Indonesian homepage follows this now;
-the English homepage still uses the v4 chapters until it is rewritten.
+shows real Console screenshots. Both the Indonesian and the English
+homepage follow this (English since the same day, `src/i18n/home-en.ts`).
+The Console is Indonesian-only, so English captions and alt text say the
+screenshots are in Indonesian; never fake an English screenshot.
 
 ## Brand rules
 

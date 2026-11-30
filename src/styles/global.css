@@ -415,48 +415,6 @@ a {
   mask-image: linear-gradient(to bottom, black 30%, transparent 92%);
 }
 
-/* Cahaya lembut di belakang mark pada penyeberangan. Menandai pusat tanpa
-   menutupi apa pun; ditaruh sebagai elemen pertama supaya melukis di bawah. */
-.threshold-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(30rem, 90vw);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(204 251 241 / 12%), transparent 62%);
-  pointer-events: none;
-}
-
-/* Permukaan Ambang bergradasi dari canvas ke teal pekat pada tepi atasnya:
-   penyeberangan terlihat sebagai warna sebelum artefaknya dibaca. Gradien
-   hanya memakai nilai yang ada, dan selesai jauh sebelum baris teks pertama
-   (padding bab terkecil 7rem), sehingga teks selalu berdiri di atas deep. */
-.threshold-surface {
-  background: linear-gradient(
-      to bottom,
-      var(--color-canvas) 0,
-      var(--color-deep) 5rem
-    )
-    no-repeat var(--color-deep);
-}
-
-/* Langkah berurutan dalam satu proses. Digerbangi atribut yang sama dengan
-   `.becoming`, sehingga tanpa JavaScript seluruh langkah tetap terbaca. */
-[data-motion="on"] .sequence-step {
-  opacity: 0;
-  transform: translateY(0.5rem);
-  transition:
-    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-motion="on"] .sequence-step.is-present {
-  opacity: 1;
-  transform: none;
-}
-
 /* ---------- tahap deployment ----------
    Tahap tidak sekadar muncul; ia berubah keadaan. Keadaannya dihitung dari
    urutan: tahap yang sudah `is-present` selesai, tahap tepat sesudahnya
@@ -504,13 +462,6 @@ a {
 .stage-state-running,
 .stage-state-pending {
   display: none;
-}
-
-/* Tahap hanya memakai `.sequence-step` untuk urutan; ia tidak boleh ikut
-   memudar, karena keadaan menunggu pun harus terlihat. */
-[data-motion="on"] .stage.sequence-step {
-  opacity: 1;
-  transform: none;
 }
 
 /* Tanpa JavaScript tidak ada `data-motion`, dan semua tahap dianggap
@@ -595,28 +546,6 @@ html:not([data-motion="on"]) .stage .stage-state-done,
   color: inherit;
 }
 
-/* ---------- mark yang merakit diri ----------
-   Bentuk atas adalah source, bentuk bawah adalah wujud. Keduanya digambar
-   berurutan lewat stroke-dashoffset; tanpa gerak, mark utuh sejak awal. */
-.mark-assemble path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-[data-motion="on"] .mark-assemble .sequence-step {
-  opacity: 1;
-  transform: none;
-}
-
-[data-motion="on"] .mark-assemble .sequence-step path {
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-motion="on"] .mark-assemble .sequence-step.is-present path {
-  stroke-dashoffset: 0;
-}
-
 /* ---------- artefak ---------- */
 
 .artifact {
@@ -653,38 +582,9 @@ html:not([data-motion="on"]) .stage .stage-state-done,
    Tidak ada yang bergerak kecuali sesuatu sedang menjadi.
    Hanya satu hal menjadi dalam satu waktu.
 
-   `.becoming` hanya dipakai artefak. Teks tampil statis: heading yang
-   memudar masuk tidak menjelaskan perubahan apa pun, dan hanya menunda
-   pembacaan. */
-
-/* Digerbangi atribut yang hanya dipasang skrip inline ketika JavaScript
-   berjalan dan pengguna tidak meminta pengurangan gerak. Tanpa JavaScript
-   atribut itu tidak pernah ada, sehingga konten tampil apa adanya dan tidak
-   pernah tersembunyi permanen. */
-[data-motion="on"] .becoming {
-  opacity: 0;
-  transform: translateY(0.75rem);
-  transition:
-    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-motion="on"] .becoming.is-present {
-  opacity: 1;
-  transform: none;
-}
-
-[data-motion="on"] .becoming-delay-1 {
-  transition-delay: 110ms;
-}
-
-[data-motion="on"] .becoming-delay-2 {
-  transition-delay: 220ms;
-}
-
-[data-motion="on"] .becoming-delay-3 {
-  transition-delay: 330ms;
-}
+   Penyembunyian awal selalu digerbangi `data-motion="on"`, yang hanya
+   dipasang skrip inline ketika JavaScript berjalan dan pengguna tidak
+   meminta pengurangan gerak. Tanpa atribut itu konten tampil apa adanya. */
 
 /* ---------- gerak terikat guliran (beranda v5) ----------
    Semuanya CSS scroll-driven animation: kemajuan mengikuti posisi gulir,
