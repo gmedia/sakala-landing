@@ -19,6 +19,8 @@ versinya di file ini.
 
 ## [Unreleased]
 
+## [0.3.17] - 2026-11-30
+
 ### Added
 
 - Beranda Bahasa Indonesia mendapat lapisan gerak. Di hero, satu deployment
@@ -668,7 +670,8 @@ sampai workflow release (#1 sampai #21).
   Source (#19).
 - Dependency diperbarui ke versi terbaru (#13).
 
-[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.16...HEAD
+[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.17...HEAD
+[0.3.17]: https://github.com/gmedia/sakala-landing/compare/v0.3.16...v0.3.17
 [0.3.16]: https://github.com/gmedia/sakala-landing/compare/v0.3.15...v0.3.16
 [0.3.15]: https://github.com/gmedia/sakala-landing/compare/v0.3.14...v0.3.15
 [0.3.14]: https://github.com/gmedia/sakala-landing/compare/v0.3.13...v0.3.14
