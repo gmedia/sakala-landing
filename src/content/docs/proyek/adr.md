@@ -1,6 +1,6 @@
 ---
 title: "Architecture Decision Records"
-description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, proposed managed object storage, worker processes and scheduled jobs, and proposed managed Valkey."
+description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, proposed managed object storage, worker processes and scheduled jobs, proposed managed Valkey, and proposed classes and assignments for Sakala Learn."
 track: proyek
 section: sistem
 order: 6
@@ -1842,3 +1842,188 @@ No dates; each step starts after the previous one.
    workers, and a schedule in `gmedia/sakala-examples`.
 6. Staging end to end, then a production pilot for one workspace after stage
    0 of the roadmap is closed and the privacy notice version is in force.
+
+## ADR-026 — Classes and Assignments for Sakala Learn
+
+**Status:** Proposed (drafted 2026-11-30 for stage 2 of the roadmap, building
+on ADR-025; the first pilot class, the seat profile, the class caps, and the
+privacy notice version await the maintainer; becomes Accepted when the first
+pilot class reaches the deadline of its first assignment in production)
+
+### Context
+
+Sakala Learn (ADR-012) teaches deployment, not course administration: a
+teacher creates a class, brings participants in, hands out assignments with a
+starting template and a deadline, and sees which applications are alive and
+why the others fail. Grades stay outside Sakala.
+
+Facts that shape the design (observed on 2026-11-30 unless marked):
+
+- **The workspace is the access boundary.** Every policy for projects,
+  managed databases, buckets, and Valkey stores reads the role in the owning
+  workspace. A `viewer` reads projects, deployments, and logs, never a secret
+  value or a credential, and changes nothing. A `member` changes and deploys
+  every project of the workspace.
+- **Owners receive problem emails** for every project of the workspace, and
+  only owners read database, bucket, and Valkey credentials.
+- **Team-only actions are guarded by workspace type.** Inviting, renaming,
+  deleting, and leaving refuse a personal workspace, and the per-user team
+  allowance counts only workspaces of type `team`.
+- **Limit profiles are per workspace** and record who attached them
+  (ADR-025). A build limit of 0 means no limit, not no builds.
+- **Deployments already queue.** A deploy command waits for a node without a
+  deadline; the agent runs one image build at a time by default and leaves
+  other commands pending.
+- **Deployment failures already have categories** (checkout, build, release,
+  start, health, route, timeout, resource, node, scheduling, unknown).
+- **Moving a project between workspaces does not exist yet.**
+- **Capacity.** The production runtime node has 2 vCPU and 3.9 GB of RAM,
+  shared with managed PostgreSQL, and was limited to 5 running containers in
+  November (to be checked on the server). PostgreSQL has 47 tenant
+  connections, of which pilots and campus verification may use up to 40.
+
+### Options considered
+
+Where participants' projects live:
+
+1. **One workspace per class, participants as members.** Simple to list, but
+   every participant could read and change every other participant's
+   projects, variables, and databases. Restricting that needs an "own
+   projects only" rule in every policy and every workspace-scoped list.
+2. **Participants' personal workspaces, with a per-project grant for
+   teachers.** Moving after the class is free, but class resources would
+   come from the personal quota, and teacher access would need a new
+   project-level grant.
+3. **One small workspace per participant per class** (a seat), created on
+   joining, with the participant as owner and teachers and mentors as
+   viewers.
+
+How the deployment requirement is checked:
+
+1. **Periodically or in bulk at the deadline.** Wakes every sleeping project
+   at the busiest hour.
+2. **Once after every successful deployment** of a linked project, when it
+   is running anyway.
+
+How participants join:
+
+1. **Invitation bound to the invited address** or to a verified campus
+   address. Many students sign in with a personal GitHub address, and
+   campus verification is capped.
+2. **A class link and per-row email invitations** that any account with a
+   verified email may accept, with the accepting account shown to the
+   teacher.
+
+### Decision
+
+Seat option 3, check option 2, join option 2.
+
+- **Hosts.** A class belongs to an ordinary team workspace whose limit
+  profile allows classes: `max_classrooms` (default 0 on hosted),
+  `max_classroom_participants`, the limit profile applied to each seat, and
+  two class-wide caps (`max_classroom_active_containers`,
+  `max_classroom_builds_per_hour`). Admins open hosts per pilot, like other
+  managed services. A host may link to an institution from ADR-025 for its
+  display name.
+- **Roles.** Teachers (host owners or members) manage the class; mentors
+  (any host member) read it; host members who are neither see only class
+  names and counts. Each class keeps at least one teacher.
+- **Seats.** Joining creates a workspace of a new type `class_seat` with the
+  class seat profile (source `classroom`). The participant is its owner;
+  every teacher and mentor is a viewer, kept in sync under a class row lock.
+  For seats, the workspace policy refuses member management, renaming,
+  deleting, and leaving, and the actions answer
+  `WORKSPACE_MANAGED_BY_CLASSROOM`, so a participant cannot remove a teacher
+  or invite anyone. Teachers reach projects, deployments, and logs through
+  the existing pages as viewers. Seats do not count toward the participant's
+  team allowance and are hidden from the teacher's workspace switcher.
+- **Joining.** A class link (hashed token, 14 days, replaceable) opens a
+  page that only shows the class; joining is a POST from a signed-in account
+  with a verified email, under the class row lock and the participant cap.
+  A CSV of name, email, and student number (comma or semicolon, UTF-8, up to
+  200 rows) is previewed and then imported; each valid row receives a fixed
+  text invitation valid for 14 days that any verified account may accept.
+  Duplicates in the file and against the roster are reported per row.
+  Expired invitations can be resent and are deleted 30 days after expiry.
+  LTI 1.3 stays a direction for stage 8; the roster keeps a `source` column
+  and the student number apart from the email for it.
+- **Assignments.** Title, plain-text description, optional GitHub template
+  (opened on GitHub's "use this template" page; Sakala creates no
+  repositories), a check path, a deadline, and whether late submissions are
+  accepted. The check is a GET to the project's own platform URL plus the
+  path, 2xx within 10 seconds, redirects not followed, body not read; it runs
+  after every successful deployment, and teachers may re-check running
+  projects. Submitting records the live deployment and commit. No grade,
+  score, or review comment is stored anywhere.
+- **Class summary.** Per assignment: not started, in progress, failed (by
+  deployment failure category), unhealthy (deployed, check failing), and
+  healthy, with the most common failure category; one view per participant
+  with repository, URL, submitted commit, last check, and deployments.
+- **Capacity.** Class-wide caps on running containers (counted under the
+  class row lock, with one written lock order) and builds per rolling hour.
+  No new build queue: the console shows the position of a pending deploy.
+- **End of class.** At `ends_at` every seat project sleeps, new deployments
+  and projects are refused, waking for review stays allowed, and
+  participants may move a project to their personal workspace if it fits
+  their personal quota, attached databases included. After `archive_days`
+  (default 30, 7 to 90) seats are deleted through the normal project and
+  resource deletion, and names, emails, and student numbers are cleared.
+  Reminders go out 7 days before the end and 14 and 3 days before deletion.
+- **Pilot metrics without grades.** At each deadline an aggregate snapshot
+  (counts only, no participant IDs) records how many applications were
+  healthy; teachers count technical questions themselves and answer a
+  three-question survey when the class ends.
+- **Flag.** `SAKALA_LEARN_ENABLED`, off by default.
+
+### Consequences
+
+- Access control reuses the workspace boundary; the new risks are the seat
+  guards and the staff sync, both covered by an authorization matrix test.
+- A class of 30 creates 30 workspaces; listings filter them by type.
+- On the current node a deadline is the bottleneck: one build at a time
+  gives 20 to 60 builds an hour, so 30 participants pushing three times in
+  the last hour wait 1.5 to 4.5 hours. The first production class is capped
+  at about 10 participants with fast-building templates, no per-participant
+  database, and seats that sleep after 10 idle minutes. Full-size classes
+  need more runtime capacity (stage 6), or, for GMEDIA's own internship
+  programme, the separate bare-metal instance once it exists.
+- Teachers read participants' logs, which may contain whatever an
+  application prints; the join page says what teachers can see.
+- Roster data, student numbers, and class retention need a new privacy
+  notice version before production.
+- Participants under 18 are out of scope until GMEDIA's legal review answers
+  how parental consent is collected for school programmes.
+
+### Open questions (owner: maintainer)
+
+- The first pilot class: which campus and course (proposed: the GMEDIA
+  internship cohort from UIN Saizu first, then one web programming course
+  taught by a lecturer who already knows Sakala, after capacity is added).
+- Seat profile for the pilot (proposed: 2 projects, 1 running container,
+  256 MB, 500 millicores, 4 builds an hour, sleep after 10 minutes, no
+  databases, Valkey, buckets, workers, schedules, or custom domains).
+- Class caps for the pilot (proposed: 10 participants, 3 running containers,
+  20 builds an hour).
+- Retention after the class ends (proposed: 30 days by default, 7 to 90).
+- Privacy notice version (proposed: a new version after the one for managed
+  Valkey, custom domains, and campus verification takes effect).
+- Minors and the controller of class data under the Indonesian data
+  protection law (owner: maintainer with GMEDIA legal).
+
+### Plan
+
+1. **API**, in slices behind the flag: classes, staff, and seats; class link,
+   CSV, and invitations; assignments, checks, and the summary; class caps
+   and queue position; end of class and moving projects; snapshots, survey,
+   account export, and admin views.
+2. **Console**, paired with each API slice: classes for teachers, roster and
+   import, the participant flow up to "submit", the summary and participant
+   view, end-of-class banners and moving, admin.
+3. **Landing**: guides for teachers and participants, and the privacy
+   notice.
+4. **Examples**: one assignment template with `/health` that builds in about
+   a minute.
+5. **Staging** with five test accounts and email written to the log:
+   isolation between seats, CSV edge cases, checks, class caps, an
+   accelerated end of class, moving a project, deletion; production after
+   the privacy notice takes effect, with one pilot class.
