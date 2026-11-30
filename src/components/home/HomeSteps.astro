@@ -29,11 +29,14 @@ const { c, lang } = Astro.props;
       >
         {c.title}
       </h2>
-      <ol class="m-0 mt-9 list-none space-y-7 p-0">
+      <ol class="steps-rail m-0 mt-9 list-none space-y-7 p-0">
         {c.items.map((step, index) => (
-          <li class="grid grid-cols-[2.25rem_1fr] gap-4">
+          <li
+            class="step relative grid grid-cols-[2.25rem_1fr] gap-4"
+            style={`--step: ${index}`}
+          >
             <span
-              class="grid size-9 place-items-center rounded-full border border-primary font-mono text-sm font-semibold text-primary-dark"
+              class="step-badge relative z-10 grid size-9 place-items-center rounded-full border border-primary bg-primary font-mono text-sm font-semibold text-white"
               aria-hidden="true"
             >
               {index + 1}
@@ -63,3 +66,68 @@ const { c, lang } = Astro.props;
     />
   </div>
 </Chapter>
+
+<style is:inline>
+  /* `is:inline`: gaya ini ikut di dalam HTML, tidak digabung ke berkas CSS
+     halaman. Kalau digabung, berkas itu melewati batas inline Astro dan
+     menjadi satu permintaan pemblokir render tambahan (LCP HP mundur
+     sekitar 0,3 detik di jaringan lambat). Konsekuensinya gaya ini tidak
+     di-scope, jadi nama kelasnya dibuat khas komponen ini. */
+  /* Rel di antara nomor langkah: Green Line yang sama dengan garis tahap
+     deployment. Tanpa gerak ia sudah terisi dan nomornya sudah menyala. */
+  .step:not(:last-child)::before,
+  .step:not(:last-child)::after {
+    position: absolute;
+    top: 2.25rem;
+    bottom: -1.75rem;
+    left: calc(1.125rem - 1px);
+    width: 2px;
+    content: "";
+  }
+
+  .step:not(:last-child)::before {
+    background: var(--color-border-strong);
+  }
+
+  .step:not(:last-child)::after {
+    transform-origin: top;
+    background: var(--color-primary);
+  }
+
+  /* Saat digulir, langkah menyala berurutan dan relnya terisi di antaranya.
+     Kemajuannya terikat posisi gulir daftar (CSS scroll-driven animation);
+     browser tanpa dukungan dan pengunjung yang meminta pengurangan gerak
+     melihat keadaan akhirnya. */
+  @supports (animation-timeline: view()) {
+    [data-motion="on"] .steps-rail {
+      view-timeline: --steps block;
+    }
+
+    [data-motion="on"] .step-badge {
+      animation: step-badge-on linear both;
+      animation-timeline: --steps;
+      animation-range: cover calc(20% + var(--step) * 10%) cover
+        calc(25% + var(--step) * 10%);
+    }
+
+    [data-motion="on"] .step:not(:last-child)::after {
+      animation: step-rail-fill linear both;
+      animation-timeline: --steps;
+      animation-range: cover calc(24% + var(--step) * 10%) cover
+        calc(31% + var(--step) * 10%);
+    }
+  }
+
+  @keyframes step-badge-on {
+    from {
+      background-color: var(--color-surface);
+      color: var(--color-primary-dark);
+    }
+  }
+
+  @keyframes step-rail-fill {
+    from {
+      transform: scaleY(0);
+    }
+  }
+</style>

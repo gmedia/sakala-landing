@@ -19,6 +19,41 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Added
+
+- Beranda Bahasa Indonesia mendapat lapisan gerak. Di hero, satu deployment
+  diputar dari repository sampai alamat Live, dengan tombol Jeda dan Putar
+  ulang; urutannya disalin dari satu deployment nyata di lingkungan uji dan
+  berlabel "diputar lebih cepat". Kartu "Deployment gagal" diputar sekali saat
+  terlihat. Tangkapan Console hero, nomor tiga langkah, diagram proyek, dan
+  mark penutup bergerak mengikuti guliran (CSS scroll-driven animation).
+  Tombol memberi umpan balik, jawaban FAQ membuka dengan halus, dan
+  perpindahan halaman memakai View Transitions bawaan browser.
+- Visual ekspresif di beranda Indonesia, sesuai amandemen `AGENTS.md`
+  ("Motion rules"): aliran cahaya di kisi hero yang masuk ke kartu deployment
+  lalu keluar ke tangkapan Console (Canvas 2D, layar lebar saja, mengikuti
+  tombol Jeda), cahaya di tepi kartu deployment, sorotan kursor pada elemen
+  yang bisa diklik, tiga permintaan di diagram proyek, dan bagian "Kalau
+  gagal" yang masuk sebagai panel yang melebar. Tanpa JavaScript atau dengan
+  `prefers-reduced-motion` tidak ada canvas; latarnya jejak statis.
+- Dependency `motion` 14.14.0 (MIT) untuk dua urutan di atas, dipakai lewat
+  `motion/mini`. Alasan dan ukurannya di `docs/PROJECT_LANDING_BUILD.md`.
+
+### Changed
+
+- Susunan hero beranda Indonesia menjadi dua kolom di layar lebar: judul di
+  kiri, putaran deployment di kanan, tangkapan Console di bawahnya. h1,
+  salinan, dan urutan bagian tidak berubah.
+- Nomor tiga langkah kini lencana berisi warna (sebelumnya garis luar).
+- Baris fakta di "Kodenya terbuka" kini bisa diklik seluruhnya, dan tangkapan
+  Console hero berbingkai teal.
+
+### Fixed
+
+- Tanda silang pada tahap yang gagal tidak lagi hilang ketika gerak aktif
+  (kartu "Deployment gagal" di beranda Indonesia dan Inggris).
+- Tanda "+" pada FAQ beranda kini tepat di tengah lingkarannya.
+
 ## [0.3.16] - 2026-11-30
 
 ### Changed

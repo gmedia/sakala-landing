@@ -52,7 +52,10 @@ const linkClass =
         {c.facts.map((fact) => {
           const target = factHref(fact.href);
           return (
-            <div class="grid gap-1 bg-surface px-5 py-3.5 sm:grid-cols-[10.5rem_1fr] sm:items-center">
+            <div
+              class="relative grid gap-1 bg-surface px-5 py-3.5 sm:grid-cols-[10.5rem_1fr] sm:items-center"
+              data-spot
+            >
               <dt class="flex items-center gap-3">
                 <HomeIcon name={fact.icon} class="text-primary" />
                 <span class="artifact-label text-muted-2">{fact.label}</span>
@@ -64,7 +67,7 @@ const linkClass =
                   rel={target.external ? "noreferrer" : undefined}
                   data-astro-prefetch={target.external ? undefined : "hover"}
                   class:list={[
-                    "inline-flex min-h-6 items-center font-medium",
+                    "fact-link inline-flex min-h-6 items-center font-medium",
                     linkClass,
                   ]}
                 >
@@ -90,7 +93,8 @@ const linkClass =
             <a
               href={`${changelogPath}#${changelogAnchor(entry)}`}
               data-astro-prefetch="hover"
-              class="group block py-4"
+              data-spot
+              class="group -mx-3 block rounded-lg px-3 py-4"
             >
               <time
                 class="block font-mono text-xs text-muted-2"
@@ -123,3 +127,12 @@ const linkClass =
     </div>
   </div>
 </Chapter>
+
+<style>
+  /* Seluruh baris fakta bisa diklik, bukan hanya teks tautannya. */
+  .fact-link::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+</style>

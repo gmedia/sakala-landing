@@ -24,6 +24,41 @@ export const homeId = {
       "Tangkapan layar Console Sakala, tab Ringkasan proyek katalog-buku: status Live, alamat katalog-buku.staging.sakala.app, repository gmedia/sakala-examples di branch main dan port 3000, tombol Redeploy, lalu diagram alur pengunjung dari Alamat lewat Sakala Edge dan Node ke Aplikasi yang Live dengan satu replika.",
     shotCaption:
       "Ringkasan proyek di Console. Tangkapan dari lingkungan uji, jadi alamatnya memakai staging.sakala.app.",
+    /* Putaran deployment di samping judul. Nama tahap, lamanya, dan baris
+       log disalin dari satu deployment nyata di lingkungan uji (tangkapan
+       di bagian tiga langkah); hanya alamatnya yang data contoh. Animasinya
+       memutar urutan itu lebih cepat, dan keterangannya mengatakan begitu. */
+    run: {
+      label: "Contoh satu deployment, dari repository sampai alamat",
+      repo: "gmedia/sakala-examples",
+      branch: "main",
+      stages: [
+        { name: "Menyalin repository", took: "3 detik" },
+        { name: "Menganalisis proyek", took: "12 detik" },
+        { name: "Build proyek", took: "38 detik" },
+        { name: "Deploy proyek", took: "7 detik" },
+        { name: "Mengecek aplikasi", took: "4 detik" },
+        { name: "Menyiapkan routing", took: "9 detik" },
+      ],
+      statePending: "menunggu",
+      stateRunning: "berjalan",
+      stateDone: "berhasil",
+      logLabel: "Log",
+      logs: [
+        "[railpack-build] #25 DONE 2.3s",
+        "[runtime] > node src/server.js",
+        "[runtime] Listening on port 3000",
+        "Deployment succeeded.",
+      ],
+      live: "Live",
+      url: "katalog-buku.sakala.app",
+      total: "Selesai dalam 1 menit 13 detik",
+      caption:
+        "Urutan dari satu deployment di lingkungan uji, diputar lebih cepat. Alamatnya data contoh.",
+      pause: "Jeda",
+      resume: "Lanjutkan",
+      replay: "Putar ulang",
+    },
   },
 
   steps: {
