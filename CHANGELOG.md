@@ -21,6 +21,17 @@ versinya di file ini.
 
 ### Added
 
+- ADR-022 (Accepted 30 November 2026): worker dan jadwal (cron) per project.
+  Worker adalah container tambahan dari image yang sama dengan `web`, dengan
+  perintah, replika, dan resource sendiri, tanpa route, dihitung ke kuota
+  container, dan ikut tidur bersama project. Jadwal disimpan di API,
+  dijalankan sebagai container sekali jalan dari image yang live (command
+  Agent `RunJob`), paling banyak sekali per slot, tanpa tumpang tindih,
+  dengan batas waktu, riwayat, dan pemberitahuan gagal. ADR ini memuat
+  hitungan kapasitas node production, field profil batas baru, dan kuota
+  bawaan opsi A (1 container worker, 2 jadwal aktif, jarak minimal 15 menit,
+  1 run bersamaan per workspace). Statusnya Accepted karena worker dan
+  jadwal sudah berjalan di `sakala.dev` sejak 30 November 2026.
 - ADR-023 (Proposed): Valkey terkelola untuk project. Setiap Valkey milik
   workspace dan berjalan di container sendiri di bawah gVisor, di network
   internal dengan alamat tetap yang diikuti semua container project yang
@@ -29,9 +40,30 @@ versinya di file ini.
   persisten untuk antrean dan sesi (AOF, `noeviction`, backup malam).
   `REDIS_URL`, `REDIS_HOST`, `REDIS_PORT`, dan `REDIS_PASSWORD` disuntik saat
   deploy; kuota `max_valkeys` dan `max_valkey_memory_mb` default 0. ADR ini
-  memuat hitungan kapasitas node production dan pertanyaan terbuka untuk
-  maintainer (kuota gratis, versi pemberitahuan privasi, anggaran memori
-  node). Roadmap menautkannya.
+  memuat hitungan kapasitas node production dan keputusan maintainer per
+  24 November 2026: kuota bawaan 0 dengan pilot per profil batas, versi
+  pemberitahuan privasi tersendiri sebelum dibuka di `sakala.dev`, dan
+  anggaran memori node 384 MB. Statusnya tetap Proposed sampai Valkey
+  pertama melayani project di production. Roadmap menautkannya.
+
+### Changed
+
+- Roadmap Horizon G dan fase 9: worker dan cron per project tersedia di
+  `sakala.dev` sejak 30 November 2026; Redis atau Valkey terkelola dan custom
+  domain belum.
+
+## [0.3.14] - 2026-11-30
+
+### Changed
+
+- Pemberitahuan Privasi `privasi-v3`, berlaku 7 Desember 2026 dan diumumkan
+  30 November 2026: bagian baru **Bucket terkelola**
+  (isi bucket sebagai data pengguna dan data pengguna aplikasinya, disimpan
+  di server Sakala, secret key yang hanya dibuka pemilik dan admin dan
+  dicatat, penghapusan seperti database), backup isi bucket sekitar 14 hari,
+  dan bucket saat proyek atau akun dihapus. `privasi-v2` berlaku 30 November
+  sampai 6 Desember 2026.
+- Astro 7.4.13 dan `@astrojs/sitemap` 3.7.6 (#100).
 
 ## [0.3.13] - 2026-11-24
 
@@ -546,7 +578,8 @@ sampai workflow release (#1 sampai #21).
   Source (#19).
 - Dependency diperbarui ke versi terbaru (#13).
 
-[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.13...HEAD
+[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.14...HEAD
+[0.3.14]: https://github.com/gmedia/sakala-landing/compare/v0.3.13...v0.3.14
 [0.3.13]: https://github.com/gmedia/sakala-landing/compare/v0.3.12...v0.3.13
 [0.3.12]: https://github.com/gmedia/sakala-landing/compare/v0.3.11...v0.3.12
 [0.3.11]: https://github.com/gmedia/sakala-landing/compare/v0.3.10...v0.3.11
