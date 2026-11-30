@@ -29,7 +29,9 @@ versinya di file ini.
   dan admin dan dicatat, penghapusan seperti database) dan **Custom domain**
   (data yang disimpan, pemeriksaan DNS setiap 6 jam, nonaktif setelah 72 jam,
   Let's Encrypt sebagai pihak lain di Amerika Serikat, log Certificate
-  Transparency yang publik). Tabel data kini menyebut proses worker, jadwal,
+  Transparency yang publik). Bagian baru **Verifikasi email kampus** (ADR-025, sesuai desain, belum dibangun:
+  alamat kampus terpisah, kode 6 digit, 12 bulan + tenggang 30 hari, database
+  dikunci tanpa dihapus). Tabel data kini menyebut proses worker, jadwal,
   dan riwayat run jadwal. `privasi-v3` berlaku 7 Desember sampai
   [SEHARI SEBELUMNYA].
 

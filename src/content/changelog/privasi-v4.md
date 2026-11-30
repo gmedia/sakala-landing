@@ -3,7 +3,7 @@
 # 14 Desember 2026), dan publishedAt adalah hari pengumuman (usulan
 # 7 Desember 2026, setelah privasi-v3 berlaku).
 title: Pemberitahuan Privasi versi 4 berlaku [TANGGAL BERLAKU]
-description: Versi baru Pemberitahuan Privasi menjelaskan Valkey terkelola dan custom domain. Mulai berlaku [TANGGAL BERLAKU].
+description: Versi baru Pemberitahuan Privasi menjelaskan Valkey terkelola, custom domain, dan verifikasi email kampus. Mulai berlaku [TANGGAL BERLAKU].
 publishedAt: 2026-12-07
 lang: id
 ---
@@ -33,6 +33,7 @@ Yang berubah:
 - DNS custom domain diperiksa ulang setiap 6 jam. Domain yang pemeriksaannya
   terus gagal selama 72 jam dinonaktifkan dengan pemberitahuan email, tidak
   dihapus.
+- Ada bagian baru tentang verifikasi email kampus .ac.id, yang memberi workspace pribadimu satu database kecil. Alamat email kampus disimpan terpisah dari email akun, dibuktikan dengan kode 6 digit, dan dikosongkan saat verifikasinya berakhir. Verifikasi berlaku 12 bulan, dan setelah masa tenggang 30 hari database-nya dikunci, tidak dihapus.
 - Tabel data kini menyebut proses worker, jadwal, dan riwayat run jadwal:
   perintah yang kamu tulis, 100 run terbaru per jadwal, dan jadwal yang
   langsung dihapus saat proyeknya dihapus.
