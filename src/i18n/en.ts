@@ -447,6 +447,10 @@ export const en: Dictionary = {
             label: "managed S3 buckets, a limited pilot being prepared",
             status: "building",
           },
+          {
+            label: "workers and schedules (cron) per project",
+            status: "available",
+          },
           { label: "custom domains", status: "next" },
         ],
       },
@@ -566,7 +570,7 @@ export const en: Dictionary = {
         label: "Horizon G and D",
         name: "App services",
         status: "next",
-        text: "Workers and cron per project, managed Redis or Valkey, and custom domains. Apps that are more than a simple site need queues, a cache, schedules, and their own domain, so this comes before Learn.",
+        text: "Workers and cron per project (available since 30 November 2026), managed Redis or Valkey, and custom domains. Apps that are more than a simple site need queues, a cache, schedules, and their own domain, so this comes before Learn.",
       },
       {
         label: "Horizon B",
