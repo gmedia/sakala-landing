@@ -1,6 +1,6 @@
 ---
 title: "Architecture Decision Records"
-description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, proposed managed object storage, and proposed worker processes and scheduled jobs."
+description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, proposed managed object storage, and worker processes and scheduled jobs."
 track: proyek
 section: sistem
 order: 6
@@ -1182,9 +1182,13 @@ bucket contents, a backup restore drill, and the pilot runbook.
 
 ## ADR-022 — Worker Processes and Scheduled Jobs for Projects
 
-**Status:** Proposed (drafted 2026-11-24 for stage 1 of the roadmap; whether
-workers and schedules belong to the free quota is still open; becomes
-Accepted when a project runs a worker and a schedule in production)
+**Status:** Accepted (30 November 2026). Workers and schedules were turned
+on for `sakala.dev` on 30 November 2026 at 08:06 WIB with the option A
+defaults. A test project on a demo account then ran a worker with its own
+logs and schedules that succeeded, failed, timed out, and were cancelled,
+and the quota refused an interval under 15 minutes and a third enabled
+schedule. Drafted 2026-11-24 for stage 1 of the roadmap, which named this
+as the condition for Accepted.
 
 ### Context
 
@@ -1539,3 +1543,18 @@ No dates; each step starts after the previous one.
    `gmedia/sakala-examples`.
 5. Staging, with memory measured per process to replace the estimates above,
    then production after stage 0 of the roadmap is closed.
+
+### Update 30 November 2026: in production
+
+Steps 1, 2, 3, and 5 of the plan are done, and the guide and the Laravel
+example of step 4 are published alongside this update. Workers and schedules
+run on staging since 24 November 2026 and on `sakala.dev` since 30 November
+2026, with the option A defaults above. The build differs from the text
+above in three small ways, recorded in the Agent contract:
+
+- Old web replicas keep their 10-second stop grace; only workers get
+  `SAKALA_WORKER_STOP_GRACE_SECONDS`.
+- Log lines carry `process` only for workers and jobs. Web lines carry no
+  `process`, as before workers existed.
+- `StopProject` also cancels the project's running jobs on that node, with
+  `runtime_cancelled`.
