@@ -19,6 +19,20 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Changed
+
+- Pemberitahuan Privasi `privasi-v4`, DRAF, tanggal belum diputuskan (usulan:
+  diumumkan 7 Desember 2026, berlaku 14 Desember 2026): bagian baru **Valkey
+  terkelola** (isi Valkey sebagai data pengguna dan data pengguna aplikasinya,
+  mode cache tanpa backup dan mode persisten dengan AOF dan backup sekitar 14
+  hari, tidak bisa dijangkau dari internet, password yang hanya dibuka pemilik
+  dan admin dan dicatat, penghapusan seperti database) dan **Custom domain**
+  (data yang disimpan, pemeriksaan DNS setiap 6 jam, nonaktif setelah 72 jam,
+  Let's Encrypt sebagai pihak lain di Amerika Serikat, log Certificate
+  Transparency yang publik). Tabel data kini menyebut proses worker, jadwal,
+  dan riwayat run jadwal. `privasi-v3` berlaku 7 Desember sampai
+  [SEHARI SEBELUMNYA].
+
 ## [0.3.14] - 2026-11-30
 
 ### Changed
