@@ -19,6 +19,18 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Added
+
+- ADR-025 (Proposed): verifikasi email kampus untuk workspace pribadi.
+  Pengguna membuktikan alamat `.ac.id` dengan kode 6 digit yang diketik di
+  Console, lalu workspace pribadinya mendapat profil batas "Kampus
+  terverifikasi" (usulan: satu database 256 MB). Satu alamat hanya untuk satu
+  akun, profil yang dipasang admin selalu menang, dan workspace tim tidak
+  tersentuh. Verifikasi berlaku 12 bulan dengan masa tenggang 30 hari;
+  setelah itu database dikunci, tidak dihapus. ADR ini memuat pertanyaan
+  terbuka untuk maintainer (isi profil, batas jumlah akun, cara pembuktian,
+  masa tenggang, versi pemberitahuan privasi). Roadmap menautkannya.
+
 ## [0.3.14] - 2026-11-30
 
 ### Changed

@@ -1,6 +1,6 @@
 ---
 title: "Architecture Decision Records"
-description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, and proposed managed object storage."
+description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, proposed managed object storage, and proposed campus email verification for personal workspaces."
 track: proyek
 section: sistem
 order: 6
@@ -1179,3 +1179,188 @@ sandbox`, so HTML served through a presigned URL cannot run scripts.
 
 The production pilot still waits for a privacy notice version that covers
 bucket contents, a backup restore drill, and the pilot runbook.
+
+## ADR-025 — Campus Email Verification for Personal Workspaces
+
+**Status:** Proposed (drafted 2026-11-30 for stage 2 of the roadmap, after the
+maintainer allowed stage 2 design, code, and staging work to start in
+parallel with `.ac.id` verification first; the profile contents, the cap on
+active verifications, how the address is proven, the grace period, and the
+privacy notice version await the maintainer; becomes Accepted when the first
+verified campus account creates a database in production)
+
+### Context
+
+Managed databases, buckets, and Valkey stores have a default quota of 0 on
+hosted Sakala. Only workspaces with a limit profile set by an admin can
+create them (ADR-020, ADR-021, ADR-023). Interns from a university asked for
+a personal database each, and opening the default quota to every account
+would hand the shared runtime node to anyone who signs up. Proof of a campus
+email address, as student programmes elsewhere use it, gives the first
+audience of Sakala Learn a little more capacity without opening it to all.
+
+Facts that shape the design (observed on 2026-11-30 unless marked):
+
+- **A limit profile is one whole row per workspace.** A workspace has one
+  `limit_profile_id`; fields left empty follow the global default, except
+  the five base limits (projects, running containers, concurrent
+  deployments, memory, CPU), which are required.
+- **The profile is read in SQL as well as in PHP.** Idle sleep groups
+  workspaces by `limit_profile_id` in a query, so a profile computed only
+  when limits are read would be wrong there.
+- **Lower limits do not undo what exists, except for database storage.** A
+  sweep runs every minute and locks every database of a workspace at or
+  above its storage quota (the role turns `NOLOGIN`, nightly backups keep
+  running) and unlocks them when the quota rises again. With the production
+  default of 0 MB, a workspace that loses its profile has its databases
+  locked within a minute, and nothing is deleted.
+- **Valkey and buckets have no quota lock.** A Valkey store is locked only by
+  an admin or a suspension; a bucket relies on the node's hard quota.
+- **Valkey budget.** A store takes `maxmemory` plus 64 MB from the node
+  budget. The production budget of 384 MB minus the two planned 64 MB pilot
+  stores leaves 128 MB: room for one 32 MB store.
+- **PostgreSQL connections.** The production instance allows 50
+  connections with 3 reserved, has 512 MB of memory, and every tenant
+  database gets `CONNECTION LIMIT 5`. The current pilot can use up to 20 of
+  the remaining 47.
+- **Email verification today uses GET links** that apply the change when
+  opened. Mail security scanners at universities may open such links on
+  their own. Accounts created through GitHub get a verified email from
+  GitHub, which does not prove the person still holds that address.
+- **The Public Suffix List is already shipped** with the API for custom
+  domains; `ac.id` and `sch.id` are ICANN suffixes in it.
+
+### Options considered
+
+What proves the address:
+
+1. **A signed link**, like email verification today. Familiar, but a scanner
+   opening the link verifies an account for whoever typed the address.
+2. **A link to a Console page with a confirm button** (POST) for the same
+   signed-in account. Safe against scanners, but fails when the email is
+   opened on a device that is not signed in.
+3. **A 6-digit code typed in the Console.** Safe against scanners and works
+   across devices; needs attempt limits.
+4. **Sign-in with the campus Google or Microsoft tenant.** Strong signal,
+   but needs an OAuth app per provider and does not cover campuses on other
+   mail systems.
+
+Where the profile lives:
+
+1. **Computed when limits are read** from the account's verification. No
+   change to stored profiles, but wrong for idle sleep, which reads profiles
+   in SQL, and invisible in the admin pages.
+2. **Written to `limit_profile_id`**, like an admin profile, with a column
+   recording who set it.
+
+Which address:
+
+1. **Only the account's primary email.** Many accounts come from GitHub with
+   a personal address, and changing the primary email would change the
+   campus status.
+2. **A separate campus address per account**, which may be the same as the
+   primary email.
+
+### Decision
+
+Proof option 3, profile option 2, address option 2.
+
+- **Who.** An account verifies one campus address. The address matches when
+  its host, parsed against the ICANN section of the Public Suffix List, has
+  a public suffix in `SAKALA_CAMPUS_EMAIL_SUFFIXES` (`ac.id` on hosted,
+  empty by default) and a registrable domain above it. The registrable
+  domain identifies the institution, so `mhs.example.ac.id` and
+  `student.example.ac.id` are one institution. An entry may also be a
+  registrable domain, so a self-hosting campus can accept only its own.
+- **Proof.** A 6-digit code sent to the address, valid 30 minutes, at most 5
+  attempts, stored as an HMAC. The email holds fixed text only, never a name
+  or other text an account controls. A primary email under `.ac.id` is
+  offered as a suggestion, and a code is still sent.
+- **One address, one account.** A partial unique index on the canonical
+  address (local part without `+tag`) covers verified claims and claims in
+  their grace period. Several pending claims may exist for one address, so
+  nobody can lock out the owner by claiming first. When the address is held
+  by another account, the API answers the same `202`, sends no code, and
+  tells the address that it is in use.
+- **Benefit.** A normal limit profile marked with
+  `limit_profiles.automatic_grant = 'campus_email'`, applied to the
+  account's personal workspace. Admins edit its values like any profile.
+  The base limits become nullable so the profile can follow the defaults of
+  an ordinary account. Team workspaces are never touched.
+- **Admin profiles win.** `workspaces.limit_profile_source` records `admin`
+  or `institution`. Verification applies the campus profile only to a
+  workspace without a profile; expiry removes it only when its source is
+  `institution`; an admin removing a profile from a verified account puts
+  the campus profile back. Existing profiles are marked `admin` by the
+  migration.
+- **Validity.** 12 months, renewable from 60 days before. Reminders go to
+  the account and campus addresses 30 and 7 days before. At expiry a
+  30-day grace period starts with the profile still applied; at its end the
+  profile is removed, the existing sweep locks the databases, and the owner
+  is told that nothing was deleted and that verifying again unlocks them.
+  Releasing a verification by choice starts the same grace period, and the
+  address stays unavailable to other accounts until it ends. An admin may
+  revoke a verification for abuse, with a reason, which removes the profile
+  at once.
+- **Capacity.** `SAKALA_CAMPUS_VERIFICATION_MAX_ACTIVE` caps verified and
+  grace claims; a full cap refuses new requests before any email is sent,
+  and admins are told at 80 %. Renewals are not refused.
+- **Abuse controls.** Admins can block a host suffix (for example a
+  subdomain whose mailboxes anyone can create) and are told when one
+  institution gains more than 10 verifications in 24 hours. Codes are rate
+  limited per account, per address, per institution, and per day overall,
+  so a flood cannot use up the email quota that password resets share.
+  Audit events record account IDs and the institution domain, never the
+  address.
+- **Flag.** `SAKALA_CAMPUS_VERIFICATION_ENABLED`, off by default. The campus
+  profile is created by an explicit command, so a self-hosted installation
+  never gets one by accident.
+
+### Consequences
+
+- The binding limit is PostgreSQL connections, not disk. Twenty databases
+  at five connections each could reach 100 against 27 left after the
+  pilot; typical use is far lower because idle projects sleep, but a class
+  deadline could exhaust connections for every tenant. The cap starts small
+  and rises only after peak connections are measured.
+- Valkey and buckets are not part of the campus profile until their budgets
+  allow it; adding them later needs a quota lock for both.
+- Graduates whose campus keeps their mailbox pass renewal. Renewal proves
+  the mailbox still works, not that the person is still enrolled.
+- Two aliases of one mailbox can verify two accounts; the cap bounds the
+  effect.
+- Locked databases keep using disk. No automatic deletion in this version;
+  admins review databases locked for more than 90 days and email the owner
+  14 days before any deletion.
+- New personal data (campus address, institution, dates) needs a privacy
+  notice version before production.
+- Schools extend the same table: a teacher's `.sch.id` address or a TXT
+  record on the school's domain (the ADR-024 checker) grants a school team
+  workspace rather than a personal profile. Students under 18 need a legal
+  answer on consent before that design.
+
+### Open questions (owner: maintainer)
+
+- Profile contents (proposed: 1 database, 256 MB in total, no Valkey or
+  buckets, other limits as an ordinary account).
+- Cap on active verifications (proposed: 20 in production, 5 on staging).
+- Whether all `.ac.id` domains qualify (proposed: yes, with the cap and a
+  block list).
+- Proof by code instead of a link (proposed: code).
+- Grace period and locked-database review (proposed: 30 days; review after
+  90 days locked).
+- Privacy notice version (proposed: the version planned for managed Valkey
+  and custom domains, if its text is still open; otherwise the next one).
+
+### Plan
+
+1. **API.** Claims, matching, code delivery and confirmation, the profile
+   source column, the daily sweep for reminders, grace, and removal, admin
+   revoke and block list, behind the flag.
+2. **Console.** A Campus tab in account settings, a step from the database
+   page when the quota is 0, and admin views for claims and domains.
+3. **Landing.** A short guide and the privacy notice.
+4. **Staging** with email written to the log, an accelerated expiry, the
+   cap, the block list, admin-profile precedence, and team workspaces left
+   alone; production after the privacy notice takes effect, with one intern
+   testing delivery to a real campus mailbox.
