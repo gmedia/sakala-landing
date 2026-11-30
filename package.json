@@ -2,7 +2,7 @@
   "name": "sakala-landing",
   "private": true,
   "type": "module",
-  "version": "0.3.17",
+  "version": "0.3.18",
   "engines": {
     "node": ">=22.12.0"
   },
