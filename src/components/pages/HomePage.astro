@@ -5,8 +5,16 @@ import ChapterLife from "../landing/ChapterLife.astro";
 import ChapterOpen from "../landing/ChapterOpen.astro";
 import ChapterPossibility from "../landing/ChapterPossibility.astro";
 import ChapterThreshold from "../landing/ChapterThreshold.astro";
+import HomeClosing from "../home/HomeClosing.astro";
+import HomeFailure from "../home/HomeFailure.astro";
+import HomeFaq from "../home/HomeFaq.astro";
+import HomeHero from "../home/HomeHero.astro";
+import HomeOpen from "../home/HomeOpen.astro";
+import HomeProject from "../home/HomeProject.astro";
+import HomeSteps from "../home/HomeSteps.astro";
 import LandingLayout from "../../layouts/LandingLayout.astro";
 import { useTranslations, type Lang } from "../../i18n";
+import { homeId } from "../../i18n/home-id";
 
 interface Props {
   lang: Lang;
@@ -17,12 +25,15 @@ const t = useTranslations(lang);
 ---
 
 <!--
-  The Life of a Project
-  Possibility → Presence → Continuation
+  Beranda v5 (Bahasa Indonesia, 30 November 2026): Console di layar pertama,
+  tiga langkah, satu proyek dengan semua bagiannya, kartu gagal sebagai satu
+  momen berani, fakta keterbukaan dan rilis terbaru, FAQ, lalu penutup.
+  Alasannya di docs/landing/HOME_V5_AMENDMENT.md.
 
-  Enam bab mengikuti satu project konseptual melewati hidupnya. Tiap bab
-  satu artefak yang berubah keadaan; teks tampil statis. Ia bukan katalog
-  fitur, dan bukan PRD yang dipadatkan.
+  Beranda bahasa Inggris masih memakai enam bab "The Life of a Project"
+  sampai salinannya ditulis ulang. Setelah itu cabang di bawah ini dan
+  komponen src/components/landing/Chapter*.astro (kecuali Chapter.astro)
+  bisa dihapus.
 -->
 <LandingLayout
   lang={lang}
@@ -30,10 +41,24 @@ const t = useTranslations(lang);
   description={t.meta.homeDescription}
   availableLocales={["id", "en"]}
 >
-  <ChapterPossibility {t} {lang} />
-  <ChapterThreshold {t} />
-  <ChapterJourney {t} />
-  <ChapterClarity {t} />
-  <ChapterLife {t} {lang} />
-  <ChapterOpen {t} {lang} />
+  {lang === "id" ? (
+    <>
+      <HomeHero c={homeId.hero} {lang} />
+      <HomeSteps c={homeId.steps} {lang} />
+      <HomeProject c={homeId.project} {lang} />
+      <HomeFailure c={homeId.failure} {lang} />
+      <HomeOpen c={homeId.open} {lang} />
+      <HomeFaq c={homeId.faq} {lang} />
+      <HomeClosing c={homeId.closing} />
+    </>
+  ) : (
+    <>
+      <ChapterPossibility {t} {lang} />
+      <ChapterThreshold {t} />
+      <ChapterJourney {t} />
+      <ChapterClarity {t} />
+      <ChapterLife {t} {lang} />
+      <ChapterOpen {t} {lang} />
+    </>
+  )}
 </LandingLayout>

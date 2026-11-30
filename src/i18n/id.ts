@@ -5,7 +5,7 @@ export const id = {
       "Sakala adalah platform deployment open-source yang membawa source dari repository menjadi aplikasi yang dapat dibuka dan dibagikan.",
     homeTitle: "Sakala — Platform Deployment Open-Source",
     homeDescription:
-      "Sakala adalah platform deployment open-source: membawa project dari repository Git menjadi aplikasi yang dapat dibuka dan dibagikan. Dibangun secara terbuka.",
+      "Sakala adalah platform deployment open-source. Hubungkan repository GitHub, dan project-mu mendapat alamat publik di *.sakala.app. Sedang pilot terbuka dengan batas pemakaian.",
     ogAlt: "Logo Sakala dengan tagline Manifesting Code into Reality",
     skipToContent: "Lewati ke konten utama",
   },
@@ -341,6 +341,14 @@ export const id = {
     taglineTitle: "Manifesting Code into Reality",
     taglineBody:
       "Tagline ini bukan gaya bahasa. Ia menyebut pekerjaan yang sebenarnya: membantu sesuatu yang abstrak menjadi hadir, dapat dibuka, dan dapat diuji oleh dunia nyata.",
+    /** Kalimat puitis yang dulu membuka bab-bab beranda. Sejak beranda v5
+     *  (30 November 2026) judul beranda literal, dan kalimat ini tinggal di
+     *  sini. "Setiap karya bermula sebagai kemungkinan" juga menutup beranda. */
+    refrains: [
+      "Setiap karya bermula sebagai kemungkinan.",
+      "Sederhana tidak harus berarti tersembunyi.",
+      "Yang membantu orang belajar seharusnya dapat ikut dipelajari.",
+    ] as string[],
     filterTitle: "Saringan produk",
     filterLead:
       "Sebelum sebuah fitur besar masuk roadmap, pertanyaan berikut diajukan.",
@@ -367,10 +375,10 @@ export const id = {
       "Sakala sedang dalam tahap pilot. Siapa pun bisa mendaftar dan memakainya tanpa biaya, dengan batas proyek, container, dan build per jam. Belum ada jaminan uptime, jadi belum cocok untuk aplikasi penting.",
     disclaimerLink: "Lihat batas pilot",
     pillarsTitle: "Perjalanan produk",
-    pillarsStatusDate: "Status per 24 November 2026.",
+    pillarsStatusDate: "Status per 30 November 2026.",
     pillars: [
       {
-        name: "Create",
+        name: "Hubungkan",
         question: "Dari mana karya ini dimulai?",
         items: [
           {
@@ -386,7 +394,7 @@ export const id = {
         ],
       },
       {
-        name: "Manifest",
+        name: "Bangun",
         question: "Bagaimana source ini menjadi sesuatu yang hidup?",
         items: [
           {
@@ -420,7 +428,7 @@ export const id = {
         ],
       },
       {
-        name: "Operate",
+        name: "Jaga",
         question: "Setelah hidup, bagaimana aplikasi ini dijaga?",
         items: [
           {
@@ -451,7 +459,7 @@ export const id = {
             status: "testing",
           },
           {
-            label: "bucket S3 terkelola, pilot terbatas yang sedang disiapkan",
+            label: "bucket S3 terkelola, pilot terbatas mulai 7 Desember",
             status: "building",
           },
           {
@@ -462,7 +470,7 @@ export const id = {
         ],
       },
       {
-        name: "Explore",
+        name: "Jelajahi",
         question: "Apa yang dapat lahir dari karya yang sudah hidup?",
         items: [
           { label: "showcase project", status: "direction" },
@@ -472,7 +480,7 @@ export const id = {
         ],
       },
       {
-        name: "Learn",
+        name: "Belajar",
         question: "Bagaimana orang belajar mengirim software sungguhan?",
         items: [
           { label: "kelas dan workshop", status: "direction" },
@@ -484,7 +492,7 @@ export const id = {
     ],
     cardsTitle: "Seperti apa di Console",
     cardsLead:
-      "Rancangan Console mengutamakan status: setiap project langsung memperlihatkan apakah ia hidup, sedang dibangun, atau gagal.",
+      "Setiap proyek langsung memperlihatkan keadaannya, alamatnya, dan jalur pengunjung sampai ke aplikasinya.",
     cards: [
       {
         name: "portfolio",
@@ -512,8 +520,11 @@ export const id = {
       },
     ],
     cardsAction: "Lihat detail",
+    /* Sejak 30 November 2026 versi Indonesia memakai tangkapan Console asli
+       (lihat ProductPage.astro); `cards` dan `cardsNote` masih dibutuhkan
+       tipe kamus dan dipakai versi Inggris sampai halaman itu diperbarui. */
     cardsCaption:
-      "Kartu project di Dashboard: nama, repository, keadaan, pratinjau, dan satu aksi.",
+      "Tab Ringkasan proyek di Console. Tangkapan dari lingkungan uji, jadi alamatnya memakai staging.sakala.app.",
     cardsNote:
       "Ilustrasi berdasarkan rancangan Console, dengan data contoh. Bukan tangkapan layar.",
     boundaryTitle: "Yang sengaja tidak dikejar",

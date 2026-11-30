@@ -7,6 +7,31 @@ keduanya bertentangan, `docs/landing/` yang menang.
 Versi ini menggambarkan build v4 (September 2026). Audit dan alasan tiap
 perubahannya ada di `docs/landing/V4_AUDIT_AND_DIRECTION.md`.
 
+## Beranda v5 (Bahasa Indonesia, 30 November 2026)
+
+Beranda Indonesia sudah memakai susunan v5 dari
+`docs/landing/HOME_V5_AMENDMENT.md`. Beranda Inggris masih memakai enam bab
+v4 yang dijelaskan di bawah; `HomePage.astro` memilih susunannya per bahasa.
+
+| Bagian      | Komponen      | Isi                                                                        |
+| ----------- | ------------- | -------------------------------------------------------------------------- |
+| Hero        | `HomeHero`    | h1 literal, subjudul, aksi, syarat pilot, tangkapan Ringkasan (HP: panel)  |
+| Cara kerja  | `HomeSteps`   | `id="cara-kerja"` (juga `#perjalanan`), tiga langkah, tangkapan deployment |
+| Satu proyek | `HomeProject` | `ProjectDiagram` berstatus, tangkapan jadwal, kemampuan lain berikon       |
+| Saat gagal  | `HomeFailure` | Eerie Black, `ClarityArtifact` dengan nama tahap Console                   |
+| Terbuka     | `HomeOpen`    | lima fakta bertautan, tiga entri terbaru dari koleksi changelog, RSS       |
+| FAQ         | `HomeFaq`     | `<details>` bawaan, lima pertanyaan                                        |
+| Penutup     | `HomeClosing` | `id="ikuti-perkembangan"`, kalimat penutup, aksi dan tautan project contoh |
+
+Komponen ada di `src/components/home/`, salinannya di `src/i18n/home-id.ts`.
+Tangkapan Console (`src/assets/console/`) dirender `ConsoleShot` ke AVIF dan
+WebP lewat `astro:assets`; hanya hero yang dimuat segera. Di bawah lebar `sm`
+tangkapan deployment dan jadwal disembunyikan karena terlalu kecil untuk
+dibaca, dan hero memakai potongan khusus HP. Ikon dari `@lucide/astro`
+(`HomeIcon`), dirender saat build.
+
+Gerak v5 hanya dua `.becoming`: diagram proyek dan kartu gagal.
+
 ## Susunan beranda
 
 Enam bab mengikuti satu project melewati hidupnya. Tiap bab adalah satu

@@ -1,0 +1,125 @@
+---
+import { getCollection } from "astro:content";
+import Chapter from "../landing/Chapter.astro";
+import HomeIcon from "./HomeIcon.astro";
+import { changelogAnchor } from "../../data/changelog";
+import { links } from "../../data/links";
+import { languages, localizePath, type Lang } from "../../i18n";
+import type { HomeCopy } from "../../i18n/home-id";
+
+interface Props {
+  c: HomeCopy["open"];
+  lang: Lang;
+}
+
+const { c, lang } = Astro.props;
+
+/* Kepercayaan dari fakta yang bisa dibuka, bukan dari logo atau angka.
+   Setiap fakta menaut ke buktinya. */
+function factHref(href: string): { href: string; external: boolean } {
+  if (href === "github") {
+    return { href: links.githubOrganization, external: true };
+  }
+  return { href: localizePath(href, lang), external: false };
+}
+
+/* Tanda bahwa produk ini hidup: tiga entri terbaru dari collection yang sama
+   dengan halaman Changelog, bukan daftar yang ditulis tangan. */
+const latest = (await getCollection("changelog"))
+  .filter((entry) => entry.data.lang === lang)
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+  .slice(0, 3);
+
+const date = new Intl.DateTimeFormat(languages[lang].htmlLang, {
+  dateStyle: "medium",
+  timeZone: "Asia/Jakarta",
+});
+const changelogPath = localizePath("/changelog", lang);
+const linkClass =
+  "text-primary-dark underline decoration-primary-soft decoration-2 underline-offset-4 hover:decoration-primary";
+---
+
+<Chapter size="compact" labelledby="open-title">
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <h2
+        id="open-title"
+        class="max-w-[16ch] text-balance font-display text-narrative-m font-bold tracking-[-0.025em] text-ink"
+      >
+        {c.title}
+      </h2>
+      <dl class="m-0 mt-8 grid gap-px overflow-hidden rounded-2xl border border-border bg-border">
+        {c.facts.map((fact) => {
+          const target = factHref(fact.href);
+          return (
+            <div class="grid gap-1 bg-surface px-5 py-3.5 sm:grid-cols-[10.5rem_1fr] sm:items-center">
+              <dt class="flex items-center gap-3">
+                <HomeIcon name={fact.icon} class="text-primary" />
+                <span class="artifact-label text-muted-2">{fact.label}</span>
+              </dt>
+              <dd class="m-0 pl-8 text-sm sm:pl-0">
+                <a
+                  href={target.href}
+                  target={target.external ? "_blank" : undefined}
+                  rel={target.external ? "noreferrer" : undefined}
+                  data-astro-prefetch={target.external ? undefined : "hover"}
+                  class:list={[
+                    "inline-flex min-h-6 items-center font-medium",
+                    linkClass,
+                  ]}
+                >
+                  {fact.value}
+                </a>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+
+    <div>
+      <h2
+        id="latest-title"
+        class="font-display text-narrative-m font-bold tracking-[-0.025em] text-ink"
+      >
+        {c.latestTitle}
+      </h2>
+      <ol class="m-0 mt-8 list-none divide-y divide-border border-y border-border p-0">
+        {latest.map((entry) => (
+          <li>
+            <a
+              href={`${changelogPath}#${changelogAnchor(entry)}`}
+              data-astro-prefetch="hover"
+              class="group block py-4"
+            >
+              <time
+                class="block font-mono text-xs text-muted-2"
+                datetime={entry.data.publishedAt.toISOString()}
+              >
+                {date.format(entry.data.publishedAt)}
+              </time>
+              <span class="mt-1 block font-semibold leading-6 text-ink group-hover:text-primary-dark">
+                {entry.data.title}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+        <a
+          href={changelogPath}
+          data-astro-prefetch="hover"
+          class:list={["inline-flex min-h-11 items-center", linkClass]}
+        >
+          {c.latestAll}
+        </a>
+        <a
+          href={localizePath("/rss.xml", lang)}
+          class:list={["inline-flex min-h-11 items-center", linkClass]}
+        >
+          {c.rss}
+        </a>
+      </p>
+    </div>
+  </div>
+</Chapter>

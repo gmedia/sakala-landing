@@ -19,6 +19,31 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Changed
+
+- Beranda Bahasa Indonesia disusun ulang (v5): h1 "Project di laptop, sekarang
+  bisa dibuka orang lain.", tangkapan Console asli di layar pertama (di HP satu
+  panel statis), tiga langkah dengan tangkapan deployment, diagram satu proyek
+  (web, worker, jadwal, lalu database dan bucket berlabel pilot), kartu
+  "Deployment gagal", fakta keterbukaan, tiga rilis terbaru dari koleksi
+  changelog, FAQ "Sebelum mendaftar", dan penutup "Setiap karya bermula sebagai
+  kemungkinan". Di HP subjudul kini tampil sebelum tombol. Tinggi halaman
+  desktop turun dari sekitar 9.300 px menjadi sekitar 6.200 px. Beranda bahasa
+  Inggris belum berubah.
+- Tesis beranda diamandemen di `docs/landing/HOME_V5_AMENDMENT.md`: judul
+  beranda literal, kalimat puitis pindah ke penutup dan halaman Filosofi.
+- Halaman Produk (Indonesia): label pilar berbahasa Indonesia (Hubungkan,
+  Bangun, Jaga, Jelajahi, Belajar), kartu rancangan berlabel "bukan tangkapan
+  layar" diganti tangkapan Console asli, status per 30 November 2026, dan
+  bucket berlabel pilot mulai 7 Desember.
+- Halaman Filosofi (Indonesia) memuat tiga kalimat yang dulu menjadi judul bab
+  beranda.
+
+### Added
+
+- Dependency `@lucide/astro` untuk ikon beranda, dirender sebagai SVG saat
+  build tanpa JavaScript.
+
 ## [0.3.15] - 2026-11-30
 
 ### Added

@@ -32,6 +32,7 @@ docs/landing/AI_AGENT_PLAYBOOK.md
 docs/landing/REFERENCE_NOTES.md
 docs/landing/CLARITY_AMENDMENT.md
 docs/landing/V4_AUDIT_AND_DIRECTION.md
+docs/landing/HOME_V5_AMENDMENT.md
 ```
 
 For SEO and Astro technical decisions, also read:
@@ -83,6 +84,12 @@ Emotional refrain:
 ```
 
 The homepage follows one conceptual project through its life.
+
+Amended 2026-11-30 (`docs/landing/HOME_V5_AMENDMENT.md`): the homepage h1
+and section headings are literal and name the product's work; the poetic
+lines live in the closing section and on the Philosophy page. The homepage
+shows real Console screenshots. The Indonesian homepage follows this now;
+the English homepage still uses the v4 chapters until it is rewritten.
 
 ## Brand rules
 

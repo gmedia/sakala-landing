@@ -6,7 +6,9 @@ interface Props {
   /** Permukaan ditentukan narasi, bukan diwarisi dari landing lama.
    *  Gelap hanya dipakai ketika isinya memang menuntutnya. */
   tone?: "light" | "soft" | "deep" | "depth";
-  size?: "regular" | "tall";
+  /** `compact` dipakai beranda v5, yang memadatkan jarak antarbagian supaya
+   *  halaman tetap sekitar enam sampai tujuh layar desktop. */
+  size?: "compact" | "regular" | "tall";
   labelledby?: string;
   /** Sambungan Green Line yang melintasi batas bab. ART_DIRECTION §8 meminta
    *  garisnya mengikuti project sepanjang halaman, bukan berhenti di dalam
@@ -31,8 +33,11 @@ const surface = {
   depth: "surface-depth",
 }[tone];
 
-const spacing =
-  size === "tall" ? "py-28 sm:py-36 lg:py-44" : "py-24 sm:py-28 lg:py-32";
+const spacing = {
+  compact: "py-16 sm:py-20",
+  regular: "py-24 sm:py-28 lg:py-32",
+  tall: "py-28 sm:py-36 lg:py-44",
+}[size];
 ---
 
 <section

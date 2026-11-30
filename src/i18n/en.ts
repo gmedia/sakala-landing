@@ -337,6 +337,8 @@ export const en: Dictionary = {
     taglineTitle: "Manifesting Code into Reality",
     taglineBody:
       "The tagline is not a turn of phrase. It names the actual work: helping something abstract become present, openable, and testable against the real world.",
+    /** Empty until the English homepage is rewritten (homepage v5). */
+    refrains: [],
     filterTitle: "The product filter",
     filterLead:
       "Before a major feature enters the roadmap, these questions are asked.",

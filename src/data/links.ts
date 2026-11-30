@@ -37,6 +37,9 @@ export const links = {
   /** Discussions untuk seluruh project ada di repository distribusi `sakala`. */
   githubDiscussions: "https://github.com/gmedia/sakala/discussions",
   goodFirstIssues: issueSearch("good first issue"),
+  /** Project contoh yang bisa langsung di-deploy, dengan setelan Console
+   *  per contoh di README masing-masing. */
+  examples: "https://github.com/gmedia/sakala-examples",
   repositories: {
     distribution: "https://github.com/gmedia/sakala",
     console: "https://github.com/gmedia/sakala-console",
