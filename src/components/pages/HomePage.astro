@@ -1,10 +1,4 @@
 ---
-import ChapterClarity from "../landing/ChapterClarity.astro";
-import ChapterJourney from "../landing/ChapterJourney.astro";
-import ChapterLife from "../landing/ChapterLife.astro";
-import ChapterOpen from "../landing/ChapterOpen.astro";
-import ChapterPossibility from "../landing/ChapterPossibility.astro";
-import ChapterThreshold from "../landing/ChapterThreshold.astro";
 import HomeClosing from "../home/HomeClosing.astro";
 import HomeFailure from "../home/HomeFailure.astro";
 import HomeFaq from "../home/HomeFaq.astro";
@@ -14,7 +8,6 @@ import HomeProject from "../home/HomeProject.astro";
 import HomeSteps from "../home/HomeSteps.astro";
 import LandingLayout from "../../layouts/LandingLayout.astro";
 import { useTranslations, type Lang } from "../../i18n";
-import { homeId } from "../../i18n/home-id";
 
 interface Props {
   lang: Lang;
@@ -22,18 +15,16 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const home = t.home;
 ---
 
 <!--
-  Beranda v5 (Bahasa Indonesia, 30 November 2026): Console di layar pertama,
-  tiga langkah, satu proyek dengan semua bagiannya, kartu gagal sebagai satu
-  momen berani, fakta keterbukaan dan rilis terbaru, FAQ, lalu penutup.
+  Beranda v5 (sejak 30 November 2026, Indonesia dan Inggris): Console di
+  layar pertama, tiga langkah, satu proyek dengan semua bagiannya, kartu
+  gagal sebagai satu momen berani, fakta keterbukaan dan rilis terbaru, FAQ,
+  lalu penutup. Susunan dan geraknya sama untuk kedua bahasa; yang berbeda
+  hanya salinannya (`src/i18n/home-id.ts`, `src/i18n/home-en.ts`).
   Alasannya di docs/landing/HOME_V5_AMENDMENT.md.
-
-  Beranda bahasa Inggris masih memakai enam bab "The Life of a Project"
-  sampai salinannya ditulis ulang. Setelah itu cabang di bawah ini dan
-  komponen src/components/landing/Chapter*.astro (kecuali Chapter.astro)
-  bisa dihapus.
 -->
 <LandingLayout
   lang={lang}
@@ -41,24 +32,11 @@ const t = useTranslations(lang);
   description={t.meta.homeDescription}
   availableLocales={["id", "en"]}
 >
-  {lang === "id" ? (
-    <>
-      <HomeHero c={homeId.hero} {lang} />
-      <HomeSteps c={homeId.steps} {lang} />
-      <HomeProject c={homeId.project} {lang} />
-      <HomeFailure c={homeId.failure} {lang} />
-      <HomeOpen c={homeId.open} {lang} />
-      <HomeFaq c={homeId.faq} {lang} />
-      <HomeClosing c={homeId.closing} />
-    </>
-  ) : (
-    <>
-      <ChapterPossibility {t} {lang} />
-      <ChapterThreshold {t} />
-      <ChapterJourney {t} />
-      <ChapterClarity {t} />
-      <ChapterLife {t} {lang} />
-      <ChapterOpen {t} {lang} />
-    </>
-  )}
+  <HomeHero c={home.hero} {lang} />
+  <HomeSteps c={home.steps} {lang} />
+  <HomeProject c={home.project} {lang} />
+  <HomeFailure c={home.failure} {lang} />
+  <HomeOpen c={home.open} {lang} />
+  <HomeFaq c={home.faq} {lang} />
+  <HomeClosing c={home.closing} />
 </LandingLayout>

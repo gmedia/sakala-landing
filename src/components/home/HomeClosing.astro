@@ -3,7 +3,7 @@ import BrandMark from "../brand/BrandMark.astro";
 import Chapter from "../landing/Chapter.astro";
 import Button from "../ui/Button.astro";
 import { links } from "../../data/links";
-import type { HomeCopy } from "../../i18n/home-id";
+import type { HomeCopy } from "../../i18n/home";
 
 interface Props {
   c: HomeCopy["closing"];
@@ -17,7 +17,6 @@ const { c } = Astro.props;
      #ikuti-perkembangan tetap mendarat di bagian akhir halaman. -->
 <Chapter
   id="ikuti-perkembangan"
-  size="compact"
   labelledby="closing-title"
   class="scroll-mt-20"
 >

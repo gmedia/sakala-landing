@@ -5,7 +5,7 @@ import HomeIcon from "./HomeIcon.astro";
 import { changelogAnchor } from "../../data/changelog";
 import { links } from "../../data/links";
 import { languages, localizePath, type Lang } from "../../i18n";
-import type { HomeCopy } from "../../i18n/home-id";
+import type { HomeCopy } from "../../i18n/home";
 
 interface Props {
   c: HomeCopy["open"];
@@ -39,7 +39,7 @@ const linkClass =
   "text-primary-dark underline decoration-primary-soft decoration-2 underline-offset-4 hover:decoration-primary";
 ---
 
-<Chapter size="compact" labelledby="open-title">
+<Chapter labelledby="open-title">
   <div class="grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-2 lg:gap-16">
     <div>
       <h2

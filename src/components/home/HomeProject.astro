@@ -4,7 +4,7 @@ import ProjectDiagram from "../artifact/ProjectDiagram.astro";
 import Chapter from "../landing/Chapter.astro";
 import HomeIcon from "./HomeIcon.astro";
 import { localizePath, type Lang } from "../../i18n";
-import type { HomeCopy } from "../../i18n/home-id";
+import type { HomeCopy } from "../../i18n/home";
 import jadwal from "../../assets/console/jadwal.png";
 
 interface Props {
@@ -19,7 +19,7 @@ const { c, lang } = Astro.props;
      yang masih pilot. Di sampingnya bukti bahwa worker dan jadwal sudah ada
      di Console hari ini. Kemampuan lain cukup ikon dan label; rinciannya di
      halaman Produk. -->
-<Chapter size="compact" tone="soft" labelledby="project-title">
+<Chapter tone="soft" labelledby="project-title">
   <div class="max-w-2xl">
     <h2
       id="project-title"

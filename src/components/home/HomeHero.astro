@@ -5,7 +5,7 @@ import Chapter from "../landing/Chapter.astro";
 import Button from "../ui/Button.astro";
 import { links } from "../../data/links";
 import { localizePath, type Lang } from "../../i18n";
-import type { HomeCopy } from "../../i18n/home-id";
+import type { HomeCopy } from "../../i18n/home";
 import ringkasanDesktop from "../../assets/console/ringkasan-desktop.png";
 import ringkasanHp from "../../assets/console/ringkasan-hp.png";
 
@@ -26,7 +26,6 @@ const { c, lang } = Astro.props;
      diganti satu panel statis yang dipotong khusus supaya tetap terbaca. -->
 <Chapter
   tone="light"
-  size="compact"
   labelledby="home-title"
   class="relative isolate overflow-clip border-t-0"
 >

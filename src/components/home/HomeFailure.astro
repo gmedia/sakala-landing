@@ -3,7 +3,7 @@ import ArtifactFigure from "../artifact/ArtifactFigure.astro";
 import ClarityArtifact from "../artifact/ClarityArtifact.astro";
 import Chapter from "../landing/Chapter.astro";
 import { localizePath, type Lang } from "../../i18n";
-import type { HomeCopy } from "../../i18n/home-id";
+import type { HomeCopy } from "../../i18n/home";
 
 interface Props {
   c: HomeCopy["failure"];
@@ -19,7 +19,6 @@ const card = c.card;
      berhenti, penjelasan dalam bahasa manusia, dan log di tempat yang sama. -->
 <Chapter
   tone="depth"
-  size="compact"
   labelledby="failure-title"
   class="fail-surface overflow-clip"
 >

@@ -2,7 +2,7 @@
 import ConsoleShot from "../artifact/ConsoleShot.astro";
 import Chapter from "../landing/Chapter.astro";
 import { localizePath, type Lang } from "../../i18n";
-import type { HomeCopy } from "../../i18n/home-id";
+import type { HomeCopy } from "../../i18n/home";
 import deployment from "../../assets/console/deployment.png";
 
 interface Props {
@@ -19,7 +19,7 @@ const { c, lang } = Astro.props;
      untuk dibaca, jadi ia hanya tampil mulai lebar sm; hero sudah memberi
      satu panel Console yang dipotong khusus HP. Anchor #perjalanan dipertahankan untuk
      tautan lama ke bab Perjalanan. -->
-<Chapter id="cara-kerja" size="compact" labelledby="steps-title">
+<Chapter id="cara-kerja" labelledby="steps-title">
   <span id="perjalanan" aria-hidden="true"></span>
   <div class="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-14">
     <div>

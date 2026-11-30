@@ -1,8 +1,8 @@
 # Amandemen Beranda v5: judul literal, Console di layar pertama
 
 Tanggal keputusan: 30 November 2026, oleh maintainer.
-Berlaku untuk: beranda Bahasa Indonesia sejak PR ini. Beranda bahasa Inggris
-menyusul dan sampai saat itu masih memakai susunan v4.
+Berlaku untuk: beranda Bahasa Indonesia sejak PR #105, dan beranda bahasa
+Inggris sejak bagian "Versi Inggris" di bawah.
 
 Amandemen ini menang atas dokumen lain di paket `docs/landing/` dan atas
 `CLARITY_AMENDMENT.md` untuk hal yang diaturnya. Bagian lain paket tetap
@@ -47,6 +47,39 @@ mengikat: identitas merek, batas fakta, aturan gerak, dan aturan artefak.
 6. **Label pilar Produk berbahasa Indonesia:** Hubungkan, Bangun, Jaga,
    Jelajahi, Belajar (sebelumnya Create, Manifest, Operate, Explore, Learn).
 7. **GMEDIA disebut dalam teks**, tanpa logo.
+
+## Versi Inggris (30 November 2026, malam)
+
+Beranda `/en/` memakai susunan, komponen, gerak, dan aksesibilitas yang
+sama dengan versi Indonesia; yang berbeda hanya salinannya
+(`src/i18n/home-en.ts`), ditulis natif dalam bahasa Inggris, bukan
+diterjemahkan kalimat per kalimat.
+
+- **h1:** "From your laptop to a link anyone can open." Ia membawa busur yang
+  sama dengan h1 Indonesia (dari laptop ke sesuatu yang bisa dibuka orang
+  lain) dan menyebut hasilnya secara konkret, yaitu sebuah link. Usulan
+  "Your project on your laptop, now open to anyone." tidak dipakai karena
+  "open to anyone" dalam bahasa Inggris juga berarti "terbuka untuk siapa
+  saja ikut", yang bertabrakan dengan "open source" dan "open pilot" di
+  halaman yang sama, dan "your" yang berulang terdengar kaku.
+- **Console hanya berbahasa Indonesia.** Tangkapannya tetap tangkapan asli;
+  keterangan dan teks alt-nya menyebut bahwa Console berbahasa Indonesia, dan
+  label di layar dikutip beserta artinya seperti di dokumentasi Inggris.
+  Tangkapan berbahasa Inggris tidak dibuat.
+- **Kartu yang diputar adalah ilustrasi HTML**, jadi nama tahapnya ditulis
+  dalam bahasa Inggris (Copying repository, Analyzing project, dan
+  seterusnya), dipadankan dengan nama tahap Console seperti di
+  `/en/docs/deploy-pertama`. Lama tahap, log, dan urutannya tetap dari
+  deployment nyata yang sama.
+- **Biaya pilot** ditulis faktual: "Sakala can be used at no cost during
+  the pilot", tanpa kata "free".
+- **Label pilar Produk:** Connect, Build, Run, Explore, Learn. "Run" dipilih
+  untuk "Jaga" karena isinya hal yang terjadi setelah aplikasi berjalan
+  (variabel, log, tidur, replika, rollback, data); "Keep" tidak lazim sebagai
+  label, dan "Operate" terdengar seperti alat ops.
+- **Jumlah kata** lebih banyak daripada versi Indonesia (sekitar 610 lawan
+  526 kata yang tampil di `main`, termasuk teks artefak), karena bahasa
+  Inggris butuh kata sandang; jumlah karakternya hampir sama.
 
 ## Alasan
 

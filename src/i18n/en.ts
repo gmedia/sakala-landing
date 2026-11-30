@@ -1,4 +1,5 @@
 import type { Dictionary } from "./id";
+import { homeEn } from "./home-en";
 
 export const en: Dictionary = {
   meta: {
@@ -7,7 +8,7 @@ export const en: Dictionary = {
       "Sakala is an open-source deployment platform that carries source from a repository into an application that can be opened and shared.",
     homeTitle: "Sakala — Open-Source Deployment Platform",
     homeDescription:
-      "Sakala is an open-source deployment platform: carrying a project from a Git repository into an application that can be opened and shared. Built in the open.",
+      "Sakala is an open-source deployment platform. Connect a GitHub repository, and your project gets a public address on *.sakala.app. Now in an open pilot with usage limits.",
     ogAlt: "Sakala logo with the tagline Manifesting Code into Reality",
     skipToContent: "Skip to main content",
   },
@@ -42,228 +43,8 @@ export const en: Dictionary = {
     unavailable: "not available",
   },
 
-  home: {
-    status: {
-      label: "Open pilot",
-      text: "Anyone can sign up, within usage limits.",
-      link: "See the pilot limits",
-    },
-
-    possibility: {
-      eyebrow: "Sakala · Open-source deployment platform",
-      title: "Every project begins as a possibility.",
-      sub: "Running on a laptop is not the same as being reachable. Sakala takes a project from a Git repository to an application with a public address of its own.",
-      ctaPrimary: "Sign up and deploy",
-      ctaSecondary: "See how it works",
-      repoLabel: "Repository",
-      branch: "main",
-      commit: "a3f9c21",
-      files: ["portfolio/", "├── src/", "├── public/", "├── package.json"],
-      runCommand: "npm run dev",
-      address: "localhost:5173",
-      appTitle: "Hello, world.",
-      appSub: "Running fine on this machine.",
-      reach: "reachable by: you",
-      refrain: "I built this.",
-      caption:
-        "The repository keeps the source; localhost proves it runs. Neither gives the work an address anyone else can open.",
-    },
-
-    threshold: {
-      eyebrow: "Threshold",
-      title: "Sakala stands between possibility and presence.",
-      plain:
-        "The flow is real and documented: a public GitHub repository is read, built with a Dockerfile or Railpack, then given a public address of its own at *.sakala.app.",
-      from: "Possibility / Local",
-      through: "Sakala",
-      to: "Presence / Public",
-      fromToken: "github.com/you/portfolio",
-      toToken: "portfolio.sakala.app",
-      caption:
-        "The upper form of the mark is source; the lower form is presence. Sakala is the space between.",
-      forWhomTitle: "Who it is for",
-      personas: [
-        {
-          name: "Students & interns",
-          text: "Assignments and portfolios open for lecturers and recruiters, without building infrastructure from scratch.",
-        },
-        {
-          name: "Lecturers & mentors",
-          text: "Review work without setting up an environment for every project.",
-        },
-        {
-          name: "Beginners & communities",
-          text: "Learn deployment from a flow where every stage has a name and an explanation.",
-        },
-      ],
-    },
-
-    journey: {
-      eyebrow: "Journey",
-      title: "Being live is more than a green build.",
-      lead: "The journey is not over until the work can actually be reached. Every stage has a name, so you always know where it stands.",
-      analysisTitle: "Sakala reads your project",
-      analysisSub:
-        "Configuration detected from the repository, editable before the build runs.",
-      analysisRows: [
-        { k: "Repository", v: "you/portfolio", ok: false },
-        { k: "Branch", v: "main", ok: false },
-        { k: "Builder", v: "Dockerfile detected", ok: true },
-        { k: "Port", v: "3000", ok: false },
-      ],
-      builderLabel: "Builder order",
-      builderSteps: ["Your Dockerfile", "Railpack", "Manual setup"],
-      analysisCaption:
-        "The stack is recognized from your Dockerfile or through Railpack. The result is there to inspect, not hidden.",
-      deployLabel: "Deployment #1",
-      meta: [
-        { k: "Commit", v: "a3f9c21" },
-        { k: "Branch", v: "main" },
-        { k: "Trigger", v: "Manual deploy" },
-        { k: "Started", v: "08:41:02" },
-      ],
-      stages: [
-        { name: "Cloning repository", time: "08:41:02" },
-        { name: "Analyzing project", time: "08:41:05" },
-        { name: "Building image", time: "08:41:32" },
-        { name: "Starting container", time: "08:41:42" },
-        { name: "Checking health", time: "08:41:49" },
-      ],
-      stateDone: "done",
-      stateRunning: "running",
-      statePending: "pending",
-      arrivalTitle: "Your project is live",
-      arrivalSub: "Finished in 47 seconds. Publicly reachable now.",
-      url: "https://portfolio.sakala.app",
-      open: "Open site",
-      appTitle: "Hello, world.",
-      refrain: "Here it is.",
-      deployCaption:
-        "Five named stages, and their consequence: the same work, now with an address.",
-      note: "An illustration with sample data, not a Console screenshot.",
-    },
-
-    clarity: {
-      eyebrow: "Clarity",
-      title: "Simple does not have to mean hidden.",
-      lead: "Magic may happen. Mystery does not have to. When something fails, you deserve to know at which stage, and why.",
-      bannerTitle: "Deployment failed",
-      bannerSub:
-        "Stopped at Checking health. The explanation and the log are below.",
-      stages: [
-        { name: "Cloning repository", time: "08:41:02", state: "done" },
-        { name: "Analyzing project", time: "08:41:05", state: "done" },
-        { name: "Building image", time: "08:41:32", state: "done" },
-        { name: "Starting container", time: "08:41:42", state: "done" },
-        { name: "Checking health", time: "08:42:12", state: "failed" },
-      ],
-      stateDone: "done",
-      stateFailed: "failed",
-      explainLabel: "What happened",
-      explainTitle:
-        "The app is running, but it listens on port 5173 instead of the expected 3000.",
-      checkLabel: "Check",
-      checks: [
-        "the PORT variable and bind address",
-        "the port exposed in the Dockerfile",
-        "the runtime log below",
-      ],
-      logLabel: "Log",
-      logs: [
-        {
-          t: "08:41:42",
-          m: "Container started · portfolio@a3f9c21",
-          error: false,
-        },
-        {
-          t: "08:41:42",
-          m: "Health check → 127.0.0.1:31042 (port 3000), timeout 30s",
-          error: false,
-        },
-        {
-          t: "08:41:45",
-          m: "app: listening on http://localhost:5173",
-          error: false,
-        },
-        {
-          t: "08:42:12",
-          m: "Health check failed: no response on port 3000 after 30s",
-          error: true,
-        },
-      ],
-      caption:
-        "The failure points to one stage, is explained in plain words, and the log sits right beside it.",
-      note: "An illustration with sample data. In the Console, a failed deployment shows its stage, failure code, explanation, and logs.",
-    },
-
-    life: {
-      eyebrow: "Continuation",
-      title: "Deployment is not the end of the story.",
-      lead: "A living work can be opened, shared, learned from, and improved. Some of it becomes a starting point for someone else.",
-      root: "A living work",
-      branches: ["Opened", "Shared", "Learned from", "Improved"],
-      onward: "Becomes a template",
-      newWork: "New work",
-      caption: "A living work can give rise to the next one.",
-      note: "Showcase, templates, and learning are product direction, not yet available.",
-      more: "See the product direction",
-    },
-
-    open: {
-      eyebrow: "Open",
-      title: "What helps people learn should itself be open to learning from.",
-      lead: "Sakala's flows, contracts, and technical trade-offs are open so they can be read, corrected, and built on together.",
-      facts: [
-        { label: "Source", value: "Public" },
-        { label: "License", value: "Apache-2.0" },
-        {
-          label: "Architecture",
-          value: "Documented",
-          href: "/docs/proyek/architecture",
-        },
-        { label: "Decisions", value: "Recorded", href: "/docs/proyek/adr" },
-        { label: "Contributions", value: "Open" },
-        { label: "Pilot runtime", value: "Supported by GMEDIA" },
-        { label: "Self-host", value: "Under test" },
-      ],
-      factsCaption: "Evidence that Sakala is open, not just a label.",
-      human:
-        "Technology is a tool. What matters is what people can finally bring into being with it.",
-      stewardship:
-        "Sakala is an open-source project initiated by the Sakala Maintainers and supported by GMEDIA as founding sponsor and infrastructure supporter.",
-      cta: "Read about governance",
-    },
-
-    finale: {
-      title: "What will you bring to life?",
-      lead: "Every project begins as a possibility.",
-      cta: "Sign up and deploy",
-      ctaNote: "Usage limits apply during the pilot.",
-      followTitle: "Follow the progress",
-      followLead:
-        "Sakala is built in the open. Every step can be followed from here.",
-      follow: [
-        {
-          key: "github",
-          label: "Follow on GitHub",
-          note: "Star or watch for release news",
-        },
-        {
-          key: "rss",
-          label: "Subscribe to the changelog RSS",
-          note: "Every publicly visible change",
-        },
-        {
-          key: "roadmap",
-          label: "See the roadmap",
-          note: "Direction, not dates",
-        },
-      ],
-      latestTitle: "Latest progress",
-      latestAll: "All updates",
-      docs: "Read the documentation",
-    },
-  },
+  /** Beranda v5; bentuknya di `home.ts`. */
+  home: homeEn,
 
   philosophy: {
     metaTitle: "Sakala Philosophy — Manifesting Code into Reality",
@@ -337,8 +118,15 @@ export const en: Dictionary = {
     taglineTitle: "Manifesting Code into Reality",
     taglineBody:
       "The tagline is not a turn of phrase. It names the actual work: helping something abstract become present, openable, and testable against the real world.",
-    /** Empty until the English homepage is rewritten (homepage v5). */
-    refrains: [],
+    /** The poetic lines that used to open the homepage chapters. Since
+     *  homepage v5 the homepage headings are literal, and these lines live
+     *  here. "Every project begins as a possibility." also closes the
+     *  homepage. */
+    refrains: [
+      "Every project begins as a possibility.",
+      "Simple does not have to mean hidden.",
+      "What helps people learn should itself be open to learning from.",
+    ],
     filterTitle: "The product filter",
     filterLead:
       "Before a major feature enters the roadmap, these questions are asked.",
@@ -365,10 +153,10 @@ export const en: Dictionary = {
       "Sakala is in its pilot. Anyone can sign up and use it at no cost, within limits on projects, containers, and builds per hour. There is no uptime guarantee yet, so it is not a fit for important applications.",
     disclaimerLink: "See the pilot limits",
     pillarsTitle: "The product journey",
-    pillarsStatusDate: "Status as of 24 November 2026.",
+    pillarsStatusDate: "Status as of 30 November 2026.",
     pillars: [
       {
-        name: "Create",
+        name: "Connect",
         question: "Where does this work begin?",
         items: [
           { label: "connect a public GitHub repository", status: "available" },
@@ -381,7 +169,7 @@ export const en: Dictionary = {
         ],
       },
       {
-        name: "Manifest",
+        name: "Build",
         question: "How does this source become something alive?",
         items: [
           {
@@ -413,7 +201,7 @@ export const en: Dictionary = {
         ],
       },
       {
-        name: "Operate",
+        name: "Run",
         question: "Once alive, how is the application kept healthy?",
         items: [
           {
@@ -446,7 +234,7 @@ export const en: Dictionary = {
             status: "testing",
           },
           {
-            label: "managed S3 buckets, a limited pilot being prepared",
+            label: "managed S3 buckets, limited pilot from 7 December",
             status: "building",
           },
           {
@@ -479,38 +267,9 @@ export const en: Dictionary = {
     ],
     cardsTitle: "What it looks like in the Console",
     cardsLead:
-      "The Console design puts status first: every project shows at a glance whether it is live, being built, or failed.",
-    cards: [
-      {
-        name: "portfolio",
-        repo: "you/portfolio",
-        state: "live",
-        stateLabel: "Live",
-        body: "Hello, world.",
-        time: "2 hours ago",
-      },
-      {
-        name: "final-project",
-        repo: "you/final-project",
-        state: "deploying",
-        stateLabel: "Deploying",
-        body: "Building image…",
-        time: "started 1 minute ago",
-      },
-      {
-        name: "notes-api",
-        repo: "you/notes-api",
-        state: "failed",
-        stateLabel: "Failed",
-        body: "Health check failed",
-        time: "yesterday",
-      },
-    ],
-    cardsAction: "View details",
+      "Every project shows its state, its address, and the path a visitor takes to reach the app.",
     cardsCaption:
-      "Project cards on the Dashboard: name, repository, state, preview, and one action.",
-    cardsNote:
-      "An illustration based on the Console design, with sample data. Not a screenshot.",
+      "The overview tab of a project in the Console, which is in Indonesian for now. Taken from our test environment, hence the staging address.",
     boundaryTitle: "What we deliberately avoid becoming",
     boundaryLead:
       "Keeping an identity matters more than chasing feature parity.",

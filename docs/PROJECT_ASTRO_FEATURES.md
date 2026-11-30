@@ -67,20 +67,15 @@ tidak menambah host pihak ketiga saat runtime.
 
 ### Progressive Enhancement Motion
 
-Landing memakai dua skrip kecil. Sejak 30 November 2026 beranda Indonesia
-menambah satu modul, `src/scripts/home-motion.ts`, yang memakai `motion/mini`
-untuk dua urutan yang bisa dijeda; lihat "Gerak v5" di
-`docs/PROJECT_LANDING_BUILD.md`.
+Gerak beranda ada di `src/scripts/home-motion.ts`, yang memakai `motion/mini`
+untuk dua urutan yang bisa dijeda, dan `src/scripts/hero-flow.ts` (Canvas 2D);
+lihat "Gerak v5" di `docs/PROJECT_LANDING_BUILD.md`. Halaman lain tidak memuat
+skrip gerak.
 
 Skrip inline pada `<head>` memasang `data-motion="on"` sebelum paint, hanya bila
 JavaScript berjalan dan pengguna tidak meminta pengurangan gerak. Seluruh aturan
 penyembunyian awal digerbangi atribut itu, sehingga tanpa JavaScript konten
 naratif tampil apa adanya dan tidak pernah tersembunyi permanen.
-
-Modul `src/scripts/becoming.ts` memakai `IntersectionObserver` untuk menyalakan
-elemen saat masuk viewport. Elemen bertanda `data-sequence` menyalakan anaknya
-secara berurutan; ini dipakai hanya untuk tahap deployment, karena ia memang
-proses yang bergerak melewati tahap bernama.
 
 Jangan menambah library animasi lain tanpa menunjukkan mengapa primitif ini
 dan Motion tidak memadai. Untuk gerak yang terikat guliran, pakai CSS
