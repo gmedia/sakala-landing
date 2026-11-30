@@ -32,6 +32,19 @@ versinya di file ini.
   bawaan opsi A (1 container worker, 2 jadwal aktif, jarak minimal 15 menit,
   1 run bersamaan per workspace). Statusnya Accepted karena worker dan
   jadwal sudah berjalan di `sakala.dev` sejak 30 November 2026.
+- ADR-023 (Proposed): Valkey terkelola untuk project. Setiap Valkey milik
+  workspace dan berjalan di container sendiri di bawah gVisor, di network
+  internal dengan alamat tetap yang diikuti semua container project yang
+  memasangnya, tanpa port di host dan tanpa pengecualian egress baru. Mode
+  dipilih saat membuat: cache (tanpa persistensi, `allkeys-lru`) atau
+  persisten untuk antrean dan sesi (AOF, `noeviction`, backup malam).
+  `REDIS_URL`, `REDIS_HOST`, `REDIS_PORT`, dan `REDIS_PASSWORD` disuntik saat
+  deploy; kuota `max_valkeys` dan `max_valkey_memory_mb` default 0. ADR ini
+  memuat hitungan kapasitas node production dan keputusan maintainer per
+  24 November 2026: kuota bawaan 0 dengan pilot per profil batas, versi
+  pemberitahuan privasi tersendiri sebelum dibuka di `sakala.dev`, dan
+  anggaran memori node 384 MB. Statusnya tetap Proposed sampai Valkey
+  pertama melayani project di production. Roadmap menautkannya.
 
 ### Changed
 

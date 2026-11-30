@@ -160,8 +160,10 @@ dibuka setelah pemberitahuan privasi versi baru berlaku.
 ([ADR-022](/docs/proyek/adr#adr-022--worker-processes-and-scheduled-jobs-for-projects),
 Accepted) tersedia di `sakala.dev` sejak 30 November 2026. Kuota bawaannya
 satu container worker, dua jadwal aktif dengan jarak paling dekat 15 menit,
-dan satu run bersamaan per workspace. Redis atau Valkey terkelola dikerjakan
-berikutnya, sebagai bagian dari layanan aplikasi. Layanan lain belum.
+dan satu run bersamaan per workspace. Valkey terkelola
+([ADR-023](/docs/proyek/adr#adr-023--managed-valkey-for-projects), Proposed)
+dikerjakan berikutnya, sebagai bagian dari layanan aplikasi. Layanan lain
+belum.
 
 ### Horizon H — Platformisasi
 
