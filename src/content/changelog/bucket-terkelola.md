@@ -18,8 +18,8 @@ proyek. Setelah bucket terpasang, tekan **Redeploy**: aplikasimu menerima
 lain yang dibaca disk `s3` Laravel dan SDK AWS for JavaScript.
 
 Bucket selalu privat. Browser membuka berkas lewat link sementara yang dibuat
-aplikasimu. Secret key hanya bisa dilihat pemilik workspace, bisa diganti kapan
-saja, dan isi bucket di-backup setiap malam.
+aplikasimu. Secret key hanya bisa dibuka pemilik workspace dan admin Sakala, bisa
+diganti kapan saja, dan isi bucket di-backup setiap malam.
 
 Selama pilot, kuota bucket bawaan setiap workspace adalah 0. Cara meminta
 kuota, contoh Laravel dan Node, dan batasan yang perlu diketahui ada di

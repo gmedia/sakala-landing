@@ -18,8 +18,8 @@ page. Once a bucket is attached, press **Redeploy**: your app receives
 other variables that Laravel's `s3` disk and the AWS SDK for JavaScript read.
 
 Buckets are always private. Browsers open files through temporary links your
-app creates. Only workspace owners can reveal the secret key, it can be
-replaced at any time, and bucket contents are backed up every night.
+app creates. Only workspace owners and Sakala admins can reveal the secret key, it can
+be replaced at any time, and bucket contents are backed up every night.
 
 During the pilot every workspace starts with a bucket quota of 0. How to ask
 for a quota, Laravel and Node examples, and the limits to know about are in
