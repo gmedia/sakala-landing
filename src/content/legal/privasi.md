@@ -144,7 +144,7 @@ Sakala memeriksa DNS domainmu dengan bertanya langsung ke nameserver domain itu,
 
 Sertifikat TLS untuk custom domain diterbitkan Let's Encrypt lewat protokol ACME, dan untuk itu nama domainmu dikirim ke Let's Encrypt. **Setiap sertifikat yang terbit tercatat di log Certificate Transparency, yaitu catatan publik semua sertifikat TLS yang bisa dibaca dan dicari siapa saja. Catatan itu tidak bisa dihapus siapa pun, termasuk kami.** Akibatnya, nama domain yang kamu pasang menjadi publik dan tetap tercatat walaupun kemudian kamu hapus dari Sakala. Jangan memasang nama domain yang mengungkap hal yang ingin kamu rahasiakan.
 
-Akun ACME yang dipakai untuk meminta sertifikat milik pengelola Sakala dan memakai alamat email pengelola, bukan emailmu. Sertifikat dan kuncinya disimpan di server Sakala Edge dan diterbitkan ulang kalau hilang. Lalu lintas ke custom domain langsung sampai ke server Sakala, tidak lewat proxy Cloudflare.
+Akun ACME yang dipakai untuk meminta sertifikat milik pengelola Sakala dan dibuat tanpa alamat email, sehingga tidak ada email yang dibagikan ke Let's Encrypt untuk akun ACME. Sertifikat dan kuncinya disimpan di server Sakala Edge dan diterbitkan ulang kalau hilang. Lalu lintas ke custom domain langsung sampai ke server Sakala, tidak lewat proxy Cloudflare.
 
 Admin Sakala bisa menonaktifkan custom domain untuk menangani abuse. Alasannya dikirim ke pemilik workspace dan dicatat di jejak audit.
 
