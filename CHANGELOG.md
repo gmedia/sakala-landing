@@ -19,6 +19,8 @@ versinya di file ini.
 
 ## [Unreleased]
 
+## [0.3.16] - 2026-11-30
+
 ### Changed
 
 - Beranda Bahasa Indonesia disusun ulang (v5): h1 "Project di laptop, sekarang
@@ -41,6 +43,8 @@ versinya di file ini.
 
 ### Added
 
+- Entri changelog situs "Worker dan jadwal untuk setiap proyek" (id dan en),
+  tersedia di sakala.dev sejak 30 November 2026.
 - Dependency `@lucide/astro` untuk ikon beranda, dirender sebagai SVG saat
   build tanpa JavaScript.
 
@@ -629,7 +633,8 @@ sampai workflow release (#1 sampai #21).
   Source (#19).
 - Dependency diperbarui ke versi terbaru (#13).
 
-[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.15...HEAD
+[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.16...HEAD
+[0.3.16]: https://github.com/gmedia/sakala-landing/compare/v0.3.15...v0.3.16
 [0.3.15]: https://github.com/gmedia/sakala-landing/compare/v0.3.14...v0.3.15
 [0.3.14]: https://github.com/gmedia/sakala-landing/compare/v0.3.13...v0.3.14
 [0.3.13]: https://github.com/gmedia/sakala-landing/compare/v0.3.12...v0.3.13
