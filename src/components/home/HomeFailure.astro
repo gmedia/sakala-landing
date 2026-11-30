@@ -21,7 +21,7 @@ const card = c.card;
   tone="depth"
   size="compact"
   labelledby="failure-title"
-  class="overflow-clip"
+  class="fail-surface overflow-clip"
 >
   <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-center lg:gap-14">
     <div>
@@ -85,6 +85,27 @@ const card = c.card;
     );
     opacity: 0.35;
     pointer-events: none;
+  }
+
+  /* Permukaan gelap masuk sebagai panel bersudut bulat yang melebar sampai
+     penuh selebar layar: pergantian dari bagian terang ke momen gagal
+     terasa sebagai satu peristiwa. Terikat guliran, hanya `clip-path`. */
+  @supports (animation-timeline: view()) {
+    [data-motion="on"] .fail-surface {
+      animation: fail-surface-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+
+  @keyframes fail-surface-in {
+    from {
+      clip-path: inset(0 4vw round 2.5rem);
+    }
+
+    to {
+      clip-path: inset(0 0 round 0);
+    }
   }
 
   /* Sebelum urutan diputar (hanya bila gerak aktif): tahap belum berjalan,

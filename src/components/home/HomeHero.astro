@@ -35,8 +35,10 @@ const { c, lang } = Astro.props;
     aria-hidden="true"
   ></div>
 
+  <div class="hero-traces absolute inset-0 -z-20" aria-hidden="true"></div>
+
   <div class="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-center lg:gap-10 xl:gap-14">
-    <div>
+    <div data-hero-text>
       <p class="artifact-label text-primary">{c.kicker}</p>
       <h1
         id="home-title"
@@ -82,12 +84,30 @@ const { c, lang } = Astro.props;
 </Chapter>
 
 <script>
-  /* Skrip urutan dimuat setelah halaman selesai dimuat, dan hanya bila
-     gerak aktif. Dengan begitu ia tidak berebut jaringan dengan CSS dan
-     gambar layar pertama, dan pengunjung yang meminta pengurangan gerak
-     tidak mengunduhnya sama sekali. */
+  /* Skrip gerak dimuat setelah halaman selesai dimuat, dan hanya bila gerak
+     aktif. Dengan begitu ia tidak berebut jaringan dengan CSS dan gambar
+     layar pertama, dan pengunjung yang meminta pengurangan gerak tidak
+     mengunduhnya sama sekali.
+
+     Aliran di kisi latar (canvas) hanya untuk layar lebar: di HP hero satu
+     kolom, tidak ada celah untuk dilalui, dan baterai lebih berharga. Ia
+     dipasang lebih dulu supaya sudah mendengar ketika putaran deployment
+     dimulai. */
+  const WIDE = "(min-width: 64rem)";
+
+  async function start() {
+    const run = document.querySelector<HTMLElement>("[data-deploy-run]");
+    const section = run?.closest<HTMLElement>("section");
+    const text = section?.querySelector<HTMLElement>("[data-hero-text]");
+    const shot = section?.querySelector<HTMLElement>(".console-shot");
+    if (run && section && text && shot && matchMedia(WIDE).matches) {
+      const { mountHeroFlow } = await import("../../scripts/hero-flow");
+      mountHeroFlow(section, run, text, shot);
+    }
+    await import("../../scripts/home-motion");
+  }
+
   if (document.documentElement.dataset.motion === "on") {
-    const start = () => import("../../scripts/home-motion");
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
   }

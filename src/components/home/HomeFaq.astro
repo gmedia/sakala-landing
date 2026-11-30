@@ -26,7 +26,10 @@ const { c, lang } = Astro.props;
     <div class="divide-y divide-border border-y border-border">
       {c.items.map((item) => (
         <details class="faq group">
-          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-ink hover:text-primary-dark">
+          <summary
+            data-spot
+            class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-ink hover:text-primary-dark"
+          >
             <span>{item.q}</span>
             <span
               class="faq-marker grid size-6 shrink-0 place-items-center rounded-full border border-border-strong text-muted"

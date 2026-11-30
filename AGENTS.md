@@ -141,7 +141,7 @@ Use actual Figma/design-system ramps instead of guessing missing shades.
 - Keep Astro static-first.
 - Do not add a runtime server for landing storytelling.
 - Prefer Astro components, semantic HTML, CSS, and minimal isolated browser JS.
-- Do not add React/Vue/Svelte islands or animation libraries without measured need and explicit rationale.
+- Do not add React/Vue/Svelte islands or animation libraries without measured need and explicit rationale. The rationale and measured size go in `docs/PROJECT_LANDING_BUILD.md` (see "Gerak v5" for Motion).
 - Keep Tailwind CSS v4 through current Vite setup.
 - Preserve current i18n route behavior.
 - Preserve SEO/canonical/hreflang/structured-data work.
@@ -160,6 +160,28 @@ Only one thing becomes at a time.
 - Respect `prefers-reduced-motion`.
 - No long scroll hijacking.
 - No decorative WebGL, cursor gimmicks, floating particles, or autoplay hero video.
+
+Amended 2026-11-30 by the maintainer (`docs/landing/HOME_V5_AMENDMENT.md`,
+"Lapisan gerak"): the homepage may carry expressive visuals within these
+limits. Everything outside them stays as above.
+
+- **One living visual, tied to a process.** The hero may run a canvas layer
+  that shows the same thing as its artifact (source flowing into Sakala, the
+  app flowing out). It follows the deployment sequence and stops with it; it
+  never loops on its own. Free-floating particles and ambient backgrounds
+  are still out.
+- **Cursor light only on things that can be clicked,** plus the hero grid
+  around the pointer. No custom cursors, trails, or magnetic elements.
+- **Static fallback is designed, not blank.** Without JavaScript or with
+  `prefers-reduced-motion` no canvas is created and the page shows its final
+  state with a static background.
+- **Budget.** Homepage JavaScript stays under about 100 KB gzip, loaded
+  after `load`. Anything that moves for more than 5 seconds can be paused,
+  nothing flashes more than 3 times a second, and loops stop when the tab is
+  hidden or the section leaves the viewport.
+- **Honest.** A visual must not suggest a feature that does not exist.
+- A heavier renderer (WebGL, Rive, Lottie) still needs a written reason and
+  a measured size in `docs/PROJECT_LANDING_BUILD.md` before it is added.
 
 ## Artifact rules
 

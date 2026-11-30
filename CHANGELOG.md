@@ -29,6 +29,13 @@ versinya di file ini.
   mark penutup bergerak mengikuti guliran (CSS scroll-driven animation).
   Tombol memberi umpan balik, jawaban FAQ membuka dengan halus, dan
   perpindahan halaman memakai View Transitions bawaan browser.
+- Visual ekspresif di beranda Indonesia, sesuai amandemen `AGENTS.md`
+  ("Motion rules"): aliran cahaya di kisi hero yang masuk ke kartu deployment
+  lalu keluar ke tangkapan Console (Canvas 2D, layar lebar saja, mengikuti
+  tombol Jeda), cahaya di tepi kartu deployment, sorotan kursor pada elemen
+  yang bisa diklik, tiga permintaan di diagram proyek, dan bagian "Kalau
+  gagal" yang masuk sebagai panel yang melebar. Tanpa JavaScript atau dengan
+  `prefers-reduced-motion` tidak ada canvas; latarnya jejak statis.
 - Dependency `motion` 14.14.0 (MIT) untuk dua urutan di atas, dipakai lewat
   `motion/mini`. Alasan dan ukurannya di `docs/PROJECT_LANDING_BUILD.md`.
 
@@ -38,6 +45,8 @@ versinya di file ini.
   kiri, putaran deployment di kanan, tangkapan Console di bawahnya. h1,
   salinan, dan urutan bagian tidak berubah.
 - Nomor tiga langkah kini lencana berisi warna (sebelumnya garis luar).
+- Baris fakta di "Kodenya terbuka" kini bisa diklik seluruhnya, dan tangkapan
+  Console hero berbingkai teal.
 
 ### Fixed
 

@@ -178,6 +178,107 @@ a {
   box-shadow: none;
 }
 
+/* ---------- sorotan kursor ----------
+   Sorotan lembut yang mengikuti kursor di atas elemen yang bisa diklik
+   (`data-spot`): tombol, baris fakta, entri rilis, pertanyaan FAQ. Posisi
+   kursor ditulis `home-motion.ts` ke `--spot-x` dan `--spot-y`; tanpa skrip
+   itu (`.spot-live` tidak ada) tidak ada sorotan sama sekali. Sorotannya
+   paling pekat 12%, jadi kontras teks di atasnya tidak berubah berarti. */
+.spot-live [data-spot] {
+  position: relative;
+  isolation: isolate;
+}
+
+.spot-live [data-spot]::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  content: "";
+  background: radial-gradient(
+    11rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-color, rgb(15 118 110 / 12%)),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .spot-live [data-spot]:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Di tombol berwarna, sorotannya terang dan duduk di atas latar tombol. */
+.spot-live .btn[data-spot] {
+  overflow: hidden;
+}
+
+.spot-live .btn[data-spot]::after {
+  z-index: 0;
+  --spot-color: rgb(255 255 255 / 16%);
+}
+
+/* ---------- latar hero ----------
+   Jejak statis di kisi: beberapa ruas garis teal di pita atas hero, sejajar
+   garis kisi (kelipatan 42 px dari kiri atas). Inilah latar yang terlihat
+   tanpa JavaScript dan dengan `prefers-reduced-motion`. Bila gerak aktif di
+   layar lebar, canvas `.hero-flow` (hero-flow.ts) menggambar denyut yang
+   berjalan di kisi yang sama. Hanya di layar lebar: di HP pita ini berisi
+   judul. */
+@media (min-width: 64rem) {
+  .hero-traces {
+    background-image:
+      linear-gradient(90deg, transparent, rgb(15 118 110 / 55%)),
+      linear-gradient(90deg, transparent, rgb(15 118 110 / 40%)),
+      linear-gradient(rgb(15 118 110 / 45%), transparent),
+      radial-gradient(circle, var(--color-primary) 2.5px, transparent 3px),
+      radial-gradient(circle, var(--color-primary) 2.5px, transparent 3px);
+    background-repeat: no-repeat;
+    background-position:
+      84px 84px,
+      294px 126px,
+      630px 0,
+      329px 80px,
+      623px 122px;
+    background-size:
+      252px 1px,
+      336px 1px,
+      1px 126px,
+      9px 9px,
+      9px 9px;
+  }
+}
+
+/* Tangkapan Console hero berbingkai teal: ia hasil deployment di atasnya.
+   Bila gerak aktif, bingkainya netral sampai putaran deployment sampai
+   Live (`is-live`, dipasang home-motion.ts), lalu menyala. */
+.hero-shot .console-shot {
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 4px rgb(15 118 110 / 10%),
+    0 36px 70px -36px rgb(15 118 110 / 45%);
+  transition:
+    border-color 700ms ease,
+    box-shadow 700ms ease;
+}
+
+[data-motion="on"] .hero-shot:not(.is-live) .console-shot {
+  border-color: var(--color-border);
+  box-shadow: none;
+}
+
+.hero-flow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -10;
+  width: 100%;
+  pointer-events: none;
+}
+
 .skip-link {
   position: fixed;
   z-index: 100;
@@ -608,17 +709,6 @@ html:not([data-motion="on"]) .stage .stage-state-done,
     animation-range: entry 0% cover 42%;
   }
 
-  /* Kisi latar hero bergeser lebih lambat daripada isinya. */
-  [data-motion="on"] .possibility-field {
-    top: -4.5rem;
-    animation-name: field-drift;
-    animation-duration: auto;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: scroll(root);
-    animation-range: 0 100vh;
-  }
-
   /* Mark di penutup menggambar dirinya saat pengunjung tiba di sana. */
   [data-motion="on"] .mark-draw path {
     stroke-dasharray: 1;
@@ -634,12 +724,6 @@ html:not([data-motion="on"]) .stage .stage-state-done,
 @keyframes hero-shot-settle {
   from {
     transform: perspective(90rem) rotateX(9deg) scale(0.955);
-  }
-}
-
-@keyframes field-drift {
-  to {
-    transform: translateY(4.5rem);
   }
 }
 

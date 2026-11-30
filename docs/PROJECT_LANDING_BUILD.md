@@ -35,15 +35,20 @@ dibaca, dan hero memakai potongan khusus HP. Ikon dari `@lucide/astro`
 Arah dan batasnya ada di `docs/landing/HOME_V5_AMENDMENT.md`, bagian "Lapisan
 gerak". Beranda v5 tidak lagi memakai `.becoming`; geraknya tiga jenis.
 
-| Gerak                           | Tempat                                | Cara                                                |
-| ------------------------------- | ------------------------------------- | --------------------------------------------------- |
-| Putaran deployment (hero)       | `DeployRun`, `scripts/home-motion.ts` | garis waktu Motion di atas Web Animations API       |
-| Kartu gagal                     | `ClarityArtifact` dengan `animated`   | garis waktu yang sama, diputar sekali saat terlihat |
-| Tangkapan hero rebah lalu tegak | `.hero-shot` di `global.css`          | CSS scroll-driven animation (`animation-timeline`)  |
-| Rel dan nomor tiga langkah      | `HomeSteps`                           | CSS scroll-driven animation                         |
-| Diagram proyek tersusun         | `ProjectDiagram`                      | CSS scroll-driven animation, jendela per `--part`   |
-| Mark penutup menggambar diri    | `BrandMark` dengan `draw`             | CSS scroll-driven animation                         |
-| Tombol, FAQ, pindah halaman     | `.btn`, `HomeFaq`, `@view-transition` | transisi CSS dan View Transitions lintas dokumen    |
+| Gerak                           | Tempat                                | Cara                                               |
+| ------------------------------- | ------------------------------------- | -------------------------------------------------- |
+| Putaran deployment (hero)       | `DeployRun`, `scripts/home-motion.ts` | garis waktu Motion di atas Web Animations API      |
+| Cahaya di tepi kartu deployment | `.deploy-run-ring`                    | bagian dari garis waktu yang sama                  |
+| Aliran di kisi hero             | `scripts/hero-flow.ts`, `.hero-flow`  | Canvas 2D, mengikuti event `run:*` dari putaran    |
+| Kartu gagal                     | `ClarityArtifact` dengan `animated`   | garis waktu Motion, diputar sekali saat terlihat   |
+| Tiga permintaan di diagram      | `ProjectDiagram`, `home-motion.ts`    | garis waktu Motion, sekali saat diagram di tengah  |
+| Tangkapan hero rebah lalu tegak | `.hero-shot` di `global.css`          | CSS scroll-driven animation (`animation-timeline`) |
+| Rel dan nomor tiga langkah      | `HomeSteps`                           | CSS scroll-driven animation                        |
+| Diagram proyek tersusun         | `ProjectDiagram`                      | CSS scroll-driven animation, jendela per `--part`  |
+| Bagian gagal melebar            | `.fail-surface` di `HomeFailure`      | CSS scroll-driven animation pada `clip-path`       |
+| Mark penutup menggambar diri    | `BrandMark` dengan `draw`             | CSS scroll-driven animation                        |
+| Sorotan kursor                  | `[data-spot]` di `global.css`         | CSS; posisi kursor ditulis `home-motion.ts`        |
+| Tombol, FAQ, pindah halaman     | `.btn`, `HomeFaq`, `@view-transition` | transisi CSS dan View Transitions lintas dokumen   |
 
 Aturan yang dipegang semuanya:
 
@@ -57,8 +62,9 @@ Aturan yang dipegang semuanya:
   muncul.
 - **Keadaan sementara tidak dibacakan.** Teks "menunggu" dan "berjalan"
   `aria-hidden`; pembaca layar menerima keadaan akhir tiap tahap.
-- **Putaran hero bisa dijeda.** Lamanya sekitar 5,5 detik dan ia mulai
-  sendiri, jadi ada tombol Jeda, Lanjutkan, dan Putar ulang.
+- **Putaran hero bisa dijeda.** Bersama aliran di latarnya ia berjalan
+  sekitar 8 detik dan mulai sendiri, jadi ada tombol Jeda, Lanjutkan, dan
+  Putar ulang yang berlaku untuk keduanya.
 - **Gerak terikat guliran hanya menganimasikan `transform` dan `opacity`**
   (kecuali warna tiga lencana langkah dan goresan mark), dan hanya aktif di
   dalam `@supports (animation-timeline: view())`. Browser tanpa dukungan
@@ -90,11 +96,40 @@ pengunjung); `ClientRouter` Astro (View Transitions lintas dokumen bawaan
 browser memberi efek yang sama tanpa JavaScript); island framework UI
 (interaksinya satu tombol, skrip biasa lebih ringan).
 
-Ukuran (gzip, build 30 November 2026): modul urutan beserta Motion 6,8 KB,
-pemuatnya 1,0 KB. Modul dimuat lewat `import()` setelah `load` dan hanya
-bila `data-motion="on"`, jadi tidak berebut jaringan dengan CSS dan gambar
-layar pertama, dan pengunjung yang meminta pengurangan gerak tidak
-mengunduhnya.
+#### Aliran di kisi hero: Canvas 2D tanpa pustaka
+
+`scripts/hero-flow.ts` menggambar denyut yang berjalan di garis kisi
+`.possibility-field` (sel 42 px) dengan Canvas 2D bawaan browser. Rutenya
+dihitung dari posisi teks, kartu, dan tangkapan: masuk lewat pita di atas
+teks, celah antara teks dan kartu, tepi kanan, atau atas; keluar lewat celah
+yang sama menuju tangkapan. Rute tidak pernah melintasi kotak teks.
+
+Kenapa tidak WebGL (three.js, ogl), Rive, atau Lottie: yang digambar belasan
+ruas garis dan beberapa lingkaran per frame, jauh di bawah titik ketika GPU
+dibutuhkan, dan bentuknya milik halaman ini sendiri, jadi pustaka hanya akan
+menyumbang pembungkus konteks. Rive dan Lottie butuh aset yang dibuat di alat
+desainnya. Canvas 2D menutup kebutuhan ini dengan 2,4 KB.
+
+Ia tidak berjalan sendiri. `home-motion.ts` mengirim `run:start`,
+`run:pause`, `run:resume`, `run:live`, dan `run:done` dari elemen
+`[data-deploy-run]`; aliran masuk selama deployment berjalan, keluar setelah
+Live, lalu berhenti. Garis waktu putaran ditahan sampai aliran keluar
+selesai, jadi tombol Jeda berlaku untuk keduanya. Sesudah itu canvas hanya
+menggambar ketika kursor bergerak di hero (kisi di sekitarnya menyala dan
+percikan pendek berjalan dari persimpangan terdekat).
+
+Batasnya: hanya dimuat bila `data-motion="on"` dan lebar layar minimal 64rem.
+Loop `requestAnimationFrame` berhenti ketika tidak ada yang digambar, ketika
+tab tersembunyi, dan ketika hero keluar layar. Tanpa canvas, latar hero
+adalah `.hero-traces`: beberapa ruas statis di kisi yang sama.
+
+#### Ukuran
+
+Gzip, build 30 November 2026: modul urutan beserta Motion 7,3 KB, aliran
+kisi 2,4 KB, pemuatnya 1,2 KB. Semuanya dimuat lewat `import()` setelah
+`load` dan hanya bila `data-motion="on"`, jadi tidak berebut jaringan dengan
+CSS dan gambar layar pertama, dan pengunjung yang meminta pengurangan gerak
+tidak mengunduhnya.
 
 Dua jebakan build yang sudah kena:
 

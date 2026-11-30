@@ -37,10 +37,16 @@ const data = nodes.filter((n) => ["database", "bucket"].includes(n.key));
   class="project-diagram dot-canvas rounded-2xl border border-border bg-background-soft p-4 sm:p-6"
   role="group"
   aria-label={label}
+  data-request-run
 >
   <div class="diagram-group diagram-part" style="--part: 0">
     <p class="diagram-group-label">{groups.address}</p>
-    <div class="flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3">
+    <div class="relative flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3">
+      <span
+        class="diagram-ping"
+        data-run="ping-address"
+        aria-hidden="true"
+      ></span>
       <HomeIcon name="globe" class="text-primary" />
       <span class="min-w-0 break-all font-mono text-sm text-ink">
         {address}
@@ -49,7 +55,7 @@ const data = nodes.filter((n) => ["database", "bucket"].includes(n.key));
   </div>
 
   <span class="diagram-link" style="--part: 1" aria-hidden="true">
-    <span class="diagram-pulse"></span>
+    <span class="diagram-pulse" data-run="request"></span>
   </span>
 
   <div class="diagram-group diagram-part" style="--part: 2">
@@ -57,9 +63,12 @@ const data = nodes.filter((n) => ["database", "bucket"].includes(n.key));
     <ul class="m-0 grid list-none gap-3 p-0 sm:grid-cols-3">
       {processes.map((node, index) => (
         <li
-          class="diagram-node rounded-xl border border-border bg-surface px-4 py-3"
+          class="diagram-node relative rounded-xl border border-border bg-surface px-4 py-3"
           style={`--part: ${3 + index}`}
         >
+          {node.key === "web" && (
+            <span class="diagram-ping" data-run="ping-web" aria-hidden="true" />
+          )}
           <span class="flex items-center gap-2 font-display text-sm font-semibold text-ink">
             <HomeIcon name={node.key as HomeIconName} class="text-primary" />
             {node.name}
@@ -169,7 +178,8 @@ const data = nodes.filter((n) => ["database", "bucket"].includes(n.key));
   /* `is:inline` supaya gaya gerak ini ikut di HTML dan tidak menambah
      permintaan CSS pemblokir render; lihat catatan di DeployRun.astro. */
   /* Titik yang berjalan dari alamat ke proses: satu permintaan pengunjung.
-     Hanya tampil ketika diagram disusun oleh guliran (lihat di bawah). */
+     Hanya tampil ketika `home-motion.ts` memutar tiga permintaan, setelah
+     diagramnya tersusun. */
   .diagram-pulse {
     position: absolute;
     top: 0;
@@ -179,6 +189,17 @@ const data = nodes.filter((n) => ["database", "bucket"].includes(n.key));
     border-radius: 999px;
     background: var(--color-primary);
     opacity: 0;
+  }
+
+  /* Nyala sesaat di kotak yang sedang dilewati permintaan. */
+  .diagram-ping {
+    position: absolute;
+    inset: -1px;
+    border: 2px solid var(--color-primary);
+    border-radius: inherit;
+    box-shadow: 0 0 0 4px rgb(15 118 110 / 14%);
+    opacity: 0;
+    pointer-events: none;
   }
 
   /* ---------- diagram tersusun saat digulir ----------
@@ -216,12 +237,6 @@ const data = nodes.filter((n) => ["database", "bucket"].includes(n.key));
       transform-origin: top;
       animation-name: diagram-link-in;
     }
-
-    [data-motion="on"] .project-diagram .diagram-pulse {
-      animation: diagram-pulse linear both;
-      animation-timeline: --diagram;
-      animation-range: cover 13% cover 24%;
-    }
   }
 
   @keyframes diagram-part-in {
@@ -241,23 +256,6 @@ const data = nodes.filter((n) => ["database", "bucket"].includes(n.key));
   @keyframes diagram-link-in {
     from {
       transform: scaleY(0);
-    }
-  }
-
-  @keyframes diagram-pulse {
-    0% {
-      opacity: 0;
-      transform: translateY(0);
-    }
-
-    15%,
-    80% {
-      opacity: 1;
-    }
-
-    100% {
-      opacity: 0;
-      transform: translateY(1.5rem);
     }
   }
 </style>

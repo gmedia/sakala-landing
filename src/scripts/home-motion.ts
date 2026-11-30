@@ -67,6 +67,10 @@ function settle(root: Element, controls: Controls | undefined): void {
 const STAGE_SECONDS = [0.5, 0.7, 1.5, 0.7, 0.6, 0.6];
 const RUN_LEAD = 0.35;
 const FLIP = 0.18;
+/** Jeda antara tahap terakhir selesai dan alamat muncul. */
+const LIVE_DELAY = 0.15;
+/** Lama aliran keluar di latar hero setelah alamatnya hidup. */
+const FLOW_OUT = 1.9;
 /** Baris log muncul pada tahap yang menghasilkannya: build, deploy,
  *  pengecekan, lalu selesai. Nilainya indeks tahap dan posisi di dalam
  *  tahap itu (0 sampai 1). */
@@ -162,18 +166,48 @@ function deploySequence(root: HTMLElement): Sequence {
     sequence.push([
       live,
       { opacity: SHOWN, transform: ["translateY(0.5rem)", "translateY(0)"] },
-      { at: end + 0.15, duration: 0.5, ease: EASE_OUT },
+      { at: end + LIVE_DELAY, duration: 0.5, ease: EASE_OUT },
     ]);
   }
   if (bloom) {
-    sequence.push([
-      bloom,
-      { opacity: SHOWN, transform: ["scale(0.85)", "scale(1)"] },
-      { at: end + 0.15, duration: 0.9, ease: EASE_OUT },
-    ]);
+    sequence.push(
+      [
+        bloom,
+        { opacity: SHOWN, transform: ["scale(0.85)", "scale(1)"] },
+        { at: end + LIVE_DELAY, duration: 0.9, ease: EASE_OUT },
+      ],
+      /* Garis waktu ditahan selama aliran keluar di latar masih berjalan
+         (hero-flow.ts), supaya tombol Jeda berlaku sampai semuanya diam. */
+      [bloom, { opacity: [1, 1] }, { at: end + 1.05, duration: FLOW_OUT }],
+    );
+  }
+
+  /* Cahaya yang berjalan mengelilingi tepi kartu selama deployment-nya
+     berjalan, lalu padam ketika alamatnya hidup. */
+  const ring = all(root, "ring")[0];
+  const spin = all(root, "ring-spin")[0];
+  hold(sequence, ring, { opacity: 0 });
+  if (ring && spin) {
+    sequence.push(
+      [ring, { opacity: SHOWN }, { at: RUN_LEAD, duration: 0.4 }],
+      [
+        spin,
+        { transform: ["rotate(0turn)", "rotate(2.5turn)"] },
+        { at: RUN_LEAD, duration: end - RUN_LEAD + 0.5, ease: "linear" },
+      ],
+      [ring, { opacity: HIDDEN }, { at: end + LIVE_DELAY, duration: 0.5 }],
+    );
   }
 
   return sequence;
+}
+
+/** Detik ketika alamatnya mulai muncul, dihitung dari awal garis waktu. */
+function liveAt(root: HTMLElement): number {
+  const count = all(root, "stage").length;
+  let clock = RUN_LEAD;
+  for (let i = 0; i < count; i++) clock += STAGE_SECONDS[i] ?? 0.6;
+  return clock + LIVE_DELAY;
 }
 
 function mountDeployRun(root: HTMLElement): void {
@@ -181,6 +215,9 @@ function mountDeployRun(root: HTMLElement): void {
   const label = root.querySelector<HTMLElement>("[data-run-toggle-label]");
   let controls: Controls | undefined;
   let run = 0;
+  let watch: (() => void) | undefined;
+  /** Latar hero (hero-flow.ts) mengikuti putaran ini lewat event. */
+  const emit = (name: string) => root.dispatchEvent(new CustomEvent(name));
 
   function show(state: "playing" | "paused" | "done"): void {
     if (!toggle || !label) return;
@@ -200,6 +237,23 @@ function mountDeployRun(root: HTMLElement): void {
     root.classList.add("is-running");
     show("playing");
     controls = animateSequence(deploySequence(root));
+    emit("run:start");
+    /* Tangkapan Console di bawahnya baru "menyala" ketika alamatnya hidup. */
+    const shot = root.closest("section")?.querySelector(".hero-shot");
+    shot?.classList.remove("is-live");
+    const active = controls;
+    const live = liveAt(root);
+    /* Menunggu saat alamatnya hidup dengan membaca waktu garis waktu, supaya
+       jeda ikut dihitung. Selagi dijeda pengamat ini berhenti. */
+    watch = () => {
+      if (current !== run || toggle?.dataset.state === "paused") return;
+      if (active.time >= live) {
+        shot?.classList.add("is-live");
+        emit("run:live");
+        watch = undefined;
+      } else requestAnimationFrame(() => watch?.());
+    };
+    watch();
     controls.then(() => {
       /* Putaran yang dibatalkan oleh putar ulang tidak boleh menutup
          putaran penggantinya. */
@@ -207,7 +261,9 @@ function mountDeployRun(root: HTMLElement): void {
       root.classList.add("is-done");
       root.classList.remove("is-running");
       settle(root, controls);
+      shot?.classList.add("is-live");
       show("done");
+      emit("run:done");
     });
   }
 
@@ -216,9 +272,12 @@ function mountDeployRun(root: HTMLElement): void {
     if (state === "playing") {
       controls?.pause();
       show("paused");
+      emit("run:pause");
     } else if (state === "paused") {
       controls?.play();
       show("playing");
+      emit("run:resume");
+      watch?.();
     } else {
       play();
     }
@@ -367,7 +426,92 @@ function mountFailure(root: HTMLElement): void {
   );
 }
 
+/* ---------- aliran request di diagram proyek ---------- */
+
+/** Tiga permintaan pengunjung berturut-turut: alamat menyala, titik turun
+ *  di garis penghubung, lalu kotak Web menerimanya. Berhenti sendiri. */
+const REQUESTS = 3;
+const REQUEST_SECONDS = 1.25;
+
+function requestSequence(root: HTMLElement): Sequence {
+  const sequence: Sequence = [];
+  const from = all(root, "ping-address")[0];
+  const dot = all(root, "request")[0];
+  const to = all(root, "ping-web")[0];
+  hold(sequence, from, { opacity: 0 });
+  hold(sequence, to, { opacity: 0 });
+  hold(sequence, dot, { opacity: 0, transform: "translateY(0)" });
+  for (let i = 0; i < REQUESTS; i++) {
+    const at = 0.1 + i * REQUEST_SECONDS;
+    if (from) {
+      sequence.push([
+        from,
+        { opacity: [0, 1, 0] },
+        { at, duration: 0.6, times: [0, 0.25, 1] },
+      ]);
+    }
+    if (dot) {
+      sequence.push([
+        dot,
+        {
+          opacity: [0, 1, 1, 0],
+          transform: ["translateY(0)", "translateY(1.5rem)"],
+        },
+        { at: at + 0.2, duration: 0.45, ease: "easeInOut" },
+      ]);
+    }
+    if (to) {
+      sequence.push([
+        to,
+        { opacity: [0, 1, 0] },
+        { at: at + 0.6, duration: 0.65, times: [0, 0.2, 1] },
+      ]);
+    }
+  }
+  return sequence;
+}
+
+function mountRequests(root: HTMLElement): void {
+  /* Menunggu diagram sampai di tengah layar, yaitu setelah ia selesai
+     tersusun oleh guliran. */
+  const stop = inView(
+    root,
+    () => {
+      stop();
+      const controls = animateSequence(requestSequence(root));
+      controls.then(() => settle(root, controls));
+    },
+    { margin: "-40% 0px -40% 0px" },
+  );
+}
+
+/* ---------- sorotan kursor ----------
+   Elemen bertanda `data-spot` (semuanya bisa diklik) mendapat sorotan
+   lembut yang mengikuti kursor. Skrip ini hanya mencatat posisinya ke dua
+   custom property; gambarnya milik CSS (`[data-spot]` di global.css). */
+function mountSpotlight(): void {
+  document.documentElement.classList.add("spot-live");
+  document.addEventListener(
+    "pointermove",
+    (event) => {
+      if (event.pointerType !== "mouse") return;
+      const target = (event.target as Element | null)?.closest<HTMLElement>(
+        "[data-spot]",
+      );
+      if (!target) return;
+      const box = target.getBoundingClientRect();
+      target.style.setProperty("--spot-x", `${event.clientX - box.left}px`);
+      target.style.setProperty("--spot-y", `${event.clientY - box.top}px`);
+    },
+    { passive: true },
+  );
+}
+
 if (document.documentElement.dataset.motion === "on") {
+  mountSpotlight();
+  document
+    .querySelectorAll<HTMLElement>("[data-request-run]")
+    .forEach(mountRequests);
   document
     .querySelectorAll<HTMLElement>("[data-deploy-run]")
     .forEach(mountDeployRun);

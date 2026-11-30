@@ -111,7 +111,36 @@ pustaka animasi kecil boleh dipakai untuk itu.
 
 Yang tidak berubah: tanpa JavaScript atau dengan `prefers-reduced-motion`
 halaman tampil lengkap di keadaan akhirnya; tidak ada scroll hijacking,
-smooth scroll buatan, efek kursor, WebGL, atau animasi yang berulang terus.
+smooth scroll buatan, atau animasi yang berulang terus.
+
+### Visual ekspresif (keputusan maintainer, 30 November 2026 malam)
+
+Lapisan pertama dinilai rapi tetapi masih tenang. Maintainer mengizinkan
+visual yang lebih berani dan mengamandemen `AGENTS.md` ("Motion rules")
+untuk itu. Yang dibuka, beserta batasnya:
+
+1. **Aliran di kisi hero.** Denyut cahaya teal berjalan di garis kisi latar:
+   masuk ke kartu deployment selama deployment-nya diputar, lalu keluar ke
+   tangkapan Console ketika alamatnya Live, dan bingkai tangkapan itu
+   menyala. Ini menggambarkan hal yang sama dengan kartunya ("Source →
+   Sakala → Reality"), bukan fitur lain. Alirannya mengikuti putaran
+   deployment, jadi berhenti bersamanya dan ikut tombol Jeda. Sesudah itu
+   canvas diam; kisi hanya menyala di sekitar kursor ketika pengunjung
+   menggerakkannya. Rutenya tidak pernah lewat di belakang teks.
+2. **Cahaya di tepi kartu deployment** selama ia berjalan.
+3. **Sorotan kursor** pada elemen yang bisa diklik: tombol, baris fakta
+   (kini seluruh barisnya tautan), entri rilis, dan pertanyaan FAQ.
+4. **Tiga permintaan di diagram proyek** setelah diagramnya tersusun: alamat
+   menyala, titik turun, kotak Web menerimanya. Berhenti sendiri.
+5. **Bagian "Kalau gagal" masuk sebagai panel** bersudut bulat yang melebar
+   sampai penuh.
+
+Batasnya: canvas hanya dibuat bila gerak diizinkan dan layar lebar (di HP
+hero satu kolom dan tidak ada celah untuk dilalui); tanpa itu latarnya jejak
+statis di kisi. Loop canvas berhenti ketika tidak ada yang digambar, ketika
+tab tersembunyi, dan ketika hero keluar layar. WebGL, Rive, dan Lottie tidak
+dipakai: gambarnya belasan ruas garis per frame, cukup dengan Canvas 2D
+bawaan browser.
 
 Rincian teknis, alasan memakai pustaka, dan ukurannya ada di
 `docs/PROJECT_LANDING_BUILD.md`.
