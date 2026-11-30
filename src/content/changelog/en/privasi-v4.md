@@ -1,15 +1,12 @@
 ---
-# PLACEHOLDER, not decided yet: the title uses [EFFECTIVE DATE] (proposed
-# December 14, 2026), and publishedAt is the announcement day (proposed
-# December 7, 2026, once privasi-v3 is in force).
-title: Privacy Notice version 4 takes effect on [EFFECTIVE DATE]
-description: A new version of the Privacy Notice covers managed Valkey, custom domains, and campus email verification. It takes effect on [EFFECTIVE DATE].
+title: Privacy Notice version 4 takes effect on December 14, 2026
+description: A new version of the Privacy Notice covers managed Valkey, custom domains, and campus email verification. It takes effect on December 14, 2026.
 publishedAt: 2026-12-07
 lang: en
 ---
 
 Version `privasi-v4` of the [Privacy Notice](/en/privasi) takes effect on
-[EFFECTIVE DATE]. Until then, `privasi-v3` still applies. The notice does not ask for your
+December 14, 2026. Until then, `privasi-v3` still applies. The notice does not ask for your
 consent, and you do not need to do anything. The notice is written in
 Indonesian, and the Indonesian text is the one that governs.
 

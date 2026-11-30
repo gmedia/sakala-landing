@@ -1,14 +1,11 @@
 ---
-# PLACEHOLDER, belum diputuskan: judul memakai [TANGGAL BERLAKU] (usulan
-# 14 Desember 2026), dan publishedAt adalah hari pengumuman (usulan
-# 7 Desember 2026, setelah privasi-v3 berlaku).
-title: Pemberitahuan Privasi versi 4 berlaku [TANGGAL BERLAKU]
-description: Versi baru Pemberitahuan Privasi menjelaskan Valkey terkelola, custom domain, dan verifikasi email kampus. Mulai berlaku [TANGGAL BERLAKU].
+title: Pemberitahuan Privasi versi 4 berlaku 14 Desember 2026
+description: Versi baru Pemberitahuan Privasi menjelaskan Valkey terkelola, custom domain, dan verifikasi email kampus. Mulai berlaku 14 Desember 2026.
 publishedAt: 2026-12-07
 lang: id
 ---
 
-[Pemberitahuan Privasi](/privasi) versi `privasi-v4` mulai berlaku [TANGGAL BERLAKU]. Sampai
+[Pemberitahuan Privasi](/privasi) versi `privasi-v4` mulai berlaku 14 Desember 2026. Sampai
 tanggal itu, yang berlaku masih `privasi-v3`. Pemberitahuan ini tidak meminta
 persetujuanmu, dan kamu tidak perlu melakukan apa pun.
 

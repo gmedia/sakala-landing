@@ -21,19 +21,22 @@ versinya di file ini.
 
 ### Changed
 
-- Pemberitahuan Privasi `privasi-v4`, DRAF, tanggal belum diputuskan (usulan:
-  diumumkan 7 Desember 2026, berlaku 14 Desember 2026): bagian baru **Valkey
-  terkelola** (isi Valkey sebagai data pengguna dan data pengguna aplikasinya,
+- Pemberitahuan Privasi `privasi-v4`, berlaku 14 Desember 2026 dan diumumkan
+  7 Desember 2026: bagian baru **Valkey terkelola** (isi Valkey sebagai data pengguna dan data pengguna aplikasinya,
   mode cache tanpa backup dan mode persisten dengan AOF dan backup sekitar 14
   hari, tidak bisa dijangkau dari internet, password yang hanya dibuka pemilik
   dan admin dan dicatat, penghapusan seperti database) dan **Custom domain**
   (data yang disimpan, pemeriksaan DNS setiap 6 jam, nonaktif setelah 72 jam,
   Let's Encrypt sebagai pihak lain di Amerika Serikat, log Certificate
-  Transparency yang publik). Bagian baru **Verifikasi email kampus** (ADR-025, sesuai desain, belum dibangun:
-  alamat kampus terpisah, kode 6 digit, 12 bulan + tenggang 30 hari, database
-  dikunci tanpa dihapus). Tabel data kini menyebut proses worker, jadwal,
-  dan riwayat run jadwal. `privasi-v3` berlaku 7 Desember sampai
-  [SEHARI SEBELUMNYA].
+  Transparency yang publik). Bagian baru **Verifikasi email kampus**
+  (ADR-025, sesuai implementasi `sakala-api` #222: hanya untuk akun dengan
+  email terverifikasi, alamat kampus terpisah, kode 6 digit berlaku 30 menit
+  yang disimpan sebagai hash, paling banyak 10 email per alamat kampus per 24
+  jam, 12 bulan + tenggang 30 hari, database dikunci tanpa dihapus, alamat
+  dikosongkan saat berakhir, diganti, atau dicabut, hash alamat yang dicabut
+  untuk menahan klaim ulang akun itu, dan jejak audit tanpa alamat). Tabel
+  data kini menyebut proses worker, jadwal, dan riwayat run jadwal.
+  `privasi-v3` berlaku 7 Desember sampai 13 Desember 2026.
 
 ## [0.3.15] - 2026-11-30
 
