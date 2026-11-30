@@ -19,6 +19,20 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Added
+
+- ADR-026 (Proposed): kelas dan penugasan untuk Sakala Learn. Setiap peserta
+  mendapat ruang sendiri (workspace kecil) dengan profil batas dari kelas;
+  pengajar dan mentor melihat proyek, deployment, dan log peserta tanpa
+  melihat secret. Peserta masuk lewat tautan kelas atau unggah CSV (nama,
+  email, NIM). Penugasan punya template opsional, satu syarat deployment yang
+  dicek setelah setiap deploy berhasil, dan tenggat; nilai tidak disimpan.
+  Setelah kelas selesai, proyek tidur, bisa dipindahkan ke workspace pribadi,
+  lalu dihapus mengikuti masa simpan yang tertulis. ADR ini memuat
+  pertanyaan terbuka untuk maintainer (kelas pilot pertama, profil peserta,
+  batas per kelas, masa simpan, versi pemberitahuan privasi). Roadmap
+  menautkannya.
+
 ## [0.3.15] - 2026-11-30
 
 ### Added
