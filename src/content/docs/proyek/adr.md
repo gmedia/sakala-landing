@@ -1,6 +1,6 @@
 ---
 title: "Architecture Decision Records"
-description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, and proposed managed object storage."
+description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, proposed managed object storage, worker processes and scheduled jobs, and proposed managed Valkey."
 track: proyek
 section: sistem
 order: 6
@@ -1179,3 +1179,666 @@ sandbox`, so HTML served through a presigned URL cannot run scripts.
 
 The production pilot still waits for a privacy notice version that covers
 bucket contents, a backup restore drill, and the pilot runbook.
+
+## ADR-022 — Worker Processes and Scheduled Jobs for Projects
+
+**Status:** Accepted (30 November 2026). Workers and schedules were turned
+on for `sakala.dev` on 30 November 2026 at 08:06 WIB with the option A
+defaults. A test project on a demo account then ran a worker with its own
+logs and schedules that succeeded, failed, timed out, and were cancelled,
+and the quota refused an interval under 15 minutes and a third enabled
+schedule. Drafted 2026-11-24 for stage 1 of the roadmap, which named this
+as the condition for Accepted.
+
+### Context
+
+A project on Sakala is one process: the `web` container, or several replicas
+of it (ADR-019), behind the node's router. The Agent starts it with a restart
+policy of `unless-stopped`, proves it answers HTTP before switching the route,
+and puts it to sleep when nobody visits (ADR-015). A Laravel or Node
+application that is more than a site also needs work outside a request: a
+queue worker such as `php artisan queue:work`, and jobs on a timetable such
+as a nightly report or a cleanup. Today users can only start the worker in
+the background of the web container, where nobody sees it crash and it
+competes with the web server for the same memory limit, or call a URL of
+their app from an outside cron service, which wakes the project and is
+bounded by a request timeout.
+
+Most of the building blocks exist:
+
+- **One image, several uses.** A deployment can reuse the live image without
+  a build, and that reuse does not count against builds per hour. The release
+  command already runs once per deployment as its own container of the new
+  image, with the deployment's variables, project network, resources, gVisor
+  runtime, and security options, and no route.
+- **Recorded settings.** A rollback runs with the settings its target
+  recorded in its `DeployProject` payload, on the target's image.
+- **Quotas.** Every replica counts against the workspace's
+  `max_active_containers` on deploy and on wake, and the Agent refuses work
+  past `SAKALA_MAX_ACTIVE_CONTAINERS` on the node.
+- **Protocol.** New behaviour ships inside protocol revision 4 behind a node
+  capability, such as `replicas`, `release-command`, and `image-reuse`. A new
+  command type also stays in revision 4 when the API only assigns it to nodes
+  that advertise it, as the database and bucket commands do.
+
+Two constraints shape the design. The production runtime node has 2 vCPU and
+3,910 MB of RAM and also hosts the managed PostgreSQL pilot (memory limit
+512 MB), with the bucket pilot (384 MB) planned from 7 December 2026; staging
+has 2 vCPU and 1,962 MB for everything. And the Agent runs at most
+`SAKALA_MAX_CONCURRENT_COMMANDS` commands at once (default 4), one at a time
+per project, so a job that runs as an ordinary command for ten minutes would
+hold back a deploy or restart of the same project.
+
+### Options considered
+
+Process model:
+
+1. **Status quo: everything in the web container** (`&`, supervisord).
+   Rejected: no logs or restart per process, no separate memory, and a dead
+   worker never fails anything.
+2. **Worker processes as extra containers of the same deployment**, from the
+   same image with another command. This is the Procfile model: on Heroku,
+   `web` is "the only process type that can receive external HTTP traffic",
+   and other process types run next to it from the same build
+   ([Heroku](https://devcenter.heroku.com/articles/procfile)).
+3. **A worker as a separate project** on the same repository. Rejected:
+   variables are copied by hand, each project builds its own image, and the
+   two drift to different commits after a deploy.
+
+Who triggers a scheduled job:
+
+1. **The API scheduler** records each due run and sends the node a command
+   that runs one container from the live image.
+2. **A scheduler inside the Agent**, fed with the schedules of the projects on
+   its node. It keeps firing while the API is down, but the schedule table
+   and the run history must then be synchronised both ways, a project that
+   moves between nodes can run twice or not at all, every node clock becomes
+   a source of truth, and quotas and suspension would be enforced in two
+   places.
+3. **Crontab or a scheduler process inside a container**, such as
+   supercronic or `php artisan schedule:work`. No history, no timeout, no
+   failure notice, and it sleeps with the project. It remains possible as a
+   worker command, but is not the platform mechanism.
+4. **An outside service calling a URL** of the app. Wakes the project, is
+   bounded by a request timeout, and needs a public endpoint guarded by a
+   secret.
+
+Idle sleep for a project with workers:
+
+1. **Never sleep.** Simple, but every worker becomes permanent load on a node
+   that only fits a handful of awake containers (see Capacity below).
+2. **Sleep as one unit**: web and workers stop together under the existing
+   rule (no HTTP request within the window) and start together on wake.
+3. **Only the web process sleeps** while workers keep running. Saves little,
+   and a sleeping project would still hold most of its slots.
+4. **Wake on queue depth.** Needs Sakala to read the application's queue,
+   which only becomes possible with a managed queue store such as the Valkey
+   service planned next in the roadmap.
+
+### Decision
+
+Process option 2, trigger option 1, and sleep option 2.
+
+#### Processes
+
+- **A project has one `web` process and zero or more worker processes**, at
+  most 5 definitions per project (configuration, not a quota). A worker has a
+  name (lowercase letters, digits, and dashes, starting with a letter, up to
+  30 characters; `web`, `release`, and `job` are reserved), a command (1 to
+  1000 characters, no control characters, the rule for the start and release
+  commands), a replica count from 0 to the workspace's `max_replicas` (0
+  keeps the definition and runs nothing), and memory and CPU within the
+  workspace's per-container caps, by default the project's.
+- **Same image, same variables.** A deployment builds once. Every process
+  starts from that image with `sh -c <command>`, as the release command does,
+  with the same variables, project network, runtime, security options,
+  resource limits, and egress filter. A worker has no route, no published
+  port, and no HTTP check, and is never in the route table or the traffic
+  report.
+- **Changes apply from the next deployment**, as replicas do. A deployment
+  that only changes processes reuses the live image: no build, and no build
+  counted.
+- **Deployment order.** Build, then the release command once, then the web
+  and worker candidates. Web replicas pass the HTTP readiness check as today;
+  a worker is ready when it is still running `SAKALA_WORKER_STARTUP_SECONDS`
+  after it started (starting value 10 seconds). Then the route switches,
+  which stays the commit point, and the old web and worker containers get
+  `SIGTERM` and `SAKALA_WORKER_STOP_GRACE_SECONDS` (starting value 30 seconds)
+  before `SIGKILL`. A worker that exits before the commit point fails the
+  deployment with `worker_start_failed`, and the previous version keeps
+  serving with its own workers. For a few seconds both versions can take
+  queue jobs, so jobs, like migrations under a release command, must
+  tolerate the previous version running next to the new one.
+- **Restarts.** Workers keep `unless-stopped`. An exit with code 0 is
+  expected (Laravel's `--max-time` and `--max-jobs` end a worker on purpose)
+  and is not a crash. Other exits follow the existing crash-loop rule. A
+  crashing worker is shown on its process and notified; it does not mark the
+  project as crashed and does not touch the web route.
+- **Identity.** Worker containers carry `dev.sakala.workload-kind=worker`
+  (web keeps `web`) and `dev.sakala.process=<name>`. Everything that reads
+  workloads for routing, readiness, traffic, or replica restore filters on
+  the kind.
+- **Logs.** Each log line carries the process it came from (`web`, a worker
+  name, `release`, or `job`), and the Console filters by it. Each process has
+  its own log byte budget, so a chatty worker cannot use up the budget the
+  web process needs.
+- **Lifecycle.** `RestartProject` restarts every process of the live
+  deployment, `SleepProject` and `StopProject` stop all of them, and
+  `WakeProject` starts all of them after the capacity check. The release
+  command still never runs on these commands.
+- **Rollback** runs the processes recorded by the target deployment, on the
+  target's image, like its commands and port today. A worker added after the
+  target does not run after the rollback; the Console says so before
+  confirming.
+- **Protocol.** Still revision 4. `DeployProject` gains an optional
+  `processes` list. Nodes that can run it advertise `worker-processes`; the
+  API sends the field and places a deployment with workers only on such a
+  node, as it does for `release-command`. Heartbeat metrics and crash
+  details gain an optional `process` key.
+
+#### Scheduled jobs
+
+- **A schedule belongs to a project** and has a name, a command (the same
+  rule as above), a standard five-field cron expression, a timezone
+  (default `Asia/Jakarta`, so the Console shows WIB; slots are computed and
+  stored in UTC), a timeout (default 300 seconds, at most 600, the release
+  command's node deadline), and an enabled flag. Expressions are parsed with
+  `dragonmantank/cron-expression`, which Laravel's own scheduler already
+  depends on.
+- **The API is the only scheduler.** A Laravel scheduler command,
+  `schedules:dispatch`, runs every minute on one server like the existing
+  sweeps. For each due slot it records a run, unique per schedule and slot,
+  and creates a `RunJob` command pinned to the node that serves the project.
+  The payload carries the command and timeout, and copies the image
+  identity, variables, and resources from the live deployment's
+  `DeployProject` payload, so a run uses exactly what the live version runs.
+- **The Agent runs a job** as one container of the live image with
+  `sh -c <command>`, with the isolation of the release container, no route,
+  and no restart. It carries `dev.sakala.role=job` and the project and
+  deployment labels, so image GC keeps the image while it runs. Jobs use
+  their own pool, `SAKALA_MAX_CONCURRENT_JOBS` (starting value 2), outside
+  the per-project command queue, so a long job never delays a deploy or
+  restart of the same project. Each job is admitted under the node's
+  capacity guard as one container. Output goes to the existing logs endpoint
+  of the command; completion reports `exit_code`, `duration_ms`, and
+  `oom_killed`; failures are `job_failed`, `job_timeout`,
+  `job_image_missing`, and the existing `runtime_capacity_exceeded` and
+  `runtime_cancelled`. **Stop run** in the Console uses the existing
+  `cancel_requested`. Nodes advertise `scheduled-jobs`, and because an older
+  Agent fails to read a poll response that holds an unknown command type,
+  the API only assigns `RunJob` to nodes that advertise it.
+- **Timing.** A run starts within about a minute of its slot: the scheduler
+  interval, the Agent's poll (3 seconds by default), and the container start.
+  Schedules are for "about this time", not for the exact second.
+- **At most once per slot.** A slot that has not started 10 minutes after
+  its time (or within the interval, if that is shorter) is recorded as
+  `missed` with the reason: API down, node offline, no live deployment, or
+  no capacity. Missed slots are recorded once and never run late in a burst.
+  When the Agent disappears during a run, the command lease expires and the
+  run is recorded as `lost`; the Agent removes leftover job containers when
+  it starts again. Nothing is retried automatically, so a job must be safe to
+  skip and safe to run again by hand. Kubernetes gives CronJobs the same
+  advice and the same `startingDeadlineSeconds` idea
+  ([Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)).
+- **No overlap.** When a slot comes while the previous run is still open,
+  the new slot is recorded as `skipped` with reason `overlap`, as Railway
+  does ([Railway](https://docs.railway.com/reference/cron-jobs)). Other
+  policies can come later.
+- **Workspace concurrency.** A workspace runs at most
+  `max_concurrent_job_runs` jobs at once. A due run beyond that waits in the
+  API until a run finishes or its deadline passes.
+- **History and notice.** The last 100 runs of a schedule are kept with
+  status, exit code, start, and duration; their logs follow
+  `SAKALA_LOG_RETENTION_DAYS` (7 days). Project members are notified when a
+  schedule starts failing and when it recovers, not on every failure. After
+  10 consecutive failures the schedule is paused, with a notice. Both
+  numbers are starting values.
+- **Run now** starts a run by hand under the same rules and is recorded in
+  the audit log.
+- **Suspended and deleted projects.** `RunJob` is blocked for a suspended
+  project like `DeployProject`. Deleting a project deletes its schedules and
+  cancels open runs.
+
+#### Idle sleep
+
+- A project sleeps as one unit, web and workers, under the existing rule:
+  no HTTP request within the workspace's window. A worker that is busy does
+  not keep the project awake, because the Agent cannot see an application's
+  queue. A workspace that needs workers running all the time gets a limit
+  profile with `idle_sleep_minutes` set to 0.
+- A scheduled run does not wake the project. It needs only the image, which
+  a sleeping project keeps, so it runs while web and workers sleep and does
+  not count as traffic. A job that only pushes work onto a queue waits for
+  the next wake; the guide says to do the work in the scheduled command
+  itself.
+
+#### Quotas
+
+- **Workers count as containers.** Each worker container counts against
+  `max_active_containers` like a replica, on deploy and on wake. A worker
+  does not add capacity beyond the workspace's existing container quota; it
+  uses one of its slots.
+- **Job runs do not count as containers**, because they are short. They are
+  bounded per workspace by `max_concurrent_job_runs` and per node by
+  `SAKALA_MAX_CONCURRENT_JOBS` and the node's capacity guard.
+- **New limit profile fields**, empty meaning "follow the global setting",
+  as for the existing fields: `max_worker_containers`, `max_schedules`
+  (enabled schedules per workspace), `min_schedule_interval_minutes`, and
+  `max_concurrent_job_runs`. An expression is refused when two of its next
+  1,000 slots are closer than the minimum interval.
+- **Hosted defaults: option A**, chosen by the maintainer on 24 November 2026
+  over the two alternatives below:
+
+  | Field                           | Option A: small free quota | Option B: closed by default | Option C: workers free, schedules closed |
+  | ------------------------------- | -------------------------- | --------------------------- | ---------------------------------------- |
+  | `max_worker_containers`         | 1                          | 0                           | 1                                        |
+  | `max_schedules`                 | 2                          | 0                           | 0                                        |
+  | `min_schedule_interval_minutes` | 15                         | 15                          | 15                                       |
+  | `max_concurrent_job_runs`       | 1                          | 0                           | 0                                        |
+
+  Option A: a queue is a basic need of a Laravel app, a worker spends a
+  container slot the workspace already has, and the arithmetic below keeps
+  15-minute schedules small on today's node.
+
+#### Laravel and Node
+
+- Project inspection reports process suggestions from a closed set, as it
+  already suggests a release command. With `artisan` in the project: a
+  worker `php artisan queue:work --sleep=3 --tries=3 --max-time=3600`; in a
+  workspace that never sleeps, also a worker `php artisan schedule:work`;
+  in one that sleeps, a schedule `php artisan schedule:run` at the
+  workspace's minimum interval, with the note that Laravel only runs tasks
+  due in that minute. With a `worker` script in `package.json`: a worker
+  `npm run worker`. The Console fills its forms from these; commands stay
+  free text.
+- For hourly and daily presets the Console picks a random minute, so
+  schedules do not all start at minute 0.
+
+#### Capacity on the current node
+
+These figures are estimates to be replaced by workload metrics from staging
+before release.
+
+| Item                                                         | Memory (MB) | Basis                                        |
+| ------------------------------------------------------------ | ----------- | -------------------------------------------- |
+| Runtime node RAM                                             | 3,910       | measured                                     |
+| Managed PostgreSQL limit                                     | −512        | production setting                           |
+| Bucket pilot limit (from 7 December)                         | −384        | production setting                           |
+| Operating system, Docker, Agent, router                      | −500        | assumed                                      |
+| One build at a time                                          | −1,024      | assumed                                      |
+| Left for project containers                                  | 1,490       |                                              |
+| Laravel web container, idle, including about 45 MB of gVisor | 200         | assumed; gVisor overhead measured in ADR-020 |
+| Laravel queue worker, idle                                   | 110         | assumed                                      |
+
+About 1,490 MB fits roughly four Laravel projects with one worker each
+(310 MB a pair), or seven without, awake at the same time; with every
+container at its 512 MB cap, only two. Containers are capped, not reserved,
+so the node relies on idle sleep to keep most of them stopped. For jobs, by
+Little's law, 40 schedules every 15 minutes with runs of about 20 seconds
+average 40 / 15 × 20 / 60 ≈ 0.9 running jobs; the same 40 all at minute 0
+with 2 job slots drain in 40 × 20 / 2 = 400 seconds, inside the 10-minute
+start deadline. A 1-minute interval for the same 40 schedules would average
+13 running jobs, which this node cannot hold; hence 15 minutes on the free
+quota. CPU limits throttle instead of killing, but two busy workers at
+1,000 millicores each already fill both vCPUs.
+
+#### Security
+
+Workers and jobs add no privilege. They run user code in the same gVisor
+sandbox, with the same dropped capabilities, `no-new-privileges`, resource
+limits, project network, and host egress filter as the web container, which
+matches every project bridge network without a change. Their commands run
+inside the user's own container, never on the node. Variables travel
+encrypted in the command payload and are decrypted only for the pinned
+node, and log lines pass the same redaction. The new exposure is compute
+that runs without visitors: it is bounded by the container quota, CPU
+limits, idle sleep, and the concurrency limits on jobs, and outgoing mail on
+TCP 25 stays blocked.
+
+### Consequences
+
+- The runtime node runs more kinds of containers, and its health and crash
+  reports need a process dimension. The Agent, the API's command and quota
+  code, and the Console change together, so this work stays with
+  maintainers.
+- Every reader of workload labels in the Agent must learn the worker kind.
+  An Agent rolled back to a release without `worker-processes` must not meet
+  worker containers: projects with workers are redeployed without them, or
+  stopped, before such a rollback.
+- Scheduled jobs depend on the API. While the API is down, running projects
+  keep serving and running jobs finish, but no new run starts, and slots
+  past their deadline are recorded as missed.
+- Users get at-most-once runs and a start within about a minute, which suits
+  reports, cleanups, and reminders, not tasks that need the exact second.
+- Rollback and sleep keep their meaning: one deployment, one set of
+  processes, one image.
+
+### Decided on 24 November 2026 (maintainer)
+
+- **Workers and schedules on the free quota**: option A.
+- **Projects without a web process**, such as a chat bot that only polls:
+  not in v1. They would never receive the traffic that keeps a project
+  awake, and they are the easiest shape for abuse.
+- **A schedule that wakes the project first**, for jobs that only dispatch
+  to a queue: deferred until users ask for it.
+- **A lower minimum interval** for paid or partner workspaces: decided with
+  billing (stage 4 of the roadmap).
+- **Starting values** in this ADR (10-minute late window, 100 runs kept per
+  schedule, pause after 10 consecutive failures, a worker is ready when it
+  is still running 10 seconds after start, 30-second stop grace) stand for
+  v1 and are revisited after measuring on staging.
+
+### Plan
+
+No dates; each step starts after the previous one.
+
+1. Agent: the `processes` payload and worker containers, the `RunJob` command
+   with its own pool, process labels and log tagging, and the
+   `worker-processes` and `scheduled-jobs` capabilities.
+2. API: process definitions, schedules and runs, the dispatcher, quotas and
+   profile fields, and capability-aware placement.
+3. Console: "Proses" and "Jadwal" in project settings, logs per process, and
+   run history.
+4. Guides and a Laravel example with a queue and a schedule in
+   `gmedia/sakala-examples`.
+5. Staging, with memory measured per process to replace the estimates above,
+   then production after stage 0 of the roadmap is closed.
+
+### Update 30 November 2026: in production
+
+Steps 1, 2, 3, and 5 of the plan are done, and the guide and the Laravel
+example of step 4 are published alongside this update. Workers and schedules
+run on staging since 24 November 2026 and on `sakala.dev` since 30 November
+2026, with the option A defaults above. The build differs from the text
+above in three small ways, recorded in the Agent contract:
+
+- Old web replicas keep their 10-second stop grace; only workers get
+  `SAKALA_WORKER_STOP_GRACE_SECONDS`.
+- Log lines carry `process` only for workers and jobs. Web lines carry no
+  `process`, as before workers existed.
+- `StopProject` also cancels the project's running jobs on that node, with
+  `runtime_cancelled`.
+
+## ADR-023 — Managed Valkey for Projects
+
+**Status:** Proposed (drafted 2026-11-24 for stage 1 of the roadmap; the
+maintainer's decisions of that day are recorded below; built and tested on
+staging, and off on `sakala.dev` until a privacy notice version that covers
+Valkey is in force; becomes Accepted when the first managed Valkey serves a
+project in production)
+
+### Context
+
+Laravel and Node applications that are more than a site often need a Redis
+protocol store: for queues (Laravel's `redis` queue, Horizon, BullMQ), for
+cache, and for sessions. Worker processes (ADR-022) make queues run on
+Sakala; the store behind them is still missing. Today users either point
+`REDIS_URL` at an outside provider, with one more account and connections
+across the internet, or use Laravel's `database` driver on a managed
+PostgreSQL database (ADR-020), which covers simple queues but not BullMQ,
+Horizon, or applications already written for Redis.
+
+The roadmap sets the frame: follow ADR-020 and ADR-021 (a resource owned by a
+workspace, a quota in limit profiles defaulting to 0, connection variables
+injected into attached projects, a pilot first), use Valkey for its
+BSD-3-Clause license, let a cache be lost, and keep queues with AOF and a
+nightly backup.
+
+Facts that shape the design (observed on 2026-11-24 unless marked):
+
+- **One small node.** The production runtime node has 2 vCPU and 3,910 MB
+  of RAM and also hosts the managed PostgreSQL pilot (memory limit 512 MB)
+  and, from 7 December 2026, the bucket pilot (384 MB). ADR-022 estimates
+  about 1,490 MB left for project containers. Staging has 1,962 MB for
+  everything.
+- **No source address filter.** PostgreSQL is reached at `172.17.0.1:5432`
+  on the runtime node, and `pg_hba.conf` admits only the project bridges, so
+  image builds on `docker0` cannot log in. Valkey has no equivalent: anything
+  that reaches its port can try to authenticate.
+- **No container DNS under gVisor.** Workloads use the resolvers in
+  `SAKALA_CONTAINER_DNS`, because Docker's embedded DNS is not reachable from
+  runsc. A container name or network alias cannot be the host a project
+  connects to; it has to be a stable IP address.
+- **Same-network traffic is allowed.** The host egress filter treats every
+  bridge network as workload traffic but lets bridged traffic between
+  containers of the same network through.
+- **Tenants run Lua.** Laravel's Redis queue and BullMQ both depend on
+  `EVAL`, so scripting cannot be turned off for tenants. Lua inside the
+  server has a history of serious bugs, most recently CVE-2025-49844, a
+  use-after-free that lets an authenticated user run code through a script
+  ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2025-49844); fixed in Valkey
+  7.2.11, 8.0.6, and 8.1.4).
+- **Database-level ACLs exist, memory limits per tenant do not.** Valkey
+  9.1.0 (May 2026) can restrict a user to some numbered databases (`db=0,1`)
+  ([Valkey](https://valkey.io/blog/valkey-9-1-delivers-improvements-in-security-performance-and-more/)),
+  but memory, eviction policy, and persistence remain settings of the whole
+  instance.
+- **The control plane already runs Valkey** (`valkey/valkey:9` with AOF) for
+  the API's own cache and queue, so operators know the engine. It is not
+  shared with tenants.
+
+### Options considered
+
+Deployment shape:
+
+1. **One shared instance per environment, one ACL user per store with a key
+   prefix** (`~<prefix>*`), placed like managed PostgreSQL. Cheapest in
+   memory. No memory limit per tenant, one eviction and persistence policy
+   for everyone, `SCAN` and `KEYS` reveal other tenants' key names unless
+   refused, Laravel needs a prefix and loses `FLUSHDB` (so `cache:clear`
+   fails), and a Lua escape exposes every tenant from a runc process on the
+   host network.
+2. **One shared instance, one numbered database per store**, guarded by
+   Valkey 9.1's `db=` ACL. Fixes key visibility, but Laravel's default
+   configuration uses two databases (0 for queue and sessions, 1 for cache),
+   `FLUSHALL` fails, and memory, policy, and the Lua blast radius stay
+   shared.
+3. **One instance per workspace.** Memory and blast radius bounded per
+   workspace, but a workspace with a cache store and a queue store needs two
+   policies in one instance.
+4. **One container per store.** Memory, policy, persistence, and blast
+   radius per store, at the cost of a container and its overhead each.
+5. **No managed store**: users keep Laravel's `database` driver or an
+   outside provider.
+
+Network path:
+
+1. **Like PostgreSQL:** each store on the host network at `172.17.0.1` with
+   its own port. Needs a port per store, an egress exception per port, and an
+   nftables rule to keep builds out, and runs tenant Lua in a host-network
+   process.
+2. **The store joins each attached project's network**, as the runtime
+   router does. No port on the host, but the address comes from Docker's
+   automatic allocation and can change when the container is recreated;
+   Docker only accepts a fixed `--ip` on networks with a configured subnet.
+3. **A private internal network per store** with a fixed subnet, the store at
+   a fixed address, and every container of an attached project joining that
+   network.
+
+Persistence:
+
+1. Persistent only. 2. Cache only. 3. **Both, chosen per store at creation.**
+
+### Decision
+
+Deployment option 4, network option 3, and persistence option 3. Option 5
+stays the path for workspaces without a Valkey quota.
+
+- **A Valkey store belongs to a workspace**, personal or team (ADR-018), like
+  a managed database or bucket: its own place in the Console, it can exist
+  without a project, survives project deletion, and attaches to zero, one, or
+  several projects of the same workspace. A project has at most one store,
+  because the variable names are fixed. A store cannot be deleted while
+  attached.
+- **One container per store, under gVisor.** The Agent runs
+  `valkey/valkey` 9.x, pinned by digest, with the runtime and hardening of
+  workloads: runsc, read-only root filesystem, a non-root user, all
+  capabilities dropped, `no-new-privileges`, and limits on memory, CPU
+  (starting at 250 millicores), and PIDs. Security releases are applied
+  within days.
+- **A private network per store.** The Agent creates
+  `sakala-valkey-<id>` as an internal bridge (no route out) with a /27 taken
+  from an operator-set pool (`SAKALA_VALKEY_NETWORK_POOL`, checked at start
+  against host routes and Docker's address pools), and starts the store at
+  the subnet's `.2`. `DeployProject` gains an optional `valkey` field with the
+  network and address; the Agent connects every container of the deployment
+  to it before its process starts: web replicas, workers (ADR-022), the
+  release command, and scheduled jobs, which copy the field from the live
+  deployment. No port is opened on the host, the egress filter needs no new
+  exception, builds on `docker0` and other workspaces are not on the
+  network, and the store itself cannot reach anything outside it. Containers
+  of several projects of one workspace that share a store can reach each
+  other on that network; across workspaces this never happens.
+- **Modes**, chosen at creation and fixed in v1:
+
+  | Mode       | Use                        | Persistence                 | `maxmemory-policy` | Backup                                 |
+  | ---------- | -------------------------- | --------------------------- | ------------------ | -------------------------------------- |
+  | Cache      | cache that may be lost     | none (`save ""`, AOF off)   | `allkeys-lru`      | none                                   |
+  | Persistent | queues, sessions, anything | AOF, `appendfsync everysec` | `noeviction`       | nightly, encrypted, about 14 days kept |
+
+  `noeviction` is what BullMQ requires
+  ([BullMQ](https://docs.bullmq.io/guide/going-to-production)) and keeps a
+  queue job from vanishing under memory pressure; a full persistent store
+  refuses writes instead. A full cache store evicts least recently used keys.
+  Persistent data survives a container restart and loses at most about one
+  second of writes when the process crashes, and up to 24 hours when the node
+  or its disk is lost.
+
+- **Credentials.** Applications use the `default` user with a random
+  32-character password and `+@all -@admin`: everything except configuration,
+  persistence, replication, monitoring, and ACL changes, so a tenant cannot
+  raise its own memory or switch off persistence. `FLUSHDB`, `FLUSHALL`,
+  `KEYS`, `SCAN`, and `INFO` stay allowed because the instance holds only
+  that store's data. A separate admin user, whose password sits in a secret
+  file mounted into the container, serves the Agent and backups. Passwords
+  are encrypted in the API, redacted from logs, rotatable with an automatic
+  redeploy of attached projects, and every reveal in the Console is audited.
+  Rotation also closes existing connections, which otherwise stay logged in.
+  No TLS in v1: the traffic never leaves a bridge on one node.
+- **Injected variables**, built at deployment time and never stored as
+  project variables; a project variable with the same name wins:
+  `REDIS_URL` (`redis://:<password>@<address>:6379`), `REDIS_HOST`,
+  `REDIS_PORT`, and `REDIS_PASSWORD`. The URL deliberately has no database
+  number: Laravel would apply it to both its default and cache connections,
+  and `cache:clear` would then flush queued jobs. `REDIS_CLIENT`,
+  `QUEUE_CONNECTION`, `CACHE_STORE`, and `SESSION_DRIVER` are not injected,
+  because they change how the application behaves; the Console suggests them.
+- **Quotas.** Limit profiles gain `max_valkeys` and `max_valkey_memory_mb`
+  (the sum of the workspace's store sizes), defaulting to 0 on hosted and
+  opened per workspace, as for buckets. A store is 32, 64, or 128 MB of
+  `maxmemory` (default 64), resizable within the quota. Each node also has a
+  budget, `SAKALA_VALKEY_TOTAL_MEMORY_MB`, that the sum of `maxmemory` plus a
+  fixed 64 MB per store must stay within; the Agent refuses a store past it.
+  Owners are notified at 80 % of a store's memory. Stores do not count
+  against `max_active_containers`.
+- **Sleep.** A store does not sleep in v1. Queued jobs wait in a persistent
+  store while a project sleeps and are processed when its workers wake.
+- **Lock.** For abuse or suspension an admin disables the `default` user and
+  closes its connections; the data stays and backups keep running.
+- **Backups (persistent mode).** A nightly RDB snapshot per store through the
+  admin user, encrypted with age to the same recipients as the other
+  backups, 7 sets kept on the node and 14 pulled to the control-plane host,
+  with a scheduled restore drill. **A snapshot is never loaded outside a
+  sandbox:** an RDB file carries the tenant's Lua function libraries, which
+  run when it is loaded, so restores and drills load it in a runsc container
+  with no network, the counterpart of ADR-020's rule that tenant dumps are
+  never restored as a superuser.
+- **Agent role and protocol.** Still revision 4. Nodes that can run stores
+  advertise `managed-valkey` (the role requires the Docker runtime driver,
+  because stores share bridge networks with workloads). New commands:
+  `CreateValkey`, `DeleteValkey`, `RotateValkeyPassword`, `LockValkey`,
+  `UnlockValkey`, and `ResizeValkey`, sent only to such nodes. Heartbeats
+  report memory used, evictions, out-of-memory errors, connected clients,
+  and AOF write status per store. Attached projects are placed on their
+  store's node. Names are final at implementation.
+- **Self-host.** An optional component, off by default.
+
+#### Capacity on the current node
+
+These figures are estimates until measured under runsc on staging; the gVisor
+overhead is the one measured in ADR-020.
+
+| Item                                                     | Memory (MB) | Basis                         |
+| -------------------------------------------------------- | ----------- | ----------------------------- |
+| Left for project containers before Valkey (ADR-022)      | 1,490       | partly assumed                |
+| One idle store: gVisor about 43, empty Valkey about 8    | about 55    | 43 measured, 8 assumed        |
+| Container limit, cache store of 64 MB                    | 128         | `maxmemory` + 64              |
+| Container limit, persistent store of 64 MB               | 192         | 2 × `maxmemory` + 64 for fork |
+| Proposed production budget: 3 stores × (64 + 64)         | 384         | proposal                      |
+| Three stores, idle to full                               | 165 to 357  |                               |
+| Left for project containers with the budget used         | 1,106       |                               |
+| Same three stores in one shared instance, for comparison | about 202   | option 1 or 2                 |
+
+Per-store isolation costs about 155 MB against a shared instance, roughly one
+Laravel web plus worker pair (310 MB in ADR-022's estimate) of the node's
+capacity. With the free quota at 0 and one store per opened workspace, the
+budget fits the pilot. A persistent 64 MB store needs up to about 640 MB of
+disk (AOF growth, rewrite, and seven local backup sets), well inside the free
+space the bucket pilot keeps.
+
+### Consequences
+
+- Every store is a container the node must keep running and a stateful
+  directory in persistent mode. The Agent, the API, the Console, and the
+  deployment's backup scripts change together, so this work stays with
+  maintainers.
+- Workloads with an attached store sit on two networks. The project network
+  keeps the only route out, so the egress filter applies unchanged.
+- A tenant's Lua escape reaches only that store's data, inside a sandbox with
+  no network path out. A store is still co-located with applications, like
+  the database and bucket pilots, until a separate machine exists.
+- Store memory is permanent load: stores do not sleep in v1, and the node
+  budget, not only workspace quotas, bounds them.
+- Users get Redis-compatible behaviour with Laravel's and BullMQ's defaults
+  (two databases, `FLUSHDB`, `INFO`, Lua), and a clear choice between "may be
+  lost" and "kept and backed up".
+- Valkey contents are a new category of user data (sessions, queue payloads,
+  cached records), so the privacy notice needs a new version before stores
+  open to users.
+
+### Decided on 24 November 2026 (maintainer)
+
+- **Free quota:** 0, as the roadmap says. Stores open per limit profile,
+  starting with one 64 MB store each for the GMEDIA workspace and the
+  interns' team. Laravel apps without a quota keep the `database` driver.
+- **Privacy notice:** a separate version after `privasi-v3` takes effect on
+  7 December 2026, announced at least seven days before it takes effect.
+  The production pilot waits for that version. Code and staging do not wait
+  for it.
+- **Node memory budget** on production: 384 MB, revisited after measuring
+  stores under runsc on staging.
+- Pricing for paid workspaces belongs to stage 4 of the roadmap.
+- Not in v1: changing a store's mode, stores that sleep with their projects,
+  access from outside Sakala, stores above 512 MB, and replicas.
+
+### Revisit triggers
+
+- The node budget is used up and more workspaces ask for stores: stores that
+  sleep when every attached project sleeps, or option 2 for cache-only
+  stores.
+- A second runtime node (stage 6): attaching across nodes needs a private
+  network between them and TLS.
+- Staging shows that runsc workloads on two networks, or fixed addresses on
+  the store network, do not work: network option 2 with addresses refreshed
+  on each deployment.
+
+### Plan
+
+No dates; each step starts after the previous one.
+
+1. A staging spike without code: an internal network with a fixed subnet, a
+   store under runsc at a fixed address, a workload on two networks reaching
+   it, builds and other projects not reaching it, and memory measured idle
+   and during an AOF rewrite.
+2. Agent: the `managed-valkey` role, the six commands, the `valkey` field in
+   `DeployProject` and `RunJob`, and heartbeat usage.
+3. API: the workspace-scoped resource with attachments, quotas in limit
+   profiles, variable injection, rotation, and locking, behind a flag that is
+   off by default.
+4. Console: a Valkey page next to Database and Bucket for workspaces with a
+   quota, and wizard suggestions when a Redis client is detected.
+5. Deployment: backup, pull, restore, and runbooks; then a user guide, the
+   privacy notice version, and a Laravel example with a queue on Valkey,
+   workers, and a schedule in `gmedia/sakala-examples`.
+6. Staging end to end, then a production pilot for one workspace after stage
+   0 of the roadmap is closed and the privacy notice version is in force.
