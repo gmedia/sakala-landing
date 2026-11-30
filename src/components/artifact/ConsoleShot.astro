@@ -1,0 +1,125 @@
+---
+/**
+ * Tangkapan layar Console yang asli (klasifikasi: actual), bukan rancangan.
+ *
+ * Diambil dari Console staging dengan akun demo lewat
+ * `campaign-video/recorder/landing-shots/capture.mjs`, dipotong ke kolom
+ * utama sehingga sidebar (email akun, menu) tidak ikut. Perbarui gambarnya
+ * setiap rilis Console yang mengubah tampilan halaman ini.
+ *
+ * Gambar dioptimalkan saat build ke AVIF dan WebP. `mobileSrc` memberi
+ * potongan khusus HP: di layar sempit demo tampil sebagai satu panel statis
+ * yang tetap terbaca, bukan gambar desktop yang mengecil.
+ */
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+interface Props {
+  src: ImageMetadata;
+  mobileSrc?: ImageMetadata;
+  alt: string;
+  caption: string;
+  /** Lebar tampilan CSS terbesar, untuk atribut `sizes`. */
+  maxWidth: number;
+  /** Gambar di atas lipatan dimuat segera; sisanya lazy. */
+  priority?: boolean;
+  tone?: "light" | "depth";
+  class?: string;
+}
+
+const {
+  src,
+  mobileSrc,
+  alt,
+  caption,
+  maxWidth,
+  priority = false,
+  tone = "light",
+  class: className = "",
+} = Astro.props;
+
+const formats = ["avif", "webp"] as const;
+const MOBILE_QUERY = "(max-width: 639px)";
+
+/** Lebar keluaran: 1x dan 2x dari lebar tampilan, dibatasi lebar sumber. */
+function widthsFor(image: ImageMetadata, displayWidth: number): number[] {
+  return [...new Set([displayWidth, displayWidth * 2])]
+    .map((w) => Math.min(w, image.width))
+    .filter((w, i, all) => all.indexOf(w) === i);
+}
+
+async function sourcesFor(image: ImageMetadata, displayWidth: number) {
+  const widths = widthsFor(image, displayWidth);
+  return Promise.all(
+    formats.map(async (format) => {
+      const variants = await Promise.all(
+        widths.map((width) => getImage({ src: image, width, format })),
+      );
+      return {
+        type: `image/${format}`,
+        srcset: variants.map((v, i) => `${v.src} ${widths[i]}w`).join(", "),
+      };
+    }),
+  );
+}
+
+const MOBILE_DISPLAY_WIDTH = 390;
+const desktop = await sourcesFor(src, maxWidth);
+const mobile = mobileSrc
+  ? await sourcesFor(mobileSrc, MOBILE_DISPLAY_WIDTH)
+  : [];
+const fallback = await getImage({
+  src,
+  width: Math.min(maxWidth, src.width),
+  format: "webp",
+});
+const sizes = `(max-width: ${maxWidth + 64}px) calc(100vw - 3rem), ${maxWidth}px`;
+
+const frame = {
+  light: "border-border bg-surface",
+  depth: "border-depth-border bg-depth-surface",
+}[tone];
+const captionTone = {
+  light: "text-muted-2",
+  depth: "text-on-depth-muted",
+}[tone];
+---
+
+<figure class:list={["not-prose m-0", className]}>
+  <div
+    class:list={[
+      "console-shot overflow-hidden rounded-2xl border p-1.5 sm:p-2",
+      frame,
+    ]}
+  >
+    <picture>
+      {mobileSrc &&
+        mobile.map((source) => (
+          <source
+            media={MOBILE_QUERY}
+            type={source.type}
+            srcset={source.srcset}
+            sizes="calc(100vw - 3rem)"
+            width={mobileSrc.width}
+            height={mobileSrc.height}
+          />
+        ))}
+      {desktop.map((source) => (
+        <source type={source.type} srcset={source.srcset} {sizes} />
+      ))}
+      <img
+        src={fallback.src}
+        {alt}
+        width={src.width}
+        height={src.height}
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : "auto"}
+        decoding="async"
+        class="block h-auto w-full rounded-xl"
+      />
+    </picture>
+  </div>
+  <figcaption class:list={["mt-3 text-sm leading-6", captionTone]}>
+    {caption}
+  </figcaption>
+</figure>

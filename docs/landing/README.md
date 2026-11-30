@@ -96,6 +96,7 @@ Landing creative package
 16. docs/landing/AI_AGENT_PLAYBOOK.md
 17. docs/landing/REFERENCE_NOTES.md
 18. docs/landing/CLARITY_AMENDMENT.md
+19. docs/landing/HOME_V5_AMENDMENT.md (wins over 18 for the homepage)
 
 Repository technical references
 19. docs/PROJECT_SEO_AUDIT.md
@@ -143,20 +144,21 @@ Both
 
 ## Package files
 
-| File                             | Purpose                                                        |
-| -------------------------------- | -------------------------------------------------------------- |
-| `LANDING_PHILOSOPHY.md`          | why the landing exists and its conceptual thesis               |
-| `NARRATIVE_ARCHITECTURE.md`      | story arc and chapter-by-chapter visitor journey               |
-| `VOICE_AND_LANGUAGE.md`          | copy voice, vocabulary, bilingual rules, anti-hype rules       |
-| `ART_DIRECTION.md`               | visual identity, color meaning, typography, composition        |
-| `MOTION_LANGUAGE.md`             | motion grammar, scroll behavior, accessibility                 |
-| `CONTENT_ARCHITECTURE.md`        | what belongs on homepage vs deeper pages                       |
-| `PRODUCT_ARTIFACTS.md`           | rules for source, deployment, browser, lineage visuals         |
-| `IMPLEMENTATION_REQUIREMENTS.md` | Astro/static/performance/accessibility engineering constraints |
-| `AI_AGENT_PLAYBOOK.md`           | exact workflow for an AI agent executing the rebuild           |
-| `REFERENCE_NOTES.md`             | research references and what to learn without copying          |
-| `CLARITY_AMENDMENT.md`           | v3 clarity layer: review findings, fact boundary, CTA rules    |
-| `V4_AUDIT_AND_DIRECTION.md`      | proposal (review): site-wide audit, v4 direction, assets, refs |
+| File                             | Purpose                                                          |
+| -------------------------------- | ---------------------------------------------------------------- |
+| `LANDING_PHILOSOPHY.md`          | why the landing exists and its conceptual thesis                 |
+| `NARRATIVE_ARCHITECTURE.md`      | story arc and chapter-by-chapter visitor journey                 |
+| `VOICE_AND_LANGUAGE.md`          | copy voice, vocabulary, bilingual rules, anti-hype rules         |
+| `ART_DIRECTION.md`               | visual identity, color meaning, typography, composition          |
+| `MOTION_LANGUAGE.md`             | motion grammar, scroll behavior, accessibility                   |
+| `CONTENT_ARCHITECTURE.md`        | what belongs on homepage vs deeper pages                         |
+| `PRODUCT_ARTIFACTS.md`           | rules for source, deployment, browser, lineage visuals           |
+| `IMPLEMENTATION_REQUIREMENTS.md` | Astro/static/performance/accessibility engineering constraints   |
+| `AI_AGENT_PLAYBOOK.md`           | exact workflow for an AI agent executing the rebuild             |
+| `REFERENCE_NOTES.md`             | research references and what to learn without copying            |
+| `CLARITY_AMENDMENT.md`           | v3 clarity layer: review findings, fact boundary, CTA rules      |
+| `V4_AUDIT_AND_DIRECTION.md`      | proposal (review): site-wide audit, v4 direction, assets, refs   |
+| `HOME_V5_AMENDMENT.md`           | v5 (30 Nov 2026): literal headings, real Console on the homepage |
 
 ## Success condition
 

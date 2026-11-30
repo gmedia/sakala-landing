@@ -1,0 +1,73 @@
+---
+import ConsoleShot from "../artifact/ConsoleShot.astro";
+import Chapter from "../landing/Chapter.astro";
+import Button from "../ui/Button.astro";
+import { links } from "../../data/links";
+import { localizePath, type Lang } from "../../i18n";
+import type { HomeCopy } from "../../i18n/home-id";
+import ringkasanDesktop from "../../assets/console/ringkasan-desktop.png";
+import ringkasanHp from "../../assets/console/ringkasan-hp.png";
+
+interface Props {
+  c: HomeCopy["hero"];
+  lang: Lang;
+}
+
+const { c, lang } = Astro.props;
+---
+
+<!-- Hero: apa ini, satu aksi, lalu produknya. h1 sama di semua lebar, dan
+     urutan DOM (judul, subjudul, tombol) juga urutan tampil di HP, sehingga
+     pengunjung tahu ini platform deployment sebelum melihat tombol.
+     Tangkapan Console asli di bawahnya; di HP ia diganti satu panel statis
+     yang dipotong khusus supaya tetap terbaca. -->
+<Chapter
+  tone="light"
+  size="compact"
+  labelledby="home-title"
+  class="relative isolate overflow-hidden border-t-0"
+>
+  <div
+    class="possibility-field absolute inset-0 -z-20"
+    aria-hidden="true"
+  ></div>
+
+  <p class="artifact-label text-primary">{c.kicker}</p>
+  <h1
+    id="home-title"
+    class="mt-5 max-w-[19ch] text-balance font-display text-narrative-l font-bold tracking-[-0.03em] text-ink"
+  >
+    {c.title}
+  </h1>
+  <p class="mt-6 max-w-2xl text-pretty text-lg leading-8 text-muted sm:text-xl sm:leading-9">
+    {c.sub}
+  </p>
+
+  <div class="mt-8 flex flex-wrap items-center gap-3">
+    <Button href={links.consoleRegister}>{c.ctaPrimary}</Button>
+    <Button href="#cara-kerja" variant="secondary">
+      {c.ctaSecondary}
+    </Button>
+  </div>
+  <p class="mt-4 flex flex-wrap items-center gap-x-2 text-sm text-muted">
+    <span class="size-1.5 rounded-full bg-spark" aria-hidden="true"></span>
+    {c.pilot}
+    <a
+      href={localizePath("/docs/batas-pilot", lang)}
+      data-astro-prefetch="hover"
+      class="inline-flex min-h-6 items-center font-medium text-primary-dark underline decoration-primary-soft decoration-2 underline-offset-4 hover:decoration-primary"
+    >
+      {c.pilotLink}
+    </a>
+  </p>
+
+  <ConsoleShot
+    src={ringkasanDesktop}
+    mobileSrc={ringkasanHp}
+    alt={c.shotAlt}
+    caption={c.shotCaption}
+    maxWidth={1088}
+    priority
+    class="mt-12 sm:mt-14"
+  />
+</Chapter>

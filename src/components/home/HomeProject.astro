@@ -1,0 +1,73 @@
+---
+import ConsoleShot from "../artifact/ConsoleShot.astro";
+import ProjectDiagram from "../artifact/ProjectDiagram.astro";
+import Chapter from "../landing/Chapter.astro";
+import HomeIcon from "./HomeIcon.astro";
+import { localizePath, type Lang } from "../../i18n";
+import type { HomeCopy } from "../../i18n/home-id";
+import jadwal from "../../assets/console/jadwal.png";
+
+interface Props {
+  c: HomeCopy["project"];
+  lang: Lang;
+}
+
+const { c, lang } = Astro.props;
+---
+
+<!-- Satu gambar untuk seluruh bentuk produk: web, worker, jadwal, lalu data
+     yang masih pilot. Di sampingnya bukti bahwa worker dan jadwal sudah ada
+     di Console hari ini. Kemampuan lain cukup ikon dan label; rinciannya di
+     halaman Produk. -->
+<Chapter size="compact" tone="soft" labelledby="project-title">
+  <div class="max-w-2xl">
+    <h2
+      id="project-title"
+      class="text-balance font-display text-narrative-m font-bold tracking-[-0.025em] text-ink"
+    >
+      {c.title}
+    </h2>
+    <p class="mt-5 text-pretty text-lg leading-8 text-muted">{c.lead}</p>
+  </div>
+
+  <div class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-12">
+    <figure class="becoming not-prose m-0">
+      <ProjectDiagram
+        label={c.diagramLabel}
+        groups={c.groups}
+        address={c.address}
+        nodes={c.nodes}
+      />
+      <figcaption class="mt-3 text-sm leading-6 text-muted-2">
+        {c.diagramCaption}
+      </figcaption>
+    </figure>
+
+    <ConsoleShot
+      src={jadwal}
+      alt={c.shotAlt}
+      caption={c.shotCaption}
+      maxWidth={460}
+      class="hidden sm:block"
+    />
+  </div>
+
+  <div class="mt-12 border-t border-border pt-8">
+    <h3 class="font-display text-base font-semibold text-ink">{c.alsoTitle}</h3>
+    <ul class="m-0 mt-5 grid list-none gap-x-6 gap-y-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      {c.also.map((item) => (
+        <li class="flex items-center gap-2.5 text-sm text-ink">
+          <HomeIcon name={item.icon} class="text-primary" />
+          {item.label}
+        </li>
+      ))}
+    </ul>
+    <a
+      href={localizePath("/produk", lang)}
+      data-astro-prefetch="hover"
+      class="mt-6 inline-flex min-h-11 items-center font-semibold text-primary-dark underline decoration-primary-soft decoration-2 underline-offset-4 hover:decoration-primary"
+    >
+      {c.more}
+    </a>
+  </div>
+</Chapter>

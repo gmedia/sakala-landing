@@ -1,0 +1,153 @@
+---
+/**
+ * Satu proyek dengan semua bagiannya (klasifikasi: conceptual, data contoh).
+ *
+ * Bentuknya meminjam kanvas "Alur pengunjung" di tab Ringkasan Console:
+ * latar bertitik, bingkai kelompok berlabel, kotak berikon dengan satu
+ * fakta. Status selalu berupa teks plus bentuk penanda dari `StatusPill`,
+ * dengan arti yang sama seperti di halaman Produk. Kelompok Data bergaris
+ * putus-putus karena isinya masih pilot terbatas.
+ */
+import HomeIcon, { type HomeIconName } from "../home/HomeIcon.astro";
+import StatusPill from "../ui/StatusPill.astro";
+
+interface Node {
+  key: string;
+  name: string;
+  detail: string;
+  status: string;
+  statusLabel: string;
+}
+
+interface Props {
+  label: string;
+  groups: { address: string; processes: string; data: string };
+  address: string;
+  nodes: readonly Node[];
+}
+
+const { label, groups, address, nodes } = Astro.props;
+const processes = nodes.filter((n) =>
+  ["web", "worker", "schedule"].includes(n.key),
+);
+const data = nodes.filter((n) => ["database", "bucket"].includes(n.key));
+---
+
+<div
+  class="dot-canvas rounded-2xl border border-border bg-background-soft p-4 sm:p-6"
+  role="group"
+  aria-label={label}
+>
+  <div class="diagram-group">
+    <p class="diagram-group-label">{groups.address}</p>
+    <div class="flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3">
+      <HomeIcon name="globe" class="text-primary" />
+      <span class="min-w-0 break-all font-mono text-sm text-ink">
+        {address}
+      </span>
+    </div>
+  </div>
+
+  <span class="diagram-link" aria-hidden="true"></span>
+
+  <div class="diagram-group">
+    <p class="diagram-group-label">{groups.processes}</p>
+    <ul class="m-0 grid list-none gap-3 p-0 sm:grid-cols-3">
+      {processes.map((node) => (
+        <li class="rounded-xl border border-border bg-surface px-4 py-3">
+          <span class="flex items-center gap-2 font-display text-sm font-semibold text-ink">
+            <HomeIcon name={node.key as HomeIconName} class="text-primary" />
+            {node.name}
+          </span>
+          <span class="mt-1.5 block font-mono text-xs leading-5 text-muted">
+            {node.detail}
+          </span>
+          <StatusPill
+            tone={node.status}
+            label={node.statusLabel}
+            class="mt-2"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <span class="diagram-link diagram-link-dashed" aria-hidden="true"></span>
+
+  <div class="diagram-group diagram-group-pilot">
+    <p class="diagram-group-label">{groups.data}</p>
+    <ul class="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
+      {data.map((node) => (
+        <li class="rounded-xl border border-dashed border-border-strong bg-surface px-4 py-3">
+          <span class="flex items-center gap-2 font-display text-sm font-semibold text-ink">
+            <HomeIcon name={node.key as HomeIconName} class="text-muted" />
+            {node.name}
+          </span>
+          <span class="mt-1.5 block font-mono text-xs leading-5 text-muted">
+            {node.detail}
+          </span>
+          <StatusPill
+            tone={node.status}
+            label={node.statusLabel}
+            class="mt-2"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  /* Latar bertitik seperti kanvas Ringkasan di Console. Dekoratif. */
+  .dot-canvas {
+    background-image: radial-gradient(
+      var(--color-border-strong) 1px,
+      transparent 1.2px
+    );
+    background-size: 1rem 1rem;
+    background-position: 0.5rem 0.5rem;
+  }
+
+  .diagram-group {
+    position: relative;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 0.875rem;
+    padding: 1.25rem 0.75rem 0.75rem;
+  }
+
+  .diagram-group-pilot {
+    border-style: dashed;
+  }
+
+  .diagram-group-label {
+    position: absolute;
+    top: -0.65rem;
+    left: 0.75rem;
+    margin: 0;
+    background: var(--color-background-soft);
+    padding: 0 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* Penghubung antar kelompok: alamat mengalir ke proses, proses memakai
+     data. Garis data putus-putus karena sambungannya masih pilot. */
+  .diagram-link {
+    display: block;
+    width: 1px;
+    height: 1.5rem;
+    margin: 0 auto;
+    background: var(--color-primary);
+  }
+
+  .diagram-link-dashed {
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--color-muted-2) 0 4px,
+      transparent 4px 8px
+    );
+  }
+</style>

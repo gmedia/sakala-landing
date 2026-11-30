@@ -97,6 +97,15 @@ const breadcrumbs = [
           {p.taglineTitle}
         </h2>
         <p class="mt-6 text-lg leading-8 text-on-deep-muted">{p.taglineBody}</p>
+        {p.refrains.length > 0 && (
+          <ul class="m-0 mt-10 list-none space-y-3 border-l-2 border-spark p-0 pl-5">
+            {p.refrains.map((line) => (
+              <li class="font-display text-xl font-semibold leading-8 text-on-deep">
+                {line}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </Container>
   </section>

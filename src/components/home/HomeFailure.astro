@@ -1,0 +1,57 @@
+---
+import ArtifactFigure from "../artifact/ArtifactFigure.astro";
+import ClarityArtifact from "../artifact/ClarityArtifact.astro";
+import Chapter from "../landing/Chapter.astro";
+import { localizePath, type Lang } from "../../i18n";
+import type { HomeCopy } from "../../i18n/home-id";
+
+interface Props {
+  c: HomeCopy["failure"];
+  lang: Lang;
+}
+
+const { c, lang } = Astro.props;
+const card = c.card;
+---
+
+<!-- Satu-satunya momen berani di beranda: permukaan Eerie Black untuk alat
+     diagnosis. Isinya prinsip Terang dalam bentuk produk, yaitu tahap yang
+     berhenti, penjelasan dalam bahasa manusia, dan log di tempat yang sama. -->
+<Chapter tone="depth" size="compact" labelledby="failure-title">
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-center lg:gap-14">
+    <div>
+      <h2
+        id="failure-title"
+        class="max-w-[14ch] text-balance font-display text-narrative-m font-bold tracking-[-0.025em] text-on-depth"
+      >
+        {c.title}
+      </h2>
+      <p class="mt-5 text-pretty text-lg leading-8 text-on-depth-muted">
+        {c.lead}
+      </p>
+      <a
+        href={localizePath("/docs/deploy-gagal", lang)}
+        data-astro-prefetch="hover"
+        class="mt-6 inline-flex min-h-11 items-center font-semibold text-on-depth underline decoration-on-depth-subtle decoration-2 underline-offset-4 hover:decoration-on-depth"
+      >
+        {c.guide}
+      </a>
+    </div>
+
+    <ArtifactFigure note={card.note} tone="depth" class="becoming">
+      <ClarityArtifact
+        bannerTitle={card.bannerTitle}
+        bannerSub={card.bannerSub}
+        stages={card.stages}
+        stateDone={card.stateDone}
+        stateFailed={card.stateFailed}
+        explainLabel={card.explainLabel}
+        explainTitle={card.explainTitle}
+        checkLabel={card.checkLabel}
+        checks={card.checks}
+        logLabel={card.logLabel}
+        logs={card.logs}
+      />
+    </ArtifactFigure>
+  </div>
+</Chapter>
