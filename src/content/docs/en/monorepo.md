@@ -146,7 +146,7 @@ Read this before you move your monorepo to Sakala.
 - **Outside a JavaScript workspace, only the Root directory is built.** Files outside that folder, including shared configuration at the root, are not available during the build. On a node that still runs a sakala-agent older than v0.13.0, this also applies to workspace packages: the lockfile at the root is not used, workspace packages such as `packages/ui` are not visible, and a build that uses pnpm fails with `pnpm: not found`.
 - **SPAs other than Vite in a workspace are not served automatically yet.** For static Astro, Create React App, Angular, or React Router inside a workspace, add a `start` script to the package or fill in Start command.
 - **You cannot choose the watched folders yourself yet.** Sakala decides which projects deploy from their Root directory, as described in [Pushes in a monorepo](#pushes-in-a-monorepo). Watch paths, a list of folders or file patterns you choose yourself to trigger a deploy, are not available yet. As a result, a change to a shared file such as the root `README.md` still deploys every project.
-- **One web service per project.** Laravel queue workers and the scheduler cannot run on Sakala yet.
+- **One web service per project.** Laravel queue workers and the scheduler run in the same project as [workers and schedules](/en/docs/worker-dan-jadwal), not as separate projects.
 - **No persistent storage.** Files the application writes, such as `file` sessions, `file` cache, and uploads, are gone each time a new deploy finishes. Use a database or an external service for data that has to last.
 
 ## If it fails

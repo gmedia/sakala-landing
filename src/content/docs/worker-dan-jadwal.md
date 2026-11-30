@@ -1,6 +1,6 @@
 ---
 title: Worker dan Jadwal
-description: Menjalankan proses latar seperti antrean di samping web, dan perintah terjadwal sebagai container sekali jalan. Belum aktif di sakala.dev.
+description: Menjalankan proses latar seperti antrean di samping web, dan perintah terjadwal sebagai container sekali jalan.
 track: panduan
 section: Panduan deploy
 order: 4.25
@@ -10,7 +10,7 @@ order: 4.25
 
 Worker adalah proses kedua proyekmu yang terus berjalan tanpa alamat, misalnya `php artisan queue:work`. Jadwal menjalankan satu perintah pada waktu tertentu di container baru, lalu container itu dihapus. Keduanya memakai image dan variabel yang sama dengan web.
 
-> **Status per 26 November 2026: belum aktif di `sakala.dev`.** Fitur ini sedang diuji di server staging. Sub-halaman **Proses** dan **Jadwal** di Pengaturan proyek hanya muncul di instalasi Sakala yang menyalakannya. Angka di halaman ini adalah nilai bawaan di kode dan bisa berubah sebelum fitur dibuka.
+> **Tersedia di `sakala.dev` sejak 30 November 2026.** Setiap workspace mendapat kuota bawaan satu container worker, dua jadwal aktif dengan jarak antar-run paling dekat 15 menit, dan satu run bersamaan. Rinciannya ada di [Batas](#batas).
 
 ## Menambah worker
 
@@ -99,4 +99,4 @@ Alasan di balik batas ini ada di [ADR-022](/docs/proyek/adr#adr-022--worker-proc
 
 ## Langkah berikutnya
 
-Antrean butuh tempat menyimpan job. Pilihannya tabel database lewat driver `database` Laravel, misalnya di [database terkelola](/docs/database-terkelola), atau [Valkey terkelola](/docs/valkey-terkelola). Contoh Laravel dengan antrean, worker, dan jadwal ada di [sakala-examples/laravel-queue](https://github.com/gmedia/sakala-examples/tree/main/laravel-queue); tautan ini aktif setelah contohnya selesai ditinjau.
+Antrean butuh tempat menyimpan job. Pilihannya tabel database lewat driver `database` Laravel, misalnya di [database terkelola](/docs/database-terkelola), atau [Valkey terkelola](/docs/valkey-terkelola). Contoh Laravel dengan antrean, worker, dan jadwal ada di [sakala-examples/laravel-queue](https://github.com/gmedia/sakala-examples/tree/main/laravel-queue).

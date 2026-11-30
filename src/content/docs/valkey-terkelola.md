@@ -10,7 +10,7 @@ order: 4.17
 
 Valkey adalah penyimpanan key-value di memori yang kompatibel dengan Redis, jadi driver `redis` Laravel, ioredis, dan BullMQ bisa langsung memakainya. Sakala menjalankan Valkey untuk workspace-mu, kamu memasangnya ke proyek, lalu Sakala mengisi `REDIS_URL` dan `REDIS_*` saat deploy.
 
-> **Status per 26 November 2026: pilot terbatas, belum dibuka di `sakala.dev`.** Valkey terkelola tersedia untuk workspace yang kuotanya dibuka admin Sakala. Kuota bawaan setiap workspace adalah 0, dan menu **Valkey** di sidebar hanya muncul untuk workspace yang punya kuota. Di `sakala.dev`, kuota pertama baru dibuka setelah versi [Pemberitahuan Privasi](/privasi) yang mencakup isi Valkey berlaku. Cara memintanya ada di [Meminta kuota](#meminta-kuota).
+> **Status per 30 November 2026: pilot terbatas, belum dibuka di `sakala.dev`.** Valkey terkelola tersedia untuk workspace yang kuotanya dibuka admin Sakala. Kuota bawaan setiap workspace adalah 0, dan menu **Valkey** di sidebar hanya muncul untuk workspace yang punya kuota. Di `sakala.dev`, kuota pertama baru dibuka setelah versi [Pemberitahuan Privasi](/privasi) yang mencakup isi Valkey berlaku. Cara memintanya ada di [Meminta kuota](#meminta-kuota).
 
 Tanpa Valkey, Laravel tetap bisa memakai driver `database` untuk antrean, cache, dan sesi, misalnya di [database terkelola](/docs/database-terkelola).
 

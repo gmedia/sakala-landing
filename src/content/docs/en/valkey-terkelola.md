@@ -11,7 +11,7 @@ lang: en
 
 Valkey is an in-memory key-value store compatible with Redis, so Laravel's `redis` driver, ioredis, and BullMQ can use it directly. Sakala runs Valkey for your workspace, you attach it to a project, and Sakala fills in `REDIS_URL` and `REDIS_*` at deploy time.
 
-> **Status as of 26 November 2026: a limited pilot, not open on `sakala.dev` yet.** Managed Valkey is available to workspaces whose quota a Sakala admin has opened. The default quota of every workspace is 0, and the **Valkey** item in the sidebar appears only for workspaces with a quota. On `sakala.dev`, the first quotas open only after a version of the [Privacy Notice](/en/privasi) that covers Valkey contents takes effect. How to ask is in [Requesting quota](#requesting-quota).
+> **Status as of 30 November 2026: a limited pilot, not open on `sakala.dev` yet.** Managed Valkey is available to workspaces whose quota a Sakala admin has opened. The default quota of every workspace is 0, and the **Valkey** item in the sidebar appears only for workspaces with a quota. On `sakala.dev`, the first quotas open only after a version of the [Privacy Notice](/en/privasi) that covers Valkey contents takes effect. How to ask is in [Requesting quota](#requesting-quota).
 
 Without Valkey, Laravel can still use the `database` driver for queues, cache, and sessions, for example on a [managed database](/en/docs/database-terkelola).
 

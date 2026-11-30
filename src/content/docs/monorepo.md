@@ -145,7 +145,7 @@ Bagian ini penting dibaca sebelum memindahkan monorepo-mu ke Sakala.
 - **Di luar workspace JavaScript, hanya isi Root directory yang ikut dibangun.** Berkas di luar folder itu, termasuk konfigurasi bersama di root, tidak tersedia saat build. Di node yang masih menjalankan sakala-agent lebih lama dari v0.13.0, aturan ini juga berlaku untuk package workspace: lockfile di root tidak dipakai, package workspace seperti `packages/ui` tidak terlihat, dan build yang memakai pnpm gagal dengan `pnpm: not found`.
 - **SPA selain Vite di workspace belum disajikan otomatis.** Untuk Astro statis, Create React App, Angular, atau React Router di dalam workspace, tambahkan script `start` di package atau isi Start command.
 - **Folder yang dipantau belum bisa dipilih sendiri.** Sakala menentukan proyek yang di-deploy dari Root directory, seperti dijelaskan di [Push di monorepo](#push-di-monorepo). Watch paths, yaitu daftar folder atau pola berkas yang kamu pilih sendiri untuk memicu deploy, belum tersedia. Akibatnya, perubahan di berkas bersama seperti `README.md` di root tetap men-deploy semua proyek.
-- **Satu web service per proyek.** Queue worker dan scheduler Laravel belum bisa dijalankan di Sakala.
+- **Satu web service per proyek.** Queue worker dan scheduler Laravel berjalan di proyek yang sama sebagai [worker dan jadwal](/docs/worker-dan-jadwal), bukan sebagai proyek terpisah.
 - **Penyimpanan tidak tetap.** Berkas yang ditulis aplikasi, misalnya session `file`, cache `file`, dan upload, hilang setiap deploy baru selesai. Pakai database atau layanan eksternal untuk data yang harus bertahan.
 
 ## Kalau gagal

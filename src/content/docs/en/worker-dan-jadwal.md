@@ -1,6 +1,6 @@
 ---
 title: Workers and Schedules
-description: Run a background process such as a queue next to the web process, and scheduled commands as one-off containers. Not enabled on sakala.dev yet.
+description: Run a background process such as a queue next to the web process, and scheduled commands as one-off containers.
 track: panduan
 section: Deploy guides
 order: 4.25
@@ -11,7 +11,7 @@ lang: en
 
 A worker is a second process of your project that keeps running without an address, for example `php artisan queue:work`. A schedule runs one command at a set time in a new container, and the container is removed afterwards. Both use the same image and variables as the web process.
 
-> **Status as of 26 November 2026: not enabled on `sakala.dev` yet.** The feature is being tested on the staging server. The **Proses** (processes) and **Jadwal** (schedules) sub-pages of a project's settings appear only on Sakala installations that turn it on. The numbers on this page are the defaults in the code and may change before the feature opens.
+> **Available on `sakala.dev` since 30 November 2026.** Every workspace gets a default quota of one worker container, two enabled schedules at least 15 minutes apart, and one run at a time. The details are in [Limits](#limits).
 
 ## Adding a worker
 
@@ -100,4 +100,4 @@ The reasons behind these limits are in [ADR-022](/en/docs/proyek/adr#adr-022--wo
 
 ## Next steps
 
-A queue needs somewhere to keep its jobs. The options are a database table through Laravel's `database` driver, for example on a [managed database](/en/docs/database-terkelola), or [managed Valkey](/en/docs/valkey-terkelola). A Laravel example with a queue, a worker, and a schedule is at [sakala-examples/laravel-queue](https://github.com/gmedia/sakala-examples/tree/main/laravel-queue); the link works once the example has been reviewed.
+A queue needs somewhere to keep its jobs. The options are a database table through Laravel's `database` driver, for example on a [managed database](/en/docs/database-terkelola), or [managed Valkey](/en/docs/valkey-terkelola). A Laravel example with a queue, a worker, and a schedule is at [sakala-examples/laravel-queue](https://github.com/gmedia/sakala-examples/tree/main/laravel-queue).
