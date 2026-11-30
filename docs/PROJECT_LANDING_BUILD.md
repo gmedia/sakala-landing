@@ -30,7 +30,80 @@ tangkapan deployment dan jadwal disembunyikan karena terlalu kecil untuk
 dibaca, dan hero memakai potongan khusus HP. Ikon dari `@lucide/astro`
 (`HomeIcon`), dirender saat build.
 
-Gerak v5 hanya dua `.becoming`: diagram proyek dan kartu gagal.
+### Gerak v5
+
+Arah dan batasnya ada di `docs/landing/HOME_V5_AMENDMENT.md`, bagian "Lapisan
+gerak". Beranda v5 tidak lagi memakai `.becoming`; geraknya tiga jenis.
+
+| Gerak                           | Tempat                                | Cara                                                |
+| ------------------------------- | ------------------------------------- | --------------------------------------------------- |
+| Putaran deployment (hero)       | `DeployRun`, `scripts/home-motion.ts` | garis waktu Motion di atas Web Animations API       |
+| Kartu gagal                     | `ClarityArtifact` dengan `animated`   | garis waktu yang sama, diputar sekali saat terlihat |
+| Tangkapan hero rebah lalu tegak | `.hero-shot` di `global.css`          | CSS scroll-driven animation (`animation-timeline`)  |
+| Rel dan nomor tiga langkah      | `HomeSteps`                           | CSS scroll-driven animation                         |
+| Diagram proyek tersusun         | `ProjectDiagram`                      | CSS scroll-driven animation, jendela per `--part`   |
+| Mark penutup menggambar diri    | `BrandMark` dengan `draw`             | CSS scroll-driven animation                         |
+| Tombol, FAQ, pindah halaman     | `.btn`, `HomeFaq`, `@view-transition` | transisi CSS dan View Transitions lintas dokumen    |
+
+Aturan yang dipegang semuanya:
+
+- **HTML adalah keadaan akhir.** Semua tahap berhasil, log lengkap, alamat
+  tampil, kartu gagal sudah menjelaskan. Keadaan awal (tahap menunggu, alamat
+  belum ada) hanya dipasang CSS ketika `data-motion="on"`, lalu skrip
+  memutarnya. Tanpa JavaScript atau dengan `prefers-reduced-motion` tidak ada
+  yang disembunyikan.
+- **Pengaman.** Keadaan awal membawa animasi CSS yang mengembalikan keadaan
+  akhir setelah 8 detik. Kalau modul skripnya gagal dimuat, konten tetap
+  muncul.
+- **Keadaan sementara tidak dibacakan.** Teks "menunggu" dan "berjalan"
+  `aria-hidden`; pembaca layar menerima keadaan akhir tiap tahap.
+- **Putaran hero bisa dijeda.** Lamanya sekitar 5,5 detik dan ia mulai
+  sendiri, jadi ada tombol Jeda, Lanjutkan, dan Putar ulang.
+- **Gerak terikat guliran hanya menganimasikan `transform` dan `opacity`**
+  (kecuali warna tiga lencana langkah dan goresan mark), dan hanya aktif di
+  dalam `@supports (animation-timeline: view())`. Browser tanpa dukungan
+  melihat keadaan akhir.
+- Bagian yang punya view timeline tidak boleh berada di dalam leluhur
+  `overflow: hidden`, karena leluhur itu menjadi scroll container dan
+  timeline-nya berhenti. Hero dan bagian gagal memakai `overflow: clip`.
+
+#### Pustaka: Motion
+
+`motion` 14.14.0 (MIT, motion.dev), dipakai lewat `motion/mini`
+(`animateSequence`) dan `inView`. Ini satu-satunya pustaka animasi di
+repository, dan hanya dimuat di beranda Indonesia.
+
+Alasannya: dua urutan di atas adalah garis waktu belasan elemen dengan posisi
+waktu masing-masing yang harus bisa dijeda, dilanjutkan, dibatalkan, dan
+diputar ulang sebagai satu kesatuan. `becoming.ts` menyusun urutan dengan
+`setTimeout`, yang tidak bisa dijeda. Menulis penjadwal sendiri di atas Web
+Animations API berarti membuat ulang pustaka yang sudah ada. `motion/mini`
+menyusun urutan langsung menjadi animasi WAAPI, sehingga geraknya berjalan
+di compositor dan tetap halus di HP yang lambat.
+
+Yang ditimbang dan tidak dipakai: GSAP (bebas biaya, tetapi lisensinya bukan
+lisensi OSI, sedangkan Motion setara untuk kebutuhan ini dan berlisensi
+MIT); entri penuh `motion` (sekitar 26 KB gzip, lima kali `motion/mini`);
+`scroll()` milik Motion (CSS scroll-driven animation sudah cukup dan tanpa
+JavaScript); Lenis atau smooth scroll lain (mengambil alih guliran
+pengunjung); `ClientRouter` Astro (View Transitions lintas dokumen bawaan
+browser memberi efek yang sama tanpa JavaScript); island framework UI
+(interaksinya satu tombol, skrip biasa lebih ringan).
+
+Ukuran (gzip, build 30 November 2026): modul urutan beserta Motion 6,8 KB,
+pemuatnya 1,0 KB. Modul dimuat lewat `import()` setelah `load` dan hanya
+bila `data-motion="on"`, jadi tidak berebut jaringan dengan CSS dan gambar
+layar pertama, dan pengunjung yang meminta pengurangan gerak tidak
+mengunduhnya.
+
+Dua jebakan build yang sudah kena:
+
+- Gaya komponen gerak ditulis `<style is:inline>`. Sebagai gaya ber-scope
+  biasa ia membuat berkas CSS halaman melewati batas inline Astro dan menjadi
+  satu permintaan pemblokir render tambahan.
+- Di `global.css`, properti animasi untuk scroll-driven animation ditulis
+  satu per satu. Lightning CSS menggabungkan `animation-timeline` ke dalam
+  shorthand `animation`, dan browser menolak deklarasi gabungan itu.
 
 ## Susunan beranda
 

@@ -13,13 +13,19 @@ import Code from "@lucide/astro/icons/code";
 import Cog from "@lucide/astro/icons/cog";
 import Database from "@lucide/astro/icons/database";
 import FileText from "@lucide/astro/icons/file-text";
+import FolderGit2 from "@lucide/astro/icons/folder-git-2";
 import FolderTree from "@lucide/astro/icons/folder-tree";
+import GitBranch from "@lucide/astro/icons/git-branch";
 import Globe from "@lucide/astro/icons/globe";
 import Handshake from "@lucide/astro/icons/handshake";
 import CalendarDays from "@lucide/astro/icons/calendar-days";
 import KeyRound from "@lucide/astro/icons/key-round";
 import Layers from "@lucide/astro/icons/layers";
 import Moon from "@lucide/astro/icons/moon";
+import Pause from "@lucide/astro/icons/pause";
+import Play from "@lucide/astro/icons/play";
+import Plus from "@lucide/astro/icons/plus";
+import RotateCcw from "@lucide/astro/icons/rotate-ccw";
 import Scale from "@lucide/astro/icons/scale";
 import SquareTerminal from "@lucide/astro/icons/square-terminal";
 import Undo2 from "@lucide/astro/icons/undo-2";
@@ -45,6 +51,12 @@ const icons = {
   handshake: Handshake,
   file: FileText,
   history: CalendarDays,
+  repo: FolderGit2,
+  branch: GitBranch,
+  pause: Pause,
+  play: Play,
+  replay: RotateCcw,
+  plus: Plus,
 } as const;
 
 export type HomeIconName = keyof typeof icons;

@@ -23,6 +23,7 @@
     "@lucide/astro": "^1.84.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
+    "motion": "^14.14.0",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {

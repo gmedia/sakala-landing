@@ -1,5 +1,6 @@
 ---
 import Chapter from "../landing/Chapter.astro";
+import HomeIcon from "./HomeIcon.astro";
 import { localizePath, type Lang } from "../../i18n";
 import type { HomeCopy } from "../../i18n/home-id";
 
@@ -31,7 +32,7 @@ const { c, lang } = Astro.props;
               class="faq-marker grid size-6 shrink-0 place-items-center rounded-full border border-border-strong text-muted"
               aria-hidden="true"
             >
-              +
+              <HomeIcon name="plus" size={14} />
             </span>
           </summary>
           <div class="pb-5 pr-10">
@@ -61,5 +62,29 @@ const { c, lang } = Astro.props;
 
   .faq-marker {
     transition: transform 150ms ease;
+  }
+
+  /* Jawaban membuka dengan tinggi yang tumbuh, bukan meloncat. Memakai
+     `::details-content` dan `interpolate-size`; browser yang belum
+     mendukungnya membuka seperti biasa. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq {
+      interpolate-size: allow-keywords;
+    }
+
+    .faq::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        height 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 200ms ease,
+        content-visibility 280ms allow-discrete;
+    }
+
+    .faq[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
   }
 </style>

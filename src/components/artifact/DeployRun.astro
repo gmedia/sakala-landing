@@ -1,0 +1,346 @@
+---
+/**
+ * Putaran deployment di hero (klasifikasi: actual, diputar lebih cepat).
+ *
+ * Satu deployment yang berjalan dari repository sampai alamat publik: tahap
+ * menyala satu per satu, log mengikuti, lalu alamatnya muncul dengan status
+ * Live. Nama tahap, lamanya, dan baris log disalin dari satu deployment nyata
+ * di lingkungan uji; alamatnya data contoh dan keterangannya mengatakan
+ * bahwa urutan ini dipercepat.
+ *
+ * HTML di sini adalah keadaan akhirnya: semua tahap berhasil, log lengkap,
+ * alamat tampil. Tanpa JavaScript atau dengan `prefers-reduced-motion`
+ * itulah yang terlihat. Bila gerak aktif, `src/scripts/home-motion.ts`
+ * memutar urutannya sekali dan menampilkan tombol jeda (WCAG 2.2.2).
+ * Keadaan sementara (menunggu, berjalan) hanya hiasan visual dan
+ * `aria-hidden`; pembaca layar selalu menerima keadaan akhir.
+ */
+import HomeIcon from "../home/HomeIcon.astro";
+import type { HomeCopy } from "../../i18n/home-id";
+
+interface Props {
+  c: HomeCopy["hero"]["run"];
+  class?: string;
+}
+
+const { c, class: className = "" } = Astro.props;
+---
+
+<figure
+  class:list={["deploy-run not-prose m-0", className]}
+  data-deploy-run
+  data-label-pause={c.pause}
+  data-label-resume={c.resume}
+  data-label-replay={c.replay}
+>
+  <span class="deploy-run-bloom" data-run="bloom" aria-hidden="true"></span>
+  <div
+    class="deploy-run-card surface-deep relative overflow-hidden rounded-2xl border border-deep-border"
+    role="group"
+    aria-label={c.label}
+  >
+    <div class="flex items-center gap-2.5 border-b border-deep-border bg-deepest px-4 py-3">
+      <HomeIcon name="repo" size={16} class="text-on-deep-label" />
+      <span class="min-w-0 truncate font-mono text-[0.8125rem] text-on-deep">
+        {c.repo}
+      </span>
+      <span class="ml-auto inline-flex shrink-0 items-center gap-1 rounded-md border border-deep-border px-1.5 py-0.5 font-mono text-xs text-on-deep-muted">
+        <HomeIcon name="branch" size={12} />
+        {c.branch}
+      </span>
+    </div>
+
+    <div class="relative px-4 py-4">
+      <span class="run-rail" aria-hidden="true">
+        <span class="run-rail-fill" data-run="rail"></span>
+      </span>
+      <ol class="m-0 list-none space-y-2.5 p-0">
+        {c.stages.map((stage) => (
+          <li class="run-stage" data-run="stage">
+            <span class="run-dot" aria-hidden="true">
+              <span class="run-dot-running" data-run="dot-running" />
+              <span class="run-dot-done" data-run="dot-done">
+                ✓
+              </span>
+            </span>
+            <span
+              class="run-name min-w-0 font-display text-sm font-semibold text-on-deep"
+              data-run="name"
+            >
+              {stage.name}
+            </span>
+            <span class="run-state font-mono text-xs">
+              <span
+                class="run-state-pending text-on-deep-subtle"
+                data-run="pending"
+                aria-hidden="true"
+              >
+                {c.statePending}
+              </span>
+              <span
+                class="run-state-running text-warning-on-deep"
+                data-run="running"
+                aria-hidden="true"
+              >
+                {c.stateRunning}…
+              </span>
+              <span class="run-state-done text-on-deep-muted" data-run="done">
+                <span class="sr-only">{c.stateDone}, </span>
+                {stage.took}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="border-t border-deep-border bg-deepest px-4 py-3">
+      <p class="artifact-label m-0 text-on-deep-subtle">{c.logLabel}</p>
+      <ol class="m-0 mt-2 list-none space-y-1 p-0 font-mono text-xs leading-5 text-on-deep-muted">
+        {c.logs.map((line, index) => (
+          <li class="overflow-hidden whitespace-nowrap">
+            <span
+              class:list={[
+                "run-log inline-block",
+                index === c.logs.length - 1 && "text-on-deep-label",
+              ]}
+              data-run="log"
+              data-chars={line.length}
+            >
+              {line}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div
+      class="run-live flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-deep-border px-4 py-3.5"
+      data-run="live"
+    >
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-success-on-deep px-2 py-0.5 font-mono text-xs font-semibold text-success-on-deep">
+        <span
+          class="size-1.5 rounded-full bg-success-on-deep"
+          aria-hidden="true"
+        />
+        {c.live}
+      </span>
+      <span class="min-w-0 break-all font-mono text-sm text-on-deep">
+        {c.url}
+      </span>
+      <span class="basis-full font-mono text-xs text-on-deep-subtle">
+        {c.total}
+      </span>
+    </div>
+  </div>
+
+  <figcaption class="mt-3 flex items-start justify-between gap-4 text-sm leading-6 text-muted-2">
+    <span>{c.caption}</span>
+    <button
+      type="button"
+      class="run-toggle"
+      data-run-toggle
+      data-state="playing"
+    >
+      <HomeIcon name="pause" size={14} class="run-toggle-pause" />
+      <HomeIcon name="play" size={14} class="run-toggle-play" />
+      <HomeIcon name="replay" size={14} class="run-toggle-replay" />
+      <span data-run-toggle-label>{c.pause}</span>
+    </button>
+  </figcaption>
+</figure>
+
+<style is:inline>
+  /* `is:inline`: gaya ini ikut di dalam HTML, tidak digabung ke berkas CSS
+     halaman. Kalau digabung, berkas itu melewati batas inline Astro dan
+     menjadi satu permintaan pemblokir render tambahan (LCP HP mundur
+     sekitar 0,3 detik di jaringan lambat). Konsekuensinya gaya ini tidak
+     di-scope, jadi nama kelasnya dibuat khas komponen ini. */
+  .deploy-run {
+    position: relative;
+  }
+
+  /* Mekar lembut di belakang kartu ketika alamatnya hidup. Gradien satu
+     hue (teal brand), dipakai untuk kemunculan, bukan sebagai wallpaper. */
+  .deploy-run-bloom {
+    position: absolute;
+    inset: -18% -14% -4%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(15 118 110 / 22%),
+      rgb(15 118 110 / 0%)
+    );
+    pointer-events: none;
+  }
+
+  .deploy-run-card {
+    background: linear-gradient(
+      to bottom,
+      var(--color-deep),
+      var(--color-deepest)
+    );
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 6%) inset,
+      0 24px 48px -24px rgb(6 50 47 / 55%);
+  }
+
+  /* Rel di belakang titik tahap: Green Line yang terisi ketika tahapnya
+     selesai. Diisi lewat scaleY supaya tetap di compositor. */
+  .run-rail {
+    position: absolute;
+    top: 1.75rem;
+    bottom: 1.75rem;
+    left: calc(1rem + 0.625rem - 1px);
+    width: 2px;
+    background: var(--color-deep-border);
+  }
+
+  .run-rail-fill {
+    position: absolute;
+    inset: 0;
+    transform-origin: top;
+    background: var(--color-on-deep-label);
+  }
+
+  .run-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 1.5rem;
+  }
+
+  .run-dot {
+    position: relative;
+    display: grid;
+    width: 1.25rem;
+    height: 1.25rem;
+    place-items: center;
+    border: 1.5px solid var(--color-on-deep-subtle);
+    border-radius: 999px;
+    background: var(--color-deep);
+  }
+
+  .run-dot-running,
+  .run-dot-done {
+    position: absolute;
+    inset: -1.5px;
+    border-radius: 999px;
+  }
+
+  .run-dot-running {
+    border: 1.5px solid var(--color-warning-on-deep);
+    border-top-color: transparent;
+    background: var(--color-deep);
+    opacity: 0;
+  }
+
+  .run-dot-done {
+    display: grid;
+    place-items: center;
+    background: var(--color-on-deep-label);
+    color: var(--color-deep);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* Tiga teks keadaan menempati sel yang sama, jadi pergantiannya tidak
+     menggeser layout. Keadaan akhir (lama tahap) yang tampil tanpa gerak. */
+  .run-state {
+    display: grid;
+    justify-items: end;
+  }
+
+  .run-state > * {
+    grid-area: 1 / 1;
+  }
+
+  .run-state-pending,
+  .run-state-running {
+    opacity: 0;
+  }
+
+  .run-toggle {
+    display: inline-flex;
+    min-width: 7.5rem;
+    min-height: 2.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    margin-top: -0.6rem;
+    border: 0;
+    background: none;
+    padding: 0 0.25rem;
+    color: var(--color-primary-dark);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Tombol baru terlihat setelah skrip menandainya `data-ready`. Sampai
+     saat itu tempatnya tetap dipesan (`visibility`, bukan `hidden`), supaya
+     keterangan di sampingnya tidak berubah baris dan menggeser tangkapan di
+     bawahnya ketika tombol muncul. Elemen tak terlihat juga tidak bisa
+     difokus. */
+  .run-toggle:not([data-ready]) {
+    visibility: hidden;
+  }
+
+  .run-toggle:hover {
+    color: var(--color-ink);
+  }
+
+  .run-toggle svg {
+    display: none;
+  }
+
+  .run-toggle[data-state="playing"] .run-toggle-pause,
+  .run-toggle[data-state="paused"] .run-toggle-play,
+  .run-toggle[data-state="done"] .run-toggle-replay {
+    display: block;
+  }
+
+  /* ---------- sebelum urutan diputar ----------
+     Hanya ketika gerak aktif (`data-motion="on"` dipasang skrip inline di
+     head) kartu menunggu dalam keadaan awal: tahap menunggu, log dan alamat
+     belum ada. Skrip lalu memutar urutannya dan memasang `is-running`.
+
+     Pengaman: kalau skripnya tidak pernah datang (jaringan putus, modul
+     gagal dimuat), animasi CSS di bawah mengembalikan keadaan akhir setelah
+     beberapa detik. Kegagalannya tidak boleh berupa konten yang hilang. */
+  [data-motion="on"]
+    .deploy-run:not(.is-running, .is-done)
+    :is(
+      .run-dot-done,
+      .run-state-done,
+      .run-log,
+      .run-live,
+      .run-rail-fill,
+      .deploy-run-bloom
+    ) {
+    opacity: 0;
+    animation: run-failsafe 400ms 8s forwards;
+  }
+
+  [data-motion="on"] .deploy-run:not(.is-running, .is-done) .run-state-pending {
+    opacity: 1;
+    animation: run-failsafe-out 400ms 8s forwards;
+  }
+
+  @keyframes run-failsafe {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes run-failsafe-out {
+    to {
+      opacity: 0;
+    }
+  }
+</style>

@@ -76,3 +76,42 @@ puitis.
   tanpa JavaScript dan dengan `prefers-reduced-motion`.
 - Token warna, Montserrat dan Inter, dan satu permukaan gelap untuk satu
   momen.
+
+## Lapisan gerak (30 November 2026, sore)
+
+Setelah v5 tayang, maintainer menilai beranda masih terasa seperti situs
+biasa dibanding situs pembandingnya. Susunan, h1, dan salinan v5 tidak
+berubah; yang ditambahkan adalah gerak pada artefaknya. Bagian ini
+mengamandemen dua kalimat di paket ini: "hanya artefak yang menjadi" tetap
+berlaku, tetapi artefak kini boleh **diputar sebagai proses**, dan satu
+pustaka animasi kecil boleh dipakai untuk itu.
+
+1. **Satu urutan yang berjalan sendiri: putaran deployment di hero.** Di
+   samping judul, satu deployment berjalan dari repository sampai alamat:
+   tahap menyala satu per satu, log mengikuti, lalu alamat muncul dengan
+   status Live. Nama tahap, lamanya, dan baris log disalin dari satu
+   deployment nyata di lingkungan uji; alamatnya data contoh. Keterangannya
+   menyebut bahwa urutan itu diputar lebih cepat, supaya tidak terbaca
+   sebagai klaim kecepatan. Urutan berjalan sekali, punya tombol Jeda dan
+   Putar ulang (WCAG 2.2.2), dan tidak berulang sendiri.
+2. **Kartu "Deployment gagal" diputar sekali saat terlihat.** Tahap berhasil
+   satu per satu, tahap terakhir sempat berjalan lalu berhenti, kemudian
+   banner, baris log, dan penjelasannya muncul berurutan. Ini tetap
+   satu-satunya momen berani; rona merahnya satu denyut, bukan kedipan.
+3. **Yang terikat guliran:** tangkapan Console hero rebah lalu tegak, nomor
+   tiga langkah menyala bersama relnya, diagram proyek tersusun menurut
+   urutan produk (alamat, proses, lalu data pilot), dan mark di penutup
+   menggambar dirinya. Semuanya CSS scroll-driven animation, hanya
+   `transform` dan `opacity`, dan berjalan mundur bila digulir balik.
+4. **Yang menjawab tindakan pengunjung:** tombol terangkat dan tertekan,
+   jawaban FAQ membuka dengan tinggi yang tumbuh, dan perpindahan halaman
+   memudar lewat View Transitions lintas dokumen bawaan browser.
+5. **Teks tetap statis.** Judul, paragraf, dan tombol tidak pernah memudar
+   masuk.
+
+Yang tidak berubah: tanpa JavaScript atau dengan `prefers-reduced-motion`
+halaman tampil lengkap di keadaan akhirnya; tidak ada scroll hijacking,
+smooth scroll buatan, efek kursor, WebGL, atau animasi yang berulang terus.
+
+Rincian teknis, alasan memakai pustaka, dan ukurannya ada di
+`docs/PROJECT_LANDING_BUILD.md`.

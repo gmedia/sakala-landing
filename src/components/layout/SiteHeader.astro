@@ -32,7 +32,10 @@ const navigation = getMainNavigation(lang, t);
   sehingga header gelap dari landing sebelumnya tidak diteruskan. Permukaan
   gelap kini ditentukan narasi, bukan kebiasaan.
 -->
-<header class="sticky top-0 z-30 border-b border-border bg-canvas/90 backdrop-blur">
+<header
+  class="sticky top-0 z-30 border-b border-border bg-canvas/90 backdrop-blur"
+  style="view-transition-name: site-header"
+>
   <Container className="flex h-16 items-center justify-between gap-4 sm:h-18">
     <SakalaLogo
       lang={lang}

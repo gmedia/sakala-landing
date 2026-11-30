@@ -157,6 +157,27 @@ a {
   border-radius: 2px;
 }
 
+/* Umpan balik tombol: terangkat sedikit saat disorot, tertekan saat diklik.
+   Gerak kecil yang menjawab tindakan pengunjung, 150 ms. */
+.btn {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -10px rgb(17 94 89 / 55%);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
 .skip-link {
   position: fixed;
   z-index: 100;
@@ -444,6 +465,13 @@ html:not([data-motion="on"]) .stage .stage-state-done,
   visibility: hidden;
 }
 
+/* Tanda silang tahap yang gagal selalu terlihat. Aturan di atas hanya
+   menyembunyikan centang tahap yang belum selesai; tanpa pengecualian ini
+   silangnya ikut hilang setiap kali gerak aktif. */
+[data-motion="on"] .stage.stage-failed .stage-dot > span {
+  visibility: visible;
+}
+
 /* Keadaan tetap untuk artefak diagnostik: tidak ada yang berjalan lagi.
    Spesifisitasnya sengaja di atas aturan "sedang berjalan", karena tahap
    gagal selalu berdiri tepat setelah tahap yang selesai. */
@@ -555,6 +583,88 @@ html:not([data-motion="on"]) .stage .stage-state-done,
 
 [data-motion="on"] .becoming-delay-3 {
   transition-delay: 330ms;
+}
+
+/* ---------- gerak terikat guliran (beranda v5) ----------
+   Semuanya CSS scroll-driven animation: kemajuan mengikuti posisi gulir,
+   berjalan di compositor, dan tidak butuh JavaScript untuk bergerak. Hanya
+   aktif bila gerak diizinkan dan browser mendukungnya; di luar itu elemen
+   tampil di keadaan akhirnya. Hanya `transform` yang dianimasikan di sini,
+   jadi tidak ada konten yang pernah tersembunyi.
+
+   Properti animasinya sengaja ditulis satu per satu. Bila ditulis sebagai
+   shorthand `animation`, Lightning CSS menggabungkan `animation-timeline`
+   ke dalamnya, dan browser menolak seluruh deklarasi itu. */
+@supports (animation-timeline: view()) {
+  /* Tangkapan Console hero rebah sedikit, lalu tegak ketika digulir ke
+     tengah layar: hasil deployment di atasnya "tiba". */
+  [data-motion="on"] .hero-shot .console-shot {
+    transform-origin: 50% 0;
+    animation-name: hero-shot-settle;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 42%;
+  }
+
+  /* Kisi latar hero bergeser lebih lambat daripada isinya. */
+  [data-motion="on"] .possibility-field {
+    top: -4.5rem;
+    animation-name: field-drift;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+
+  /* Mark di penutup menggambar dirinya saat pengunjung tiba di sana. */
+  [data-motion="on"] .mark-draw path {
+    stroke-dasharray: 1;
+    animation-name: mark-draw;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 40% cover 38%;
+  }
+}
+
+@keyframes hero-shot-settle {
+  from {
+    transform: perspective(90rem) rotateX(9deg) scale(0.955);
+  }
+}
+
+@keyframes field-drift {
+  to {
+    transform: translateY(4.5rem);
+  }
+}
+
+@keyframes mark-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---------- perpindahan halaman ----------
+   View Transitions lintas dokumen bawaan browser: halaman lama memudar ke
+   halaman baru, header tetap di tempat. Tanpa JavaScript dan tanpa router
+   sisi klien; browser yang belum mendukungnya berpindah seperti biasa. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation-duration: 140ms;
+  }
+
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

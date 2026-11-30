@@ -34,11 +34,11 @@ const data = nodes.filter((n) => ["database", "bucket"].includes(n.key));
 ---
 
 <div
-  class="dot-canvas rounded-2xl border border-border bg-background-soft p-4 sm:p-6"
+  class="project-diagram dot-canvas rounded-2xl border border-border bg-background-soft p-4 sm:p-6"
   role="group"
   aria-label={label}
 >
-  <div class="diagram-group">
+  <div class="diagram-group diagram-part" style="--part: 0">
     <p class="diagram-group-label">{groups.address}</p>
     <div class="flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3">
       <HomeIcon name="globe" class="text-primary" />
@@ -48,13 +48,18 @@ const data = nodes.filter((n) => ["database", "bucket"].includes(n.key));
     </div>
   </div>
 
-  <span class="diagram-link" aria-hidden="true"></span>
+  <span class="diagram-link" style="--part: 1" aria-hidden="true">
+    <span class="diagram-pulse"></span>
+  </span>
 
-  <div class="diagram-group">
+  <div class="diagram-group diagram-part" style="--part: 2">
     <p class="diagram-group-label">{groups.processes}</p>
     <ul class="m-0 grid list-none gap-3 p-0 sm:grid-cols-3">
-      {processes.map((node) => (
-        <li class="rounded-xl border border-border bg-surface px-4 py-3">
+      {processes.map((node, index) => (
+        <li
+          class="diagram-node rounded-xl border border-border bg-surface px-4 py-3"
+          style={`--part: ${3 + index}`}
+        >
           <span class="flex items-center gap-2 font-display text-sm font-semibold text-ink">
             <HomeIcon name={node.key as HomeIconName} class="text-primary" />
             {node.name}
@@ -72,13 +77,20 @@ const data = nodes.filter((n) => ["database", "bucket"].includes(n.key));
     </ul>
   </div>
 
-  <span class="diagram-link diagram-link-dashed" aria-hidden="true"></span>
+  <span
+    class="diagram-link diagram-link-dashed"
+    style="--part: 6"
+    aria-hidden="true"
+  ></span>
 
-  <div class="diagram-group diagram-group-pilot">
+  <div class="diagram-group diagram-group-pilot diagram-part" style="--part: 7">
     <p class="diagram-group-label">{groups.data}</p>
     <ul class="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
-      {data.map((node) => (
-        <li class="rounded-xl border border-dashed border-border-strong bg-surface px-4 py-3">
+      {data.map((node, index) => (
+        <li
+          class="diagram-node rounded-xl border border-dashed border-border-strong bg-surface px-4 py-3"
+          style={`--part: ${8 + index}`}
+        >
           <span class="flex items-center gap-2 font-display text-sm font-semibold text-ink">
             <HomeIcon name={node.key as HomeIconName} class="text-muted" />
             {node.name}
@@ -136,6 +148,7 @@ const data = nodes.filter((n) => ["database", "bucket"].includes(n.key));
   /* Penghubung antar kelompok: alamat mengalir ke proses, proses memakai
      data. Garis data putus-putus karena sambungannya masih pilot. */
   .diagram-link {
+    position: relative;
     display: block;
     width: 1px;
     height: 1.5rem;
@@ -149,5 +162,102 @@ const data = nodes.filter((n) => ["database", "bucket"].includes(n.key));
       var(--color-muted-2) 0 4px,
       transparent 4px 8px
     );
+  }
+</style>
+
+<style is:inline>
+  /* `is:inline` supaya gaya gerak ini ikut di HTML dan tidak menambah
+     permintaan CSS pemblokir render; lihat catatan di DeployRun.astro. */
+  /* Titik yang berjalan dari alamat ke proses: satu permintaan pengunjung.
+     Hanya tampil ketika diagram disusun oleh guliran (lihat di bawah). */
+  .diagram-pulse {
+    position: absolute;
+    top: 0;
+    left: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    opacity: 0;
+  }
+
+  /* ---------- diagram tersusun saat digulir ----------
+     Urutannya urutan produk: alamat, lalu proses yang melayaninya, lalu
+     data yang masih pilot. Kemajuannya terikat posisi gulir diagram itu
+     sendiri (CSS scroll-driven animation), jadi berjalan di compositor dan
+     ikut mundur ketika pengunjung menggulir balik. Tiap bagian mengambil
+     jendela waktunya dari `--part`.
+
+     Hanya aktif bila gerak diizinkan (`data-motion="on"`) dan browser
+     mendukung `animation-timeline`. Di luar itu diagram tampil utuh. */
+  @supports (animation-timeline: view()) {
+    [data-motion="on"] .project-diagram {
+      view-timeline: --diagram block;
+    }
+
+    [data-motion="on"]
+      .project-diagram
+      :is(.diagram-part, .diagram-node, .diagram-link) {
+      animation: linear both;
+      animation-timeline: --diagram;
+      animation-range: cover calc(8% + var(--part) * 3.4%) cover
+        calc(17% + var(--part) * 3.4%);
+    }
+
+    [data-motion="on"] .project-diagram .diagram-part {
+      animation-name: diagram-part-in;
+    }
+
+    [data-motion="on"] .project-diagram .diagram-node {
+      animation-name: diagram-node-in;
+    }
+
+    [data-motion="on"] .project-diagram .diagram-link {
+      transform-origin: top;
+      animation-name: diagram-link-in;
+    }
+
+    [data-motion="on"] .project-diagram .diagram-pulse {
+      animation: diagram-pulse linear both;
+      animation-timeline: --diagram;
+      animation-range: cover 13% cover 24%;
+    }
+  }
+
+  @keyframes diagram-part-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  @keyframes diagram-node-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.94);
+    }
+  }
+
+  @keyframes diagram-link-in {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes diagram-pulse {
+    0% {
+      opacity: 0;
+      transform: translateY(0);
+    }
+
+    15%,
+    80% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
   }
 </style>
