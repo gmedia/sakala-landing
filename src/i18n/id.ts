@@ -454,6 +454,10 @@ export const id = {
             label: "bucket S3 terkelola, pilot terbatas yang sedang disiapkan",
             status: "building",
           },
+          {
+            label: "worker dan jadwal (cron) per proyek",
+            status: "available",
+          },
           { label: "custom domain", status: "next" },
         ],
       },
@@ -573,7 +577,7 @@ export const id = {
         label: "Horizon G dan D",
         name: "Layanan aplikasi",
         status: "next",
-        text: "Worker dan cron per project, Redis atau Valkey terkelola, dan custom domain. Aplikasi yang lebih dari sekadar situs butuh antrean, cache, jadwal, dan domain sendiri, jadi ini dikerjakan sebelum Learn.",
+        text: "Worker dan cron per project (tersedia sejak 30 November 2026), Redis atau Valkey terkelola, dan custom domain. Aplikasi yang lebih dari sekadar situs butuh antrean, cache, jadwal, dan domain sendiri, jadi ini dikerjakan sebelum Learn.",
       },
       {
         label: "Horizon B",

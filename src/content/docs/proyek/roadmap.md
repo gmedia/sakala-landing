@@ -158,9 +158,10 @@ dibuka setelah pemberitahuan privasi versi baru berlaku.
 
 **Status per 30 November 2026:** worker dan cron per project
 ([ADR-022](/docs/proyek/adr#adr-022--worker-processes-and-scheduled-jobs-for-projects),
-Accepted) tersedia di `sakala.dev` sejak 30 November 2026. Kuota bawaannya
-satu container worker, dua jadwal aktif dengan jarak paling dekat 15 menit,
-dan satu run bersamaan per workspace. Valkey terkelola
+Accepted) tersedia di `sakala.dev` sejak 30 November 2026, dengan panduan di
+[Worker dan Jadwal](/docs/worker-dan-jadwal). Kuota bawaannya satu container
+worker, dua jadwal aktif dengan jarak paling dekat 15 menit, dan satu run
+bersamaan per workspace. Valkey terkelola
 ([ADR-023](/docs/proyek/adr#adr-023--managed-valkey-for-projects), Proposed)
 dikerjakan berikutnya, sebagai bagian dari layanan aplikasi. Layanan lain
 belum.
