@@ -1,0 +1,93 @@
+---
+import Chapter from "../landing/Chapter.astro";
+import HomeIcon from "./HomeIcon.astro";
+import { localizePath, type Lang } from "../../i18n";
+import type { HomeCopy } from "../../i18n/home";
+
+interface Props {
+  c: HomeCopy["faq"];
+  lang: Lang;
+}
+
+const { c, lang } = Astro.props;
+---
+
+<!-- Keberatan yang paling sering, dijawab jujur sebelum orang mendaftar.
+     Memakai <details> bawaan browser: bisa dibuka dengan keyboard, terbaca
+     pembaca layar, dan berfungsi tanpa JavaScript. -->
+<Chapter tone="soft" labelledby="faq-title">
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-14">
+    <h2
+      id="faq-title"
+      class="font-display text-narrative-m font-bold tracking-[-0.025em] text-ink"
+    >
+      {c.title}
+    </h2>
+    <div class="divide-y divide-border border-y border-border">
+      {c.items.map((item) => (
+        <details class="faq group">
+          <summary
+            data-spot
+            class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-ink hover:text-primary-dark"
+          >
+            <span>{item.q}</span>
+            <span
+              class="faq-marker grid size-6 shrink-0 place-items-center rounded-full border border-border-strong text-muted"
+              aria-hidden="true"
+            >
+              <HomeIcon name="plus" size={14} />
+            </span>
+          </summary>
+          <div class="pb-5 pr-10">
+            <p class="m-0 leading-7 text-muted">{item.a}</p>
+            <a
+              href={localizePath(item.link.href, lang)}
+              data-astro-prefetch="hover"
+              class="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline decoration-primary-soft decoration-2 underline-offset-4 hover:decoration-primary"
+            >
+              {item.link.label}
+            </a>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</Chapter>
+
+<style>
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq[open] .faq-marker {
+    transform: rotate(45deg);
+  }
+
+  .faq-marker {
+    transition: transform 150ms ease;
+  }
+
+  /* Jawaban membuka dengan tinggi yang tumbuh, bukan meloncat. Memakai
+     `::details-content` dan `interpolate-size`; browser yang belum
+     mendukungnya membuka seperti biasa. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq {
+      interpolate-size: allow-keywords;
+    }
+
+    .faq::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        height 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 200ms ease,
+        content-visibility 280ms allow-discrete;
+    }
+
+    .faq[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
+</style>

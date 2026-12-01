@@ -25,6 +25,110 @@ versinya di file ini.
   2026 pukul 10.00 WIB untuk pembukaan pilot bucket. Merge saat pilot benar-benar
   dibuka, dan sesuaikan `publishedAt` kalau waktunya berbeda.
 
+### Changed
+
+- Nama founding sponsor ditulis "GMEDIA - PT Media Sarana Data" di semua
+  tempat: Pemberitahuan Privasi, Syarat Layanan, halaman tata kelola, fakta
+  sponsor di beranda, dan data terstruktur (JSON-LD) situs. Isi dokumen hukum
+  tidak berubah.
+
+## [0.3.18] - 2026-11-30
+
+### Changed
+
+- Beranda bahasa Inggris (`/en/`) memakai susunan v5 yang sama dengan
+  beranda Indonesia: h1 "From your laptop to a link anyone can open.",
+  putaran deployment di hero dengan aliran di kisinya, tiga langkah, diagram
+  satu proyek, kartu "Deployment failed", fakta keterbukaan dengan "Recently
+  shipped" dari koleksi changelog Inggris, FAQ "Before you sign up", dan
+  penutup. Komponen dan geraknya dipakai bersama; salinannya ditulis natif di
+  `src/i18n/home-en.ts`. Tangkapan Console tetap tangkapan asli berbahasa
+  Indonesia, dan keterangan serta teks alt-nya mengatakan begitu. Tinggi
+  halaman desktop turun dari sekitar 9.250 px menjadi sekitar 6.300 px.
+- Halaman Produk (Inggris): label pilar Connect, Build, Run, Explore, Learn,
+  tangkapan Console asli menggantikan kartu rancangan berlabel "Not a
+  screenshot", status per 30 November 2026, dan bucket berlabel pilot mulai
+  7 Desember.
+- Halaman Filosofi (Inggris) memuat tiga kalimat yang dulu menjadi judul bab
+  beranda Inggris.
+- Deskripsi meta beranda Inggris menyebut GitHub, alamat `*.sakala.app`, dan
+  pilot terbuka.
+
+### Removed
+
+- Enam bab beranda v4 (`Chapter*` selain `Chapter.astro`), artefak yang
+  hanya dipakai bab itu (`PossibilityArtifact`, `ThresholdArtifact`,
+  `AnalysisArtifact`, `DeploymentArtifact`, `LineageArtifact`,
+  `ProjectCardsArtifact`), skrip `becoming.ts` yang dulu dimuat di setiap
+  halaman, CSS yang hanya melayani bab itu, dan salinan beranda v4 di
+  `id.ts` dan `en.ts`.
+
+## [0.3.17] - 2026-11-30
+
+### Added
+
+- Beranda Bahasa Indonesia mendapat lapisan gerak. Di hero, satu deployment
+  diputar dari repository sampai alamat Live, dengan tombol Jeda dan Putar
+  ulang; urutannya disalin dari satu deployment nyata di lingkungan uji dan
+  berlabel "diputar lebih cepat". Kartu "Deployment gagal" diputar sekali saat
+  terlihat. Tangkapan Console hero, nomor tiga langkah, diagram proyek, dan
+  mark penutup bergerak mengikuti guliran (CSS scroll-driven animation).
+  Tombol memberi umpan balik, jawaban FAQ membuka dengan halus, dan
+  perpindahan halaman memakai View Transitions bawaan browser.
+- Visual ekspresif di beranda Indonesia, sesuai amandemen `AGENTS.md`
+  ("Motion rules"): aliran cahaya di kisi hero yang masuk ke kartu deployment
+  lalu keluar ke tangkapan Console (Canvas 2D, layar lebar saja, mengikuti
+  tombol Jeda), cahaya di tepi kartu deployment, sorotan kursor pada elemen
+  yang bisa diklik, tiga permintaan di diagram proyek, dan bagian "Kalau
+  gagal" yang masuk sebagai panel yang melebar. Tanpa JavaScript atau dengan
+  `prefers-reduced-motion` tidak ada canvas; latarnya jejak statis.
+- Dependency `motion` 14.14.0 (MIT) untuk dua urutan di atas, dipakai lewat
+  `motion/mini`. Alasan dan ukurannya di `docs/PROJECT_LANDING_BUILD.md`.
+
+### Changed
+
+- Susunan hero beranda Indonesia menjadi dua kolom di layar lebar: judul di
+  kiri, putaran deployment di kanan, tangkapan Console di bawahnya. h1,
+  salinan, dan urutan bagian tidak berubah.
+- Nomor tiga langkah kini lencana berisi warna (sebelumnya garis luar).
+- Baris fakta di "Kodenya terbuka" kini bisa diklik seluruhnya, dan tangkapan
+  Console hero berbingkai teal.
+
+### Fixed
+
+- Tanda silang pada tahap yang gagal tidak lagi hilang ketika gerak aktif
+  (kartu "Deployment gagal" di beranda Indonesia dan Inggris).
+- Tanda "+" pada FAQ beranda kini tepat di tengah lingkarannya.
+
+## [0.3.16] - 2026-11-30
+
+### Changed
+
+- Beranda Bahasa Indonesia disusun ulang (v5): h1 "Project di laptop, sekarang
+  bisa dibuka orang lain.", tangkapan Console asli di layar pertama (di HP satu
+  panel statis), tiga langkah dengan tangkapan deployment, diagram satu proyek
+  (web, worker, jadwal, lalu database dan bucket berlabel pilot), kartu
+  "Deployment gagal", fakta keterbukaan, tiga rilis terbaru dari koleksi
+  changelog, FAQ "Sebelum mendaftar", dan penutup "Setiap karya bermula sebagai
+  kemungkinan". Di HP subjudul kini tampil sebelum tombol. Tinggi halaman
+  desktop turun dari sekitar 9.300 px menjadi sekitar 6.200 px. Beranda bahasa
+  Inggris belum berubah.
+- Tesis beranda diamandemen di `docs/landing/HOME_V5_AMENDMENT.md`: judul
+  beranda literal, kalimat puitis pindah ke penutup dan halaman Filosofi.
+- Halaman Produk (Indonesia): label pilar berbahasa Indonesia (Hubungkan,
+  Bangun, Jaga, Jelajahi, Belajar), kartu rancangan berlabel "bukan tangkapan
+  layar" diganti tangkapan Console asli, status per 30 November 2026, dan
+  bucket berlabel pilot mulai 7 Desember.
+- Halaman Filosofi (Indonesia) memuat tiga kalimat yang dulu menjadi judul bab
+  beranda.
+
+### Added
+
+- Entri changelog situs "Worker dan jadwal untuk setiap proyek" (id dan en),
+  tersedia di sakala.dev sejak 30 November 2026.
+- Dependency `@lucide/astro` untuk ikon beranda, dirender sebagai SVG saat
+  build tanpa JavaScript.
+
 ## [0.3.15] - 2026-11-30
 
 ### Added
@@ -610,7 +714,10 @@ sampai workflow release (#1 sampai #21).
   Source (#19).
 - Dependency diperbarui ke versi terbaru (#13).
 
-[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.15...HEAD
+[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.18...HEAD
+[0.3.18]: https://github.com/gmedia/sakala-landing/compare/v0.3.17...v0.3.18
+[0.3.17]: https://github.com/gmedia/sakala-landing/compare/v0.3.16...v0.3.17
+[0.3.16]: https://github.com/gmedia/sakala-landing/compare/v0.3.15...v0.3.16
 [0.3.15]: https://github.com/gmedia/sakala-landing/compare/v0.3.14...v0.3.15
 [0.3.14]: https://github.com/gmedia/sakala-landing/compare/v0.3.13...v0.3.14
 [0.3.13]: https://github.com/gmedia/sakala-landing/compare/v0.3.12...v0.3.13

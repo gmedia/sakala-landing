@@ -157,6 +157,128 @@ a {
   border-radius: 2px;
 }
 
+/* Umpan balik tombol: terangkat sedikit saat disorot, tertekan saat diklik.
+   Gerak kecil yang menjawab tindakan pengunjung, 150 ms. */
+.btn {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -10px rgb(17 94 89 / 55%);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+/* ---------- sorotan kursor ----------
+   Sorotan lembut yang mengikuti kursor di atas elemen yang bisa diklik
+   (`data-spot`): tombol, baris fakta, entri rilis, pertanyaan FAQ. Posisi
+   kursor ditulis `home-motion.ts` ke `--spot-x` dan `--spot-y`; tanpa skrip
+   itu (`.spot-live` tidak ada) tidak ada sorotan sama sekali. Sorotannya
+   paling pekat 12%, jadi kontras teks di atasnya tidak berubah berarti. */
+.spot-live [data-spot] {
+  position: relative;
+  isolation: isolate;
+}
+
+.spot-live [data-spot]::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  content: "";
+  background: radial-gradient(
+    11rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-color, rgb(15 118 110 / 12%)),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .spot-live [data-spot]:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Di tombol berwarna, sorotannya terang dan duduk di atas latar tombol. */
+.spot-live .btn[data-spot] {
+  overflow: hidden;
+}
+
+.spot-live .btn[data-spot]::after {
+  z-index: 0;
+  --spot-color: rgb(255 255 255 / 16%);
+}
+
+/* ---------- latar hero ----------
+   Jejak statis di kisi: beberapa ruas garis teal di pita atas hero, sejajar
+   garis kisi (kelipatan 42 px dari kiri atas). Inilah latar yang terlihat
+   tanpa JavaScript dan dengan `prefers-reduced-motion`. Bila gerak aktif di
+   layar lebar, canvas `.hero-flow` (hero-flow.ts) menggambar denyut yang
+   berjalan di kisi yang sama. Hanya di layar lebar: di HP pita ini berisi
+   judul. */
+@media (min-width: 64rem) {
+  .hero-traces {
+    background-image:
+      linear-gradient(90deg, transparent, rgb(15 118 110 / 55%)),
+      linear-gradient(90deg, transparent, rgb(15 118 110 / 40%)),
+      linear-gradient(rgb(15 118 110 / 45%), transparent),
+      radial-gradient(circle, var(--color-primary) 2.5px, transparent 3px),
+      radial-gradient(circle, var(--color-primary) 2.5px, transparent 3px);
+    background-repeat: no-repeat;
+    background-position:
+      84px 84px,
+      294px 126px,
+      630px 0,
+      329px 80px,
+      623px 122px;
+    background-size:
+      252px 1px,
+      336px 1px,
+      1px 126px,
+      9px 9px,
+      9px 9px;
+  }
+}
+
+/* Tangkapan Console hero berbingkai teal: ia hasil deployment di atasnya.
+   Bila gerak aktif, bingkainya netral sampai putaran deployment sampai
+   Live (`is-live`, dipasang home-motion.ts), lalu menyala. */
+.hero-shot .console-shot {
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 4px rgb(15 118 110 / 10%),
+    0 36px 70px -36px rgb(15 118 110 / 45%);
+  transition:
+    border-color 700ms ease,
+    box-shadow 700ms ease;
+}
+
+[data-motion="on"] .hero-shot:not(.is-live) .console-shot {
+  border-color: var(--color-border);
+  box-shadow: none;
+}
+
+.hero-flow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -10;
+  width: 100%;
+  pointer-events: none;
+}
+
 .skip-link {
   position: fixed;
   z-index: 100;
@@ -293,48 +415,6 @@ a {
   mask-image: linear-gradient(to bottom, black 30%, transparent 92%);
 }
 
-/* Cahaya lembut di belakang mark pada penyeberangan. Menandai pusat tanpa
-   menutupi apa pun; ditaruh sebagai elemen pertama supaya melukis di bawah. */
-.threshold-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(30rem, 90vw);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(204 251 241 / 12%), transparent 62%);
-  pointer-events: none;
-}
-
-/* Permukaan Ambang bergradasi dari canvas ke teal pekat pada tepi atasnya:
-   penyeberangan terlihat sebagai warna sebelum artefaknya dibaca. Gradien
-   hanya memakai nilai yang ada, dan selesai jauh sebelum baris teks pertama
-   (padding bab terkecil 7rem), sehingga teks selalu berdiri di atas deep. */
-.threshold-surface {
-  background: linear-gradient(
-      to bottom,
-      var(--color-canvas) 0,
-      var(--color-deep) 5rem
-    )
-    no-repeat var(--color-deep);
-}
-
-/* Langkah berurutan dalam satu proses. Digerbangi atribut yang sama dengan
-   `.becoming`, sehingga tanpa JavaScript seluruh langkah tetap terbaca. */
-[data-motion="on"] .sequence-step {
-  opacity: 0;
-  transform: translateY(0.5rem);
-  transition:
-    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-motion="on"] .sequence-step.is-present {
-  opacity: 1;
-  transform: none;
-}
-
 /* ---------- tahap deployment ----------
    Tahap tidak sekadar muncul; ia berubah keadaan. Keadaannya dihitung dari
    urutan: tahap yang sudah `is-present` selesai, tahap tepat sesudahnya
@@ -382,13 +462,6 @@ a {
 .stage-state-running,
 .stage-state-pending {
   display: none;
-}
-
-/* Tahap hanya memakai `.sequence-step` untuk urutan; ia tidak boleh ikut
-   memudar, karena keadaan menunggu pun harus terlihat. */
-[data-motion="on"] .stage.sequence-step {
-  opacity: 1;
-  transform: none;
 }
 
 /* Tanpa JavaScript tidak ada `data-motion`, dan semua tahap dianggap
@@ -444,6 +517,13 @@ html:not([data-motion="on"]) .stage .stage-state-done,
   visibility: hidden;
 }
 
+/* Tanda silang tahap yang gagal selalu terlihat. Aturan di atas hanya
+   menyembunyikan centang tahap yang belum selesai; tanpa pengecualian ini
+   silangnya ikut hilang setiap kali gerak aktif. */
+[data-motion="on"] .stage.stage-failed .stage-dot > span {
+  visibility: visible;
+}
+
 /* Keadaan tetap untuk artefak diagnostik: tidak ada yang berjalan lagi.
    Spesifisitasnya sengaja di atas aturan "sedang berjalan", karena tahap
    gagal selalu berdiri tepat setelah tahap yang selesai. */
@@ -464,28 +544,6 @@ html:not([data-motion="on"]) .stage .stage-state-done,
 
 [data-motion="on"] .stage.stage-failed .stage-name {
   color: inherit;
-}
-
-/* ---------- mark yang merakit diri ----------
-   Bentuk atas adalah source, bentuk bawah adalah wujud. Keduanya digambar
-   berurutan lewat stroke-dashoffset; tanpa gerak, mark utuh sejak awal. */
-.mark-assemble path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-[data-motion="on"] .mark-assemble .sequence-step {
-  opacity: 1;
-  transform: none;
-}
-
-[data-motion="on"] .mark-assemble .sequence-step path {
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-motion="on"] .mark-assemble .sequence-step.is-present path {
-  stroke-dashoffset: 0;
 }
 
 /* ---------- artefak ---------- */
@@ -524,37 +582,73 @@ html:not([data-motion="on"]) .stage .stage-state-done,
    Tidak ada yang bergerak kecuali sesuatu sedang menjadi.
    Hanya satu hal menjadi dalam satu waktu.
 
-   `.becoming` hanya dipakai artefak. Teks tampil statis: heading yang
-   memudar masuk tidak menjelaskan perubahan apa pun, dan hanya menunda
-   pembacaan. */
+   Penyembunyian awal selalu digerbangi `data-motion="on"`, yang hanya
+   dipasang skrip inline ketika JavaScript berjalan dan pengguna tidak
+   meminta pengurangan gerak. Tanpa atribut itu konten tampil apa adanya. */
 
-/* Digerbangi atribut yang hanya dipasang skrip inline ketika JavaScript
-   berjalan dan pengguna tidak meminta pengurangan gerak. Tanpa JavaScript
-   atribut itu tidak pernah ada, sehingga konten tampil apa adanya dan tidak
-   pernah tersembunyi permanen. */
-[data-motion="on"] .becoming {
-  opacity: 0;
-  transform: translateY(0.75rem);
-  transition:
-    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+/* ---------- gerak terikat guliran (beranda v5) ----------
+   Semuanya CSS scroll-driven animation: kemajuan mengikuti posisi gulir,
+   berjalan di compositor, dan tidak butuh JavaScript untuk bergerak. Hanya
+   aktif bila gerak diizinkan dan browser mendukungnya; di luar itu elemen
+   tampil di keadaan akhirnya. Hanya `transform` yang dianimasikan di sini,
+   jadi tidak ada konten yang pernah tersembunyi.
+
+   Properti animasinya sengaja ditulis satu per satu. Bila ditulis sebagai
+   shorthand `animation`, Lightning CSS menggabungkan `animation-timeline`
+   ke dalamnya, dan browser menolak seluruh deklarasi itu. */
+@supports (animation-timeline: view()) {
+  /* Tangkapan Console hero rebah sedikit, lalu tegak ketika digulir ke
+     tengah layar: hasil deployment di atasnya "tiba". */
+  [data-motion="on"] .hero-shot .console-shot {
+    transform-origin: 50% 0;
+    animation-name: hero-shot-settle;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 42%;
+  }
+
+  /* Mark di penutup menggambar dirinya saat pengunjung tiba di sana. */
+  [data-motion="on"] .mark-draw path {
+    stroke-dasharray: 1;
+    animation-name: mark-draw;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 40% cover 38%;
+  }
 }
 
-[data-motion="on"] .becoming.is-present {
-  opacity: 1;
-  transform: none;
+@keyframes hero-shot-settle {
+  from {
+    transform: perspective(90rem) rotateX(9deg) scale(0.955);
+  }
 }
 
-[data-motion="on"] .becoming-delay-1 {
-  transition-delay: 110ms;
+@keyframes mark-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
 }
 
-[data-motion="on"] .becoming-delay-2 {
-  transition-delay: 220ms;
-}
+/* ---------- perpindahan halaman ----------
+   View Transitions lintas dokumen bawaan browser: halaman lama memudar ke
+   halaman baru, header tetap di tempat. Tanpa JavaScript dan tanpa router
+   sisi klien; browser yang belum mendukungnya berpindah seperti biasa. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 
-[data-motion="on"] .becoming-delay-3 {
-  transition-delay: 330ms;
+  ::view-transition-old(root) {
+    animation-duration: 140ms;
+  }
+
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
