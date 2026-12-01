@@ -19,6 +19,12 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Added
+
+- Entri changelog situs "Bucket terkelola" (id dan en), bertanggal 7 Desember
+  2026 pukul 10.00 WIB untuk pembukaan pilot bucket. Merge saat pilot benar-benar
+  dibuka, dan sesuaikan `publishedAt` kalau waktunya berbeda.
+
 ### Changed
 
 - Nama founding sponsor ditulis "GMEDIA - PT Media Sarana Data" di semua
