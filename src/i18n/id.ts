@@ -1,3 +1,5 @@
+import { homeId } from "./home-id";
+
 export const id = {
   meta: {
     siteTitle: "Sakala — Platform Deployment Open-Source",
@@ -5,7 +7,7 @@ export const id = {
       "Sakala adalah platform deployment open-source yang membawa source dari repository menjadi aplikasi yang dapat dibuka dan dibagikan.",
     homeTitle: "Sakala — Platform Deployment Open-Source",
     homeDescription:
-      "Sakala adalah platform deployment open-source: membawa project dari repository Git menjadi aplikasi yang dapat dibuka dan dibagikan. Dibangun secara terbuka.",
+      "Sakala adalah platform deployment open-source. Hubungkan repository GitHub, dan project-mu mendapat alamat publik di *.sakala.app. Sedang pilot terbuka dengan batas pemakaian.",
     ogAlt: "Logo Sakala dengan tagline Manifesting Code into Reality",
     skipToContent: "Lewati ke konten utama",
   },
@@ -46,228 +48,8 @@ export const id = {
   /** Homepage mengikuti satu project melewati hidupnya.
    *  Possibility → Presence → Continuation. Enam bab; tiap bab satu artefak
    *  yang berubah keadaan. Nama tahap deployment mengikuti Console Wave 1. */
-  home: {
-    status: {
-      label: "Pilot terbuka",
-      text: "Siapa pun bisa mendaftar, dengan batas pemakaian.",
-      link: "Lihat batas pilot",
-    },
-
-    possibility: {
-      eyebrow: "Sakala · Platform deployment open-source",
-      title: "Setiap karya bermula sebagai kemungkinan.",
-      sub: "Berjalan di laptop bukan berarti dapat dijangkau. Sakala membawa project dari repository Git menjadi aplikasi dengan alamat publiknya sendiri.",
-      ctaPrimary: "Daftar dan deploy",
-      ctaSecondary: "Lihat cara kerjanya",
-      repoLabel: "Repository",
-      branch: "main",
-      commit: "a3f9c21",
-      files: ["portfolio/", "├── src/", "├── public/", "├── package.json"],
-      runCommand: "npm run dev",
-      address: "localhost:5173",
-      appTitle: "Halo, dunia.",
-      appSub: "Berjalan baik di mesin ini.",
-      reach: "dapat dibuka oleh: kamu",
-      refrain: "I built this.",
-      caption:
-        "Repository menyimpan source, localhost membuktikan ia berjalan. Keduanya belum memberi karya ini alamat yang dapat dibuka orang lain.",
-    },
-
-    threshold: {
-      eyebrow: "Ambang",
-      title: "Sakala berdiri di antara kemungkinan dan wujud.",
-      plain:
-        "Alurnya nyata dan dapat dipelajari: repository GitHub publik dibaca, dibangun lewat Dockerfile atau Railpack, lalu menerima alamat publiknya sendiri di *.sakala.app.",
-      from: "Kemungkinan / Lokal",
-      through: "Sakala",
-      to: "Wujud / Publik",
-      fromToken: "github.com/kamu/portfolio",
-      toToken: "portfolio.sakala.app",
-      caption:
-        "Bentuk atas mark adalah source, bentuk bawah adalah wujud. Sakala adalah ruang di antaranya.",
-      forWhomTitle: "Untuk siapa",
-      personas: [
-        {
-          name: "Mahasiswa & intern",
-          text: "Tugas dan portfolio dapat dibuka dosen maupun perekrut, tanpa membangun infrastruktur dari nol.",
-        },
-        {
-          name: "Dosen & mentor",
-          text: "Meninjau hasil kerja tanpa menyiapkan environment untuk setiap project.",
-        },
-        {
-          name: "Developer pemula & komunitas",
-          text: "Belajar deployment dari alur yang setiap tahapnya bernama dan dapat dijelaskan.",
-        },
-      ],
-    },
-
-    journey: {
-      eyebrow: "Perjalanan",
-      title: "Wujud bukan sekadar build yang berhasil.",
-      lead: "Perjalanan belum selesai sampai karya benar-benar dapat dijangkau. Setiap tahap punya nama, jadi kamu selalu tahu di mana posisinya.",
-      analysisTitle: "Sakala membaca proyekmu",
-      analysisSub:
-        "Konfigurasi terdeteksi dari repository, dan dapat diubah sebelum build berjalan.",
-      analysisRows: [
-        { k: "Repository", v: "kamu/portfolio", ok: false },
-        { k: "Branch", v: "main", ok: false },
-        { k: "Builder", v: "Dockerfile terdeteksi", ok: true },
-        { k: "Port", v: "3000", ok: false },
-      ],
-      builderLabel: "Urutan builder",
-      builderSteps: ["Dockerfile milikmu", "Railpack", "Atur manual"],
-      analysisCaption:
-        "Stack dikenali dari Dockerfile milikmu atau lewat Railpack. Hasil pembacaannya dapat diperiksa, bukan disembunyikan.",
-      deployLabel: "Deployment #1",
-      meta: [
-        { k: "Commit", v: "a3f9c21" },
-        { k: "Branch", v: "main" },
-        { k: "Trigger", v: "Deploy manual" },
-        { k: "Dimulai", v: "08:41:02" },
-      ],
-      stages: [
-        { name: "Mengambil repository", time: "08:41:02" },
-        { name: "Membaca proyek", time: "08:41:05" },
-        { name: "Membangun image", time: "08:41:32" },
-        { name: "Menjalankan container", time: "08:41:42" },
-        { name: "Memeriksa kesehatan", time: "08:41:49" },
-      ],
-      stateDone: "selesai",
-      stateRunning: "sedang berjalan",
-      statePending: "menunggu",
-      arrivalTitle: "Proyekmu sudah hidup",
-      arrivalSub: "Selesai dalam 47 detik. Dapat dibuka publik sekarang.",
-      url: "https://portfolio.sakala.app",
-      open: "Buka situs",
-      appTitle: "Halo, dunia.",
-      refrain: "Here it is.",
-      deployCaption:
-        "Lima tahap bernama, dan akibatnya: karya yang sama, kini punya alamat.",
-      note: "Ilustrasi dengan data contoh, bukan tangkapan layar Console.",
-    },
-
-    clarity: {
-      eyebrow: "Terang",
-      title: "Sederhana tidak harus berarti tersembunyi.",
-      lead: "Magic boleh terjadi. Misteri tidak harus. Ketika sesuatu gagal, kamu berhak tahu di tahap mana, dan mengapa.",
-      bannerTitle: "Deployment gagal",
-      bannerSub:
-        "Berhenti di tahap Memeriksa kesehatan. Penjelasan dan log ada di bawah.",
-      stages: [
-        { name: "Mengambil repository", time: "08:41:02", state: "done" },
-        { name: "Membaca proyek", time: "08:41:05", state: "done" },
-        { name: "Membangun image", time: "08:41:32", state: "done" },
-        { name: "Menjalankan container", time: "08:41:42", state: "done" },
-        { name: "Memeriksa kesehatan", time: "08:42:12", state: "failed" },
-      ],
-      stateDone: "selesai",
-      stateFailed: "gagal",
-      explainLabel: "Yang terjadi",
-      explainTitle:
-        "Aplikasi berjalan, tetapi mendengarkan di port 5173, bukan 3000 yang diharapkan.",
-      checkLabel: "Periksa",
-      checks: [
-        "variabel PORT dan alamat bind",
-        "port yang diekspos di Dockerfile",
-        "log runtime di bawah",
-      ],
-      logLabel: "Log",
-      logs: [
-        {
-          t: "08:41:42",
-          m: "Container started · portfolio@a3f9c21",
-          error: false,
-        },
-        {
-          t: "08:41:42",
-          m: "Health check → 127.0.0.1:31042 (port 3000), timeout 30s",
-          error: false,
-        },
-        {
-          t: "08:41:45",
-          m: "app: listening on http://localhost:5173",
-          error: false,
-        },
-        {
-          t: "08:42:12",
-          m: "Health check failed: no response on port 3000 after 30s",
-          error: true,
-        },
-      ],
-      caption:
-        "Kegagalan ditunjuk pada satu tahap, dijelaskan dalam bahasa manusia, dan lognya ada di tempat yang sama.",
-      note: "Ilustrasi dengan data contoh. Di Console, deployment yang gagal menampilkan tahap, kode kegagalan, penjelasan, dan log-nya.",
-    },
-
-    life: {
-      eyebrow: "Kelanjutan",
-      title: "Deployment bukan akhir perjalanan.",
-      lead: "Karya yang hidup dapat dibuka, dibagikan, dipelajari, dan diperbaiki. Sebagiannya menjadi titik awal bagi orang lain.",
-      root: "Karya yang hidup",
-      branches: ["Dibuka", "Dibagikan", "Dipelajari", "Diperbaiki"],
-      onward: "Menjadi template",
-      newWork: "Karya baru",
-      caption: "Sebuah karya yang hidup dapat melahirkan karya berikutnya.",
-      note: "Showcase, template, dan pembelajaran adalah arah produk, belum tersedia.",
-      more: "Lihat arah produk",
-    },
-
-    open: {
-      eyebrow: "Terbuka",
-      title: "Yang membantu orang belajar seharusnya dapat ikut dipelajari.",
-      lead: "Alur, kontrak, dan trade-off teknis Sakala dibuka supaya dapat dibaca, dikoreksi, dan dikembangkan bersama.",
-      facts: [
-        { label: "Source", value: "Publik" },
-        { label: "Lisensi", value: "Apache-2.0" },
-        {
-          label: "Arsitektur",
-          value: "Terdokumentasi",
-          href: "/docs/proyek/architecture",
-        },
-        { label: "Keputusan", value: "Tercatat", href: "/docs/proyek/adr" },
-        { label: "Kontribusi", value: "Terbuka" },
-        { label: "Runtime pilot", value: "Didukung GMEDIA" },
-        { label: "Self-host", value: "Sedang diuji" },
-      ],
-      factsCaption: "Bukti keterbukaan Sakala, bukan sekadar label.",
-      human:
-        "Teknologi adalah alat. Yang penting adalah apa yang akhirnya dapat diwujudkan manusia dengannya.",
-      stewardship:
-        "Sakala adalah project open-source yang diinisiasi oleh Sakala Maintainers dan didukung GMEDIA sebagai founding sponsor dan infrastructure supporter.",
-      cta: "Pelajari governance",
-    },
-
-    finale: {
-      title: "Apa yang akan kamu wujudkan?",
-      lead: "Setiap karya bermula sebagai kemungkinan.",
-      cta: "Daftar dan deploy",
-      ctaNote: "Selama pilot ada batas pemakaian.",
-      followTitle: "Ikuti perkembangan",
-      followLead:
-        "Sakala dibangun terbuka. Setiap langkahnya dapat diikuti dari sini.",
-      follow: [
-        {
-          key: "github",
-          label: "Ikuti di GitHub",
-          note: "Star atau watch untuk kabar rilis",
-        },
-        {
-          key: "rss",
-          label: "Langganan RSS Changelog",
-          note: "Setiap perubahan yang terlihat publik",
-        },
-        {
-          key: "roadmap",
-          label: "Lihat roadmap",
-          note: "Arah, bukan janji tanggal",
-        },
-      ],
-      latestTitle: "Perkembangan terbaru",
-      latestAll: "Semua pembaruan",
-      docs: "Baca dokumentasi",
-    },
-  },
+  /** Beranda v5; bentuknya di `home.ts`. */
+  home: homeId,
 
   philosophy: {
     metaTitle: "Filosofi Sakala — Manifesting Code into Reality",
@@ -341,6 +123,14 @@ export const id = {
     taglineTitle: "Manifesting Code into Reality",
     taglineBody:
       "Tagline ini bukan gaya bahasa. Ia menyebut pekerjaan yang sebenarnya: membantu sesuatu yang abstrak menjadi hadir, dapat dibuka, dan dapat diuji oleh dunia nyata.",
+    /** Kalimat puitis yang dulu membuka bab-bab beranda. Sejak beranda v5
+     *  (30 November 2026) judul beranda literal, dan kalimat ini tinggal di
+     *  sini. "Setiap karya bermula sebagai kemungkinan" juga menutup beranda. */
+    refrains: [
+      "Setiap karya bermula sebagai kemungkinan.",
+      "Sederhana tidak harus berarti tersembunyi.",
+      "Yang membantu orang belajar seharusnya dapat ikut dipelajari.",
+    ] as string[],
     filterTitle: "Saringan produk",
     filterLead:
       "Sebelum sebuah fitur besar masuk roadmap, pertanyaan berikut diajukan.",
@@ -367,10 +157,10 @@ export const id = {
       "Sakala sedang dalam tahap pilot. Siapa pun bisa mendaftar dan memakainya tanpa biaya, dengan batas proyek, container, dan build per jam. Belum ada jaminan uptime, jadi belum cocok untuk aplikasi penting.",
     disclaimerLink: "Lihat batas pilot",
     pillarsTitle: "Perjalanan produk",
-    pillarsStatusDate: "Status per 24 November 2026.",
+    pillarsStatusDate: "Status per 30 November 2026.",
     pillars: [
       {
-        name: "Create",
+        name: "Hubungkan",
         question: "Dari mana karya ini dimulai?",
         items: [
           {
@@ -386,7 +176,7 @@ export const id = {
         ],
       },
       {
-        name: "Manifest",
+        name: "Bangun",
         question: "Bagaimana source ini menjadi sesuatu yang hidup?",
         items: [
           {
@@ -420,7 +210,7 @@ export const id = {
         ],
       },
       {
-        name: "Operate",
+        name: "Jaga",
         question: "Setelah hidup, bagaimana aplikasi ini dijaga?",
         items: [
           {
@@ -451,7 +241,7 @@ export const id = {
             status: "testing",
           },
           {
-            label: "bucket S3 terkelola, pilot terbatas yang sedang disiapkan",
+            label: "bucket S3 terkelola, pilot terbatas mulai 7 Desember",
             status: "building",
           },
           {
@@ -462,7 +252,7 @@ export const id = {
         ],
       },
       {
-        name: "Explore",
+        name: "Jelajahi",
         question: "Apa yang dapat lahir dari karya yang sudah hidup?",
         items: [
           { label: "showcase project", status: "direction" },
@@ -472,7 +262,7 @@ export const id = {
         ],
       },
       {
-        name: "Learn",
+        name: "Belajar",
         question: "Bagaimana orang belajar mengirim software sungguhan?",
         items: [
           { label: "kelas dan workshop", status: "direction" },
@@ -484,38 +274,9 @@ export const id = {
     ],
     cardsTitle: "Seperti apa di Console",
     cardsLead:
-      "Rancangan Console mengutamakan status: setiap project langsung memperlihatkan apakah ia hidup, sedang dibangun, atau gagal.",
-    cards: [
-      {
-        name: "portfolio",
-        repo: "kamu/portfolio",
-        state: "live",
-        stateLabel: "Live",
-        body: "Halo, dunia.",
-        time: "2 jam lalu",
-      },
-      {
-        name: "tugas-akhir",
-        repo: "kamu/tugas-akhir",
-        state: "deploying",
-        stateLabel: "Deploying",
-        body: "Membangun image…",
-        time: "dimulai 1 menit lalu",
-      },
-      {
-        name: "api-catatan",
-        repo: "kamu/api-catatan",
-        state: "failed",
-        stateLabel: "Failed",
-        body: "Health check gagal",
-        time: "kemarin",
-      },
-    ],
-    cardsAction: "Lihat detail",
+      "Setiap proyek langsung memperlihatkan keadaannya, alamatnya, dan jalur pengunjung sampai ke aplikasinya.",
     cardsCaption:
-      "Kartu project di Dashboard: nama, repository, keadaan, pratinjau, dan satu aksi.",
-    cardsNote:
-      "Ilustrasi berdasarkan rancangan Console, dengan data contoh. Bukan tangkapan layar.",
+      "Tab Ringkasan proyek di Console. Tangkapan dari lingkungan uji, jadi alamatnya memakai staging.sakala.app.",
     boundaryTitle: "Yang sengaja tidak dikejar",
     boundaryLead:
       "Menjaga identitas lebih penting daripada mengejar kesetaraan fitur.",
@@ -641,7 +402,7 @@ export const id = {
         value: "Sakala Maintainers",
         href: "/docs/proyek/governance",
       },
-      { label: "Founding sponsor", value: "GMEDIA · PT Media Sarana Data" },
+      { label: "Founding sponsor", value: "GMEDIA - PT Media Sarana Data" },
       {
         label: "Dokumen project",
         value: "Terbit di situs ini",
