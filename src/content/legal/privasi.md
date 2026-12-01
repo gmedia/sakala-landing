@@ -21,7 +21,7 @@ Kami tidak mengklaim Sakala sudah memenuhi seluruh kewajiban Undang-Undang Nomor
 
 Layanan Sakala di `sakala.dev`, `app.sakala.dev`, `api.sakala.dev`, dan `*.sakala.app` dikelola oleh Sakala Maintainers, yaitu pengelola proyek open-source Sakala. Sakala Maintainers belum punya badan hukum tersendiri.
 
-Infrastrukturnya didukung PT Media Sarana Data (GMEDIA) sebagai founding sponsor. Dokumen ini tidak menyebut GMEDIA sebagai pengendali data atau pihak dalam perjanjian, karena GMEDIA belum menyepakati peran itu.
+Infrastrukturnya didukung GMEDIA - PT Media Sarana Data sebagai founding sponsor. Dokumen ini tidak menyebut GMEDIA sebagai pengendali data atau pihak dalam perjanjian, karena GMEDIA belum menyepakati peran itu.
 
 Pihak yang bertanggung jawab bisa berubah, misalnya kalau badan hukum dibentuk. Kalau itu terjadi, kami memberi tahu kamu lewat email akun dan di situs ini sebelum perubahannya berlaku.
 
@@ -129,7 +129,7 @@ Kalau avatarmu berasal dari GitHub atau Google, browser memuat gambarnya langsun
 
 | Pihak                                                                                              | Perannya                                                                                                   | Data yang terlibat                                                                                                                          |
 | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| PT Media Sarana Data (GMEDIA)                                                                      | Menyediakan server yang menjalankan Sakala                                                                 | Semua data yang tersimpan di server. Pengelola server secara teknis bisa menjangkaunya                                                      |
+| GMEDIA - PT Media Sarana Data                                                                      | Menyediakan server yang menjalankan Sakala                                                                 | Semua data yang tersimpan di server. Pengelola server secara teknis bisa menjangkaunya                                                      |
 | [Cloudflare](https://www.cloudflare.com/privacypolicy/)                                            | DNS, proxy untuk `sakala.dev`, `app.sakala.dev`, dan `api.sakala.dev`, serta penerusan email `@sakala.dev` | Alamat IP, alamat yang diminta, data permintaan, dan email yang kamu kirim ke kami. Lalu lintas `*.sakala.app` tidak lewat proxy Cloudflare |
 | [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) | Login, GitHub App, repository, webhook                                                                     | Identitas GitHub, token, dan data repository                                                                                                |
 | [Brevo](https://www.brevo.com/legal/privacypolicy/)                                                | Mengirim email akun                                                                                        | Alamat email, nama, dan isi email                                                                                                           |
@@ -268,6 +268,7 @@ Setiap perubahan mendapat versi baru. Perubahan yang berarti kami umumkan lebih 
 
 ## Riwayat versi
 
+- 1 Desember 2026: perbaikan penulisan nama, isi tidak berubah. Nama founding sponsor sekarang ditulis "GMEDIA - PT Media Sarana Data". Versinya tetap `privasi-v3`.
 - `privasi-v3`, berlaku mulai 7 Desember 2026. Menambahkan bagian "Bucket terkelola": isi bucket sebagai datamu dan data pengguna aplikasimu, tempat penyimpanannya, siapa yang bisa melihat secret key-nya, backup isi bucket sekitar 14 hari, dan apa yang terjadi pada bucket saat bucket, proyek, atau akun dihapus. Sampai sehari sebelum tanggal itu, yang berlaku adalah `privasi-v2`.
 - `privasi-v2`, berlaku 30 November 2026 sampai 6 Desember 2026. Menambahkan bagian "Database terkelola", backup database terkelola, salinan backup di server kedua, dan apa yang terjadi pada database saat proyek atau akun dihapus. Juga melengkapi daftar email (undangan workspace dan email notifikasi proyek) dan menyebut pembatasan lalu lintas keluar dari container pengguna yang sudah berjalan. [Teks terakhirnya](https://github.com/gmedia/sakala-landing/blob/144508b6b13ca8ca79d00dc0ce9f8a5fd32f316f/src/content/legal/privasi.md) tetap bisa dibaca di repository situs ini.
 - `privasi-v1`, berlaku 7 November 2026 sampai 29 November 2026. [Teks terakhirnya](https://github.com/gmedia/sakala-landing/blob/22134aea9afa772c0ad49f2ab36f70b59492de77/src/content/legal/privasi.md) tetap bisa dibaca di repository situs ini.
