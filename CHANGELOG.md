@@ -19,6 +19,13 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Changed
+
+- Nama founding sponsor ditulis "GMEDIA - PT Media Sarana Data" di semua
+  tempat: Pemberitahuan Privasi, Syarat Layanan, halaman tata kelola, fakta
+  sponsor di beranda, dan data terstruktur (JSON-LD) situs. Isi dokumen hukum
+  tidak berubah.
+
 ## [0.3.18] - 2026-11-30
 
 ### Changed

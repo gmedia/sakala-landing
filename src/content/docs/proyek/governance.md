@@ -19,7 +19,7 @@ contribution is real and they agree to be listed.
 
 Sakala is stewarded by the **Sakala Maintainers**.
 
-PT Media Sarana Data (GMEDIA) is the **Founding Sponsor and Infrastructure
+GMEDIA - PT Media Sarana Data is the **Founding Sponsor and Infrastructure
 Supporter**. The relationship supports infrastructure, experimentation, pilot
 access, and project growth without redefining Sakala as a closed company
 product.

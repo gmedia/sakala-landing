@@ -402,7 +402,7 @@ export const id = {
         value: "Sakala Maintainers",
         href: "/docs/proyek/governance",
       },
-      { label: "Founding sponsor", value: "GMEDIA · PT Media Sarana Data" },
+      { label: "Founding sponsor", value: "GMEDIA - PT Media Sarana Data" },
       {
         label: "Dokumen project",
         value: "Terbit di situs ini",

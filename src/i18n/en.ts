@@ -395,7 +395,7 @@ export const en: Dictionary = {
         value: "Sakala Maintainers",
         href: "/docs/proyek/governance",
       },
-      { label: "Founding sponsor", value: "GMEDIA · PT Media Sarana Data" },
+      { label: "Founding sponsor", value: "GMEDIA - PT Media Sarana Data" },
       {
         label: "Project documents",
         value: "Published on this site",

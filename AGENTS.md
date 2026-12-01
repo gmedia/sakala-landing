@@ -8,7 +8,7 @@ This document applies to AI agents, Codex, automation tools, and contributors wo
 - Product: **Sakala**
 - Tagline: **Manifesting Code into Reality.**
 - Stewardship: **Sakala Maintainers**
-- Founding Sponsor & Infrastructure Supporter: **PT Media Sarana Data / GMEDIA**
+- Founding Sponsor & Infrastructure Supporter: **GMEDIA - PT Media Sarana Data**
 - License: **Apache License 2.0**
 - Default public language: **Bahasa Indonesia**
 
