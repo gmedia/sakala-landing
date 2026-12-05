@@ -40,7 +40,7 @@ Pilih **Restart** dari menu di sebelah tombol **Redeploy**, lalu konfirmasi. Sak
 
 Restart tidak mengganti kode dan tidak memakai perubahan variabel yang belum diterapkan. Kalau kamu baru mengubah variabel, pakai **Redeploy**. Restart juga tidak menjalankan [perintah rilis](/docs/perintah-rilis).
 
-Restart hanya tersedia saat proyek berjalan atau crash. Proyek yang tidur tidak perlu di-restart, karena ia menyala sendiri saat dikunjungi. Kalau proyekmu crash karena kesalahan di kode, ia bisa crash lagi setelah restart, jadi baca dulu log deployment yang sedang melayani, atau cari pesan error-nya di tab **Log** (lihat [Log dan Uptime](/docs/log-dan-uptime)). Setiap restart tercatat di grafik **Restart** pada tab **Metrik**, satu per replika.
+Restart hanya tersedia saat proyek berjalan atau crash. Proyek yang tidur tidak perlu di-restart, karena ia menyala sendiri saat dikunjungi. Kalau proyekmu crash karena kesalahan di kode, ia bisa crash lagi setelah restart, jadi baca dulu log deployment yang sedang melayani, atau cari pesan error-nya di tab **Log**, yang belum aktif di `sakala.dev` (lihat status di awal [Log dan Uptime](/docs/log-dan-uptime)). Setiap restart tercatat di grafik **Restart** pada tab **Metrik**, satu per replika.
 
 ## Kembalikan ke versi sebelumnya
 

@@ -43,7 +43,7 @@ Log tidak ikut dicadangkan. Kalau server Sakala dipulihkan dari backup, log yang
 
 ## Batas 4 MB per hari
 
-Setiap proyek boleh menyimpan 4 MB log runtime per hari, untuk web dan semua worker-nya bersama-sama. Untuk baris sepanjang 160 karakter, itu sekitar 26.000 baris. Harinya dihitung dalam UTC, jadi batasnya kembali penuh setiap pukul 07.00 WIB.
+Setiap proyek boleh menyimpan 4 MB log runtime per hari, untuk web dan semua worker-nya bersama-sama. Setiap baris dihitung bersama awalan `[runtime] ` yang ditambahkan Sakala, jadi untuk baris sepanjang 160 karakter, batas itu cukup untuk sekitar 24.000 baris. Harinya dihitung dalam UTC, jadi batasnya kembali penuh setiap pukul 07.00 WIB.
 
 Saat batas tercapai:
 

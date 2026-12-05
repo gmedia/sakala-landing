@@ -284,7 +284,7 @@ curl -I https://PROJECT-NAME.sakala.app/
 
 A status under 500 means the application answers. Still open the page in a browser, because Sakala's check only confirms the application answers, not that every feature is right.
 
-Once the deploy has succeeded, errors that appear while the application runs can be searched in the **Log** tab, and the [uptime check](/en/docs/log-dan-uptime#the-uptime-check) tells you when the application stops answering. See [Logs and Uptime](/en/docs/log-dan-uptime).
+Once the deploy has succeeded, errors that appear while the application runs can be searched in the **Log** tab, and the [uptime check](/en/docs/log-dan-uptime#the-uptime-check) tells you when the application stops answering. Neither is active on `sakala.dev` yet; the status is at the top of [Logs and Uptime](/en/docs/log-dan-uptime).
 
 ## Next steps
 

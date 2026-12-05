@@ -11,7 +11,7 @@ lang: en
 
 Runtime logs are everything your application writes to stdout and stderr while it runs, after the deploy has finished. In the **Log** tab you can search them across every deployment of a project, up to 7 days back. The uptime check opens your application's home page every minute and tells you through the bell and by email when the application stops answering.
 
-> **Not active on `sakala.dev` yet.** Runtime log search and uptime notifications are switched on only after the version of the [Privacy Notice](/privasi) that covers them is in force. Until then the **Log** tab, the **Uptime** card, and the **Aplikasi tidak menjawab** notification row do not appear in the Console. Runtime logs can still be read in each deployment's log, in the **Riwayat** (history) tab.
+> **Not active on `sakala.dev` yet.** Runtime log search and uptime notifications are switched on only after the version of the [Privacy Notice](/en/privasi) that covers them is in force. Until then the **Log** tab, the **Uptime** card, and the **Aplikasi tidak menjawab** notification row do not appear in the Console. Runtime logs can still be read in each deployment's log, in the **Riwayat** (history) tab.
 
 ## Searching runtime logs
 
@@ -44,7 +44,7 @@ Logs are not backed up. If the Sakala servers are restored from a backup, the lo
 
 ## A 4 MB daily limit
 
-Each project may store 4 MB of runtime logs per day, for the web process and all its workers together. For lines 160 characters long, that is about 26,000 lines. The day is counted in UTC, so the limit starts fresh every day at 07.00 WIB (00.00 UTC).
+Each project may store 4 MB of runtime logs per day, for the web process and all its workers together. Each line counts together with the `[runtime] ` prefix Sakala adds, so for lines 160 characters long the limit holds about 24,000 lines. The day is counted in UTC, so the limit starts fresh every day at 07.00 WIB (00.00 UTC).
 
 When the limit is reached:
 
