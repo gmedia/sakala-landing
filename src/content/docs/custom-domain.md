@@ -39,6 +39,32 @@ Di Cloudflare, ubah record CNAME menjadi **DNS only** (awan abu-abu). Kalau prox
 
 Sakala tidak pernah meminta record `A` atau `AAAA` berisi alamat IP. Untuk subdomain, record `A` ditolak walaupun alamatnya benar, karena domain seperti itu akan putus saat alamat server Sakala berubah. Nama `edge.sakala.app` tetap sama walaupun servernya pindah atau bertambah.
 
+### Contoh di DomaiNesia dan Hostinger
+
+Langkah di bawah diringkas dari halaman bantuan masing-masing provider per Desember 2026, dengan contoh `www.contoh.com`. Untuk nama lain, salin nama dan nilai dari Console. Nama menu di panel bisa berubah; kalau berbeda, cari bagian untuk mengelola record DNS domainmu.
+
+Langkah ini hanya berlaku kalau domainmu memakai nameserver bawaan provider itu. Kalau nameserver-nya sudah dipindah, misalnya ke Cloudflare, pasang record-nya di tempat nameserver itu.
+
+**DomaiNesia** (panel MyDomaiNesia):
+
+1. Buka **My Domains**, pilih domainmu, lalu pilih **DNS Management** dari menu **Manage**.
+2. Di bagian **Add a new DNS record**, isi **Host Name** `_sakala.www`, **Type** `TXT`, dan nilainya `sakala-verify=<token>` dari Console, lalu klik **Save Changes**.
+3. Tambahkan record kedua dengan **Host Name** `www`, **Type** `CNAME`, dan nilai `edge.sakala.app`, lalu klik **Save Changes**.
+
+Kolom nilai bisa bernama **Value** atau **Address**. Panduan DomaiNesia meminta titik di akhir target CNAME, jadi isi nilainya `edge.sakala.app.`.
+
+**Hostinger, termasuk domain Niagahoster** (hPanel):
+
+Situs Niagahoster sekarang dialihkan ke Hostinger, jadi langkah ini mengikuti panduan hPanel Hostinger. Kalau domainmu masih diatur di panel lain, pakai langkah umum di bawah.
+
+1. Buka **Domain**, pilih domainmu dari daftar **Domain saya**, lalu klik **DNS/Nameserver** di bilah sisi.
+2. Di form record baru, pilih jenis `TXT`, isi nama `_sakala.www` dan nilainya `sakala-verify=<token>`, lalu klik **Tambah Record**.
+3. Ulangi dengan jenis `CNAME`, nama `www`, dan target `edge.sakala.app`, lalu klik **Tambah Record**.
+
+Isi kolom nama tanpa nama domainmu, karena hPanel menambahkannya sendiri. TTL boleh dibiarkan bawaan.
+
+**Provider lain:** buka pengelolaan DNS domainmu, tambahkan record `TXT` dan `CNAME` dengan nama dan nilai dari Console, lalu simpan. Nama menunya berbeda di setiap provider.
+
 ## Menunggu aktif
 
 Sakala memeriksa domain yang **Menunggu DNS** setiap menit selama 30 menit pertama, lalu setiap 15 menit. Kamu juga bisa menekan **Periksa sekarang** kapan saja, paling banyak 6 kali per menit untuk satu domain.
@@ -53,13 +79,16 @@ Kalau domain belum lolos dalam 72 jam sejak ditambahkan, statusnya menjadi **Gag
 
 Buka `https://www.contoh.com` di browser. Aplikasimu menerima header `Host` dengan domainmu, bukan alamat `sakala.app`, sehingga URL dan redirect yang dibuat aplikasi memakai domain itu. Proyek yang sedang tidur juga dibangunkan lewat domainmu, sama seperti lewat alamat bawaan.
 
-Beberapa framework menolak domain yang tidak terdaftar. Console menampilkan petunjuknya di bawah daftar domain, **Aplikasimu menolak domain baru?**:
+Beberapa framework menolak request untuk domain yang tidak ada di daftar host-nya. Console menampilkan petunjuknya di bawah daftar domain, **Aplikasimu menolak domain baru?**:
 
 - Vite (`vite preview`): tambahkan domainnya ke `preview.allowedHosts`.
+- Vite (dev server): tambahkan domainnya ke `server.allowedHosts`.
 - Django: tambahkan domainnya ke `ALLOWED_HOSTS`.
-- Laravel: isi `APP_URL` dengan domain baru, supaya tautan yang dibuat di luar request, misalnya di email dari antrean, memakai domain itu.
+- Rails: kalau `config.hosts` diisi, tambahkan domainnya ke situ.
 
 Setelah mengubah setting itu, deploy ulang proyeknya. Lihat juga [`runtime_app_host_blocked`](/docs/deploy-gagal#runtime_app_host_blocked).
+
+Laravel tidak menolak domain baru. Kalau tautan yang dibuat di luar request, misalnya di email dari antrean, harus memakai domain baru, isi `APP_URL` dengan domain itu.
 
 ## Domain utama tanpa www
 

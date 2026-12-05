@@ -40,6 +40,32 @@ On Cloudflare, set the CNAME record to **DNS only** (grey cloud). With the Cloud
 
 Sakala never asks for an `A` or `AAAA` record with an IP address. For a subdomain, an `A` record is refused even when its address is right, because such a domain breaks when the address of Sakala's server changes. The name `edge.sakala.app` stays the same when servers move or are added.
 
+### Examples at DomaiNesia and Hostinger
+
+The steps below are summarised from each provider's help pages as of December 2026, using `www.contoh.com` as the example. For other names, copy the name and value from the Console. Menu names in the panels can change; if yours differ, look for the place to manage your domain's DNS records.
+
+These steps only apply when your domain uses that provider's default nameservers. If the nameservers have moved, for example to Cloudflare, create the records wherever those nameservers are managed.
+
+**DomaiNesia** (MyDomaiNesia panel):
+
+1. Open **My Domains**, choose your domain, then choose **DNS Management** from the **Manage** menu.
+2. Under **Add a new DNS record**, set **Host Name** to `_sakala.www`, **Type** to `TXT`, and the value to `sakala-verify=<token>` from the Console, then click **Save Changes**.
+3. Add the second record with **Host Name** `www`, **Type** `CNAME`, and value `edge.sakala.app`, then click **Save Changes**.
+
+The value field may be called **Value** or **Address**. DomaiNesia's guides ask for a dot at the end of a CNAME target, so enter `edge.sakala.app.`.
+
+**Hostinger, including Niagahoster domains** (hPanel):
+
+The Niagahoster site now redirects to Hostinger, so these steps follow Hostinger's hPanel guides, whose Indonesian labels are shown here. If your domain is still managed in another panel, use the general steps below.
+
+1. Open **Domain**, choose your domain from **Domain saya** (my domains), then click **DNS/Nameserver** in the sidebar.
+2. In the new record form, choose type `TXT`, set the name to `_sakala.www` and the value to `sakala-verify=<token>`, then click **Tambah Record** (add record).
+3. Repeat with type `CNAME`, name `www`, and target `edge.sakala.app`, then click **Tambah Record**.
+
+Leave your domain out of the name field, because hPanel adds it for you. The TTL can stay at its default.
+
+**Other providers:** open your domain's DNS management, add the `TXT` and `CNAME` records with the name and value from the Console, then save. The menu names differ from provider to provider.
+
 ## Waiting for it to go live
 
 Sakala checks a domain in **Menunggu DNS** every minute for the first 30 minutes, then every 15 minutes. You can also press **Periksa sekarang** (check now) at any time, at most 6 times a minute for one domain.
@@ -54,13 +80,16 @@ If a domain has not passed within 72 hours of being added, its status becomes **
 
 Open `https://www.contoh.com` in a browser. Your app receives the `Host` header with your domain, not the `sakala.app` address, so URLs and redirects your app builds use that domain. A sleeping project also wakes up through your domain, the same as through the default address.
 
-Some frameworks refuse a domain they do not know. The Console shows a hint under the domain list, **Aplikasimu menolak domain baru?** (your app refuses the new domain?):
+Some frameworks refuse a request for a domain that is not on their host list. The Console shows a hint under the domain list, **Aplikasimu menolak domain baru?** (your app refuses the new domain?):
 
 - Vite (`vite preview`): add the domain to `preview.allowedHosts`.
+- Vite (dev server): add the domain to `server.allowedHosts`.
 - Django: add the domain to `ALLOWED_HOSTS`.
-- Laravel: set `APP_URL` to the new domain, so links built outside a request, such as in emails sent from a queue, use it.
+- Rails: if `config.hosts` is set, add the domain to it.
 
 After changing that setting, deploy the project again. See also [`runtime_app_host_blocked`](/en/docs/deploy-gagal#runtime_app_host_blocked).
+
+Laravel does not refuse a new domain. If links built outside a request, such as in emails sent from a queue, should use the new domain, set `APP_URL` to it.
 
 ## A root domain without www
 
