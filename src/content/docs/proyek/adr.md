@@ -1,6 +1,6 @@
 ---
 title: "Architecture Decision Records"
-description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, proposed managed object storage, worker processes and scheduled jobs, and proposed managed Valkey."
+description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, proposed managed object storage, worker processes and scheduled jobs, proposed managed Valkey, and proposed runtime log search and uptime notifications."
 track: proyek
 section: sistem
 order: 6
@@ -1842,3 +1842,245 @@ No dates; each step starts after the previous one.
    workers, and a schedule in `gmedia/sakala-examples`.
 6. Staging end to end, then a production pilot for one workspace after stage
    0 of the roadmap is closed and the privacy notice version is in force.
+
+## ADR-027 — Runtime Log Search and Uptime Notifications
+
+**Status:** Proposed (drafted 2026-12-05 for stage 5 of the roadmap; the
+maintainer followed the design's recommendations on every open question that
+day, recorded below; built behind two flags that are off by default, and off
+on `sakala.dev` until a privacy notice version that covers runtime log search
+and uptime checks is in force; becomes Accepted when both flags are on in
+production)
+
+### Context
+
+Once a deploy succeeds, two things are hard to see: what the running
+application printed a few days ago, and whether it still answers.
+
+Facts that shape the design (read from `main` on 2026-12-05: API v0.13.1,
+agent v0.20.0, Console v0.14.0):
+
+- **Runtime logs disappear early.** A live deployment has the terminal status
+  `succeeded`, and the daily prune deletes every log line of a terminal
+  deployment that finished more than 7 days ago. An application deployed 8
+  days ago therefore has no logs at all, including yesterday's.
+- **Runtime logs share the deploy budget.** The Agent ships a running
+  container's output, each line prefixed `[runtime] `, under the deploy
+  command, which has a 10 MB lifetime log budget. Once it is used up, the API
+  answers `422`, the Agent stops sending for good, and runtime logs stop
+  until the next deploy.
+- **Followers do not come back.** The Agent attaches a log follower at deploy
+  and at its own startup only. After a sleep and wake, a restart, or a
+  replica restore, runtime logs stop.
+- **Search happens in the browser**, inside one deployment's loaded lines.
+- **Nothing checks a running application over HTTP.** Readiness sends one
+  `GET /` at deploy and wake. A container that exits is reported through the
+  heartbeat and emailed once (`app_crashed`), but an application that keeps
+  running while answering `502` or hanging is invisible.
+- **The notification pieces exist**: categories with per-user bell and email
+  preferences, emails coalesced per recipient, project, and kind over 30
+  minutes, and one-click unsubscribe.
+- **Scale.** About 20 projects produce runtime logs. Assuming 5,000 lines of
+  160 bytes per project per day and about 650 bytes per stored row with
+  indexes, 7 days of logs take about 0.46 GB, and about 2.4 GB if every
+  project hits the daily budget below.
+
+### Options considered
+
+Where runtime logs are stored and searched:
+
+1. **The existing `deployment_logs` table**, with a `project_id` and a
+   `runtime` column, two partial indexes, rolling retention per line, and a
+   case-insensitive substring search bounded by project and time window under
+   a statement timeout.
+2. **A partitioned table** per day: two copies of each line during the move,
+   and a job that creates partitions.
+3. **Logs kept on the node**, searched by an Agent command: slow, lost on
+   every redeploy, and a second path for personal data.
+4. **Loki or Elasticsearch**: one more service to run, secure, and back up,
+   for a worst case of about 2.4 GB and a substring query inside one project.
+
+Where the uptime check comes from:
+
+1. **The Agent**, from inside the node through the router container, with the
+   readiness rule, reporting in its heartbeat; the API keeps the state.
+2. **The control plane opening the public URL**: counts as traffic, so
+   applications never sleep, and one Edge outage would email every owner.
+3. **Passive signals** such as 5xx rates or restarts: too many false
+   positives.
+
+### Decision
+
+Log option 1 and uptime option 1, each behind its own flag:
+`SAKALA_RUNTIME_LOG_SEARCH_ENABLED` and `SAKALA_UPTIME_ALERTS_ENABLED`, both
+off by default. While the search flag is off, the endpoint answers `404`, and
+retention and log budgets are byte-for-byte as before. While the uptime flag
+is off, probes in the heartbeat are validated and ignored, and the endpoint
+answers `404`.
+
+**Runtime log search**
+
+- **What a runtime line is.** A line of a `DeployProject` command whose
+  `process` is not `job` and whose message starts with `[runtime] `. The
+  prefix is a wire contract, pinned by an Agent test. The API fills
+  `project_id` and `runtime` at ingest whether the flag is on or off, with no
+  backfill.
+- **Search.** `GET /api/v1/app/projects/{project}/runtime-logs`, for owners,
+  members, viewers, and admins. A case-insensitive literal substring of up to
+  200 characters; a window of 24 hours by default and at most 7 days; filters
+  for stream, process (`web` or a worker), and deployment; newest first with
+  a keyset cursor, 100 lines per page by default and 200 at most. The query
+  runs under `SET LOCAL statement_timeout` (5,000 ms); a timeout answers
+  `422 LOG_SEARCH_TOO_BROAD` with a suggested 24-hour window. Each user may
+  search 30 times per minute.
+- **Retention.** Each runtime line is deleted when its `recorded_at` is older
+  than the log retention (`SAKALA_LOG_RETENTION_DAYS`, 7 days), whatever the
+  status of its deployment. The terminal-deployment rule gains
+  `AND NOT runtime`, so build, release, and job logs keep the earlier rule.
+- **Daily budget.** 4 MB (4,194,304 bytes) per project per UTC day, web and
+  workers together (`SAKALA_RUNTIME_LOG_DAILY_BYTES`). Lines over it are
+  acknowledged with `200` and dropped, never refused with `422`, because the
+  Agent stops a reporter for good after a `422`. Once a day per project, the
+  API stores one `system` line saying the budget is reached until 07.00 WIB.
+  Build, release, and job lines keep the 10 MB budget per command.
+- **Agent.** `DeployProject.log_bounds.runtime_max_bytes_per_day` carries the
+  budget while the flag is on. An Agent with the `runtime-log-window`
+  capability gives each follower its own reporter for the same command, with
+  no lifetime budget and a local guard per UTC day, and keeps the value on a
+  container label. An older Agent ignores the field.
+- **Followers come back.** Not behind a flag, as a bug fix: each pass of the
+  Agent's runtime health worker attaches a follower to every running workload
+  container that has none, reading `docker logs --timestamps --since` right
+  after the last line the previous follower sent, so each line arrives once.
+  Startup recovery keeps `--tail 0`. A host clock that steps backwards can
+  skip lines, never send them twice.
+- **Console.** A sixth project tab, **Log**, shown only when
+  `pilot-limits.runtime_log_search.enabled` is true.
+- **Backups.** The nightly `pg_dump` keeps the `deployment_logs` table
+  definition and leaves out its rows (`--exclude-table-data`). Logs are
+  short-lived diagnostic data, and a 14-day backup would otherwise keep them
+  for about 21 days instead of 7.
+
+**Uptime notifications**
+
+- **The check.** An Agent with `SAKALA_WORKLOAD_PROBE_INTERVAL_SECONDS` above
+  0 (allowed: 15 to 120 seconds; staging and hosted use 60) advertises
+  `workload-probes`. Each round sends the readiness request from the router
+  container to each running web replica: `GET /` with
+  `Host: container:port`, a 5-second read timeout, and the User-Agent
+  `sakala-uptime`. A status below 500 means answering, and a deployment is up
+  when one replica answers. At most 4 checks run at once, and a round ends
+  within its interval. Inconclusive results are left out: a failed
+  `docker exec`, a missing tool or router, a project command in progress, or
+  a replica that started less than 30 seconds ago or is restarting. The
+  request does not pass the router's HTTP listener, so it does not count as a
+  visit and applications still sleep.
+- **Reporting.** Results travel in `metadata.workloads.probes`, at most 200
+  items, only in the first heartbeat after a round, and are never stored in
+  the node's metadata. Individual results are not stored; the API keeps one
+  state row per project and one row per incident.
+- **Which checks count.** Only checks of the active deployment from the node
+  that serves it, while the project is active, running, and not deploying.
+  Otherwise the project is not monitored, and an open incident closes
+  without an email. A round with at least 4 checks of which half or more
+  failed is ignored as a node or router problem, and the API logs
+  `uptime.platform_guard`.
+- **State.** 3 failed checks in a row turn the status to down and open an
+  incident from the first failure (`SAKALA_UPTIME_FAILURES_BEFORE_ALERT`); 2
+  answered checks in a row turn it back up
+  (`SAKALA_UPTIME_SUCCESSES_BEFORE_RECOVERY`). Without a counted check for
+  300 seconds (`SAKALA_UPTIME_STALE_AFTER_SECONDS`, never below 300, that is
+  2.5 times the 120-second maximum interval) the project is no longer
+  monitored. Ended incidents are deleted after 30 days.
+- **Notices.** A new category, `project_uptime`, with bell and email on by
+  default. The bell goes to owners and members. The `app_unreachable` email
+  goes to owners and to the person who requested the active deployment while
+  they can still deploy it, unless the crash email of that deployment was
+  already sent. `app_recovered` is emailed only when the down email reached
+  at least one recipient. Emails are coalesced over 30 minutes and use fixed
+  text; the application's response body is never stored or emailed.
+- **Reading.** `GET /api/v1/app/projects/{project}/uptime` for owners,
+  members, viewers, and admins, and an **Uptime** card on the Console's
+  **Metrik** tab with the last 7 days of incidents.
+- **Probe lines.** Search leaves out lines that contain `sakala-uptime`
+  unless `include_probes=1` is asked for.
+
+### Consequences
+
+- The last 7 days of an application's runtime output are searchable however
+  old its deployment is, up to 4 MB per day, and logs no longer stop after a
+  sleep, wake, or restart.
+- Lines over the daily budget are lost, and the Agent cannot tell, because
+  the acknowledgement could not grow. The Console shows the day's use and the
+  number of dropped lines.
+- Containers deployed before the flag was on, or by an older Agent, keep the
+  10 MB lifetime budget until they are redeployed. The user guide asks for one
+  redeploy.
+- Turning the search flag off after it was on leaves deployments created
+  while it was on without a lifetime budget on the Agent and with one on the
+  API; their logs stop at 10 MB until they are redeployed.
+- Ingest still costs one insert, one sequence update, and one broadcast per
+  line, about 1.2 lines per second typical and 6 at the budget.
+- Viewers read runtime logs, as they already read deployment logs. Admin log
+  reads are still not recorded in the audit trail.
+- A restore from backup brings back no logs.
+- An application that answers `/` with a 4xx status counts as up. A custom
+  check path is later work.
+- An application that logs every request gets about one extra line per
+  minute; it is hidden from search, and still counts toward the budget.
+- At most one down email and one recovery email per recipient per incident,
+  at most two of each per hour for a flapping application, and none for an
+  outage on Sakala's side that trips the guard.
+- Rolling the Agent back stops the checks; the projects become not monitored
+  after 300 seconds, and followers again stop after a wake or restart.
+
+### Decided on 5 December 2026 (maintainer)
+
+The maintainer followed the recommendation on every question:
+
+1. The privacy notice change ships with the next version, together with
+   Sakala Learn; if that version slips past about 21 December 2026, logs and
+   uptime get a version of their own.
+2. The runtime log budget is 4 MB per project per UTC day, as global
+   configuration.
+3. `deployment_logs` rows are left out of the nightly backups.
+4. A new notification category, `project_uptime`, with email on by default.
+5. Email goes to owners and the requester; members get the bell.
+6. The recovery email is sent only after a down email.
+7. Alert after 3 failures at a 60-second interval, recover after 2 answers,
+   coalesce over 30 minutes; all configurable.
+8. The check is `GET /` with the readiness rule; a custom path comes later.
+9. The User-Agent is `sakala-uptime`, and its lines are hidden from search by
+   default.
+10. No pg_trgm index unless the measured latency targets are missed.
+11. Viewers can search.
+12. Auditing admin log reads is a separate item.
+13. **Log** is a sixth project tab behind the flag.
+14. The Agent side ships in the next Agent release after v0.20.0.
+
+### Revisit triggers
+
+- Live log rows pass 20 GB, the measured p95 of a 7-day search passes 2
+  seconds, or more than about 100 projects produce logs: add pg_trgm first,
+  then consider partitions or a log store. The targets are a p95 under 300 ms
+  for 24 hours and under 2 seconds for 7 days.
+- Users report alerts for applications that were fine, or the platform guard
+  fires often: revisit the thresholds and the guard.
+- Users need a check on a path other than `/`, or for workers.
+
+### Plan
+
+No dates; each step starts after the previous one.
+
+1. API, Agent, and Console changes behind the flags, merged after the API
+   v0.14.0 and Console v0.15.0 tags.
+2. An Agent release with `runtime-log-window`, the follower fix, and
+   `workload-probes`.
+3. Deployment repository: both flags on and a 60-second check interval on
+   staging, and log rows left out of backups, merged after the API release.
+4. Staging checks: real log volume, followers after sleep and restart, the
+   budget with a small value, search latency over 182,000 rows, retention of
+   a live deployment, the uptime cases (a toggled `500`, sleep, stop, deploy,
+   crash, router down, flapping), notification settings, and heartbeat size.
+5. The user guide and the privacy notice version; then both flags on in
+   production with permission, and users asked to redeploy once.
