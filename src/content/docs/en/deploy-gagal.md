@@ -284,6 +284,8 @@ curl -I https://PROJECT-NAME.sakala.app/
 
 A status under 500 means the application answers. Still open the page in a browser, because Sakala's check only confirms the application answers, not that every feature is right.
 
+Once the deploy has succeeded, errors that appear while the application runs can be searched in the **Log** tab, and the [uptime check](/en/docs/log-dan-uptime#the-uptime-check) tells you when the application stops answering. See [Logs and Uptime](/en/docs/log-dan-uptime).
+
 ## Next steps
 
 To start over from the beginning, follow [Your First Deploy](/en/docs/deploy-pertama). For examples that have been tried, open [Preparing a Dockerfile](/en/docs/dockerfile). If the problem is in your data connection, open [Connecting an external database](/en/docs/database-eksternal). If your repository holds several applications, open [Deploying a Monorepo](/en/docs/monorepo). For the order of stages behind the scenes, read [Deployment Flow](/en/docs/teknis/alur-deployment).

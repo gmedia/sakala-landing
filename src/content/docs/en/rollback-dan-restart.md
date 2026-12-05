@@ -41,7 +41,7 @@ Choose **Restart** from the menu next to the **Redeploy** button, then confirm. 
 
 A restart does not replace the code and does not pick up variable changes that have not been applied yet. If you just changed a variable, use **Redeploy**. A restart also does not run the [release command](/en/docs/perintah-rilis).
 
-Restart is only available while the project runs or has crashed. A sleeping project does not need a restart, because it starts by itself when someone visits it. If your project crashed because of a bug in its code, it can crash again after a restart, so read the logs of the serving deployment first. Every restart is counted in the **Restart** chart on the **Metrik** (metrics) tab, one per replica.
+Restart is only available while the project runs or has crashed. A sleeping project does not need a restart, because it starts by itself when someone visits it. If your project crashed because of a bug in its code, it can crash again after a restart, so read the logs of the serving deployment first, or search for its error message in the **Log** tab (see [Logs and Uptime](/en/docs/log-dan-uptime)). Every restart is counted in the **Restart** chart on the **Metrik** (metrics) tab, one per replica.
 
 ## Restoring an earlier version
 
@@ -79,4 +79,4 @@ A restart, a rollback, a redeploy, and a project that sleeps and wakes up all st
 
 ## Next steps
 
-If the new deployment failed outright, rather than misbehaving after it went live, read [When a Deploy Fails](/en/docs/deploy-gagal) to understand its failure code. The old version keeps serving while that failed deploy happens.
+If the new deployment failed outright, rather than misbehaving after it went live, read [When a Deploy Fails](/en/docs/deploy-gagal) to understand its failure code. The old version keeps serving while that failed deploy happens. To search the logs of the running application and hear when it stops answering, read [Logs and Uptime](/en/docs/log-dan-uptime).

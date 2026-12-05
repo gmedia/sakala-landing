@@ -283,6 +283,8 @@ curl -I https://NAMA-PROJECT.sakala.app/
 
 Status di bawah 500 berarti aplikasinya menjawab. Tetap buka halamannya di browser, karena pengecekan Sakala hanya memastikan aplikasinya menjawab, bukan bahwa setiap fiturnya benar.
 
+Setelah deploy berhasil, error yang muncul saat aplikasi berjalan bisa dicari di tab **Log**, dan [pemeriksaan uptime](/docs/log-dan-uptime#pemeriksaan-uptime) memberi tahu kalau aplikasinya berhenti menjawab. Lihat [Log dan Uptime](/docs/log-dan-uptime).
+
 ## Langkah berikutnya
 
 Untuk mengulang dari awal, ikuti [Deploy Pertamamu](/docs/deploy-pertama). Untuk contoh yang sudah dicoba, buka [Menyiapkan Dockerfile](/docs/dockerfile). Kalau masalahnya ada di koneksi data, buka [Menghubungkan database eksternal](/docs/database-eksternal). Kalau repository-mu berisi beberapa aplikasi, buka [Men-deploy monorepo](/docs/monorepo). Untuk urutan tahap di balik layar, baca [Alur Deployment](/docs/teknis/alur-deployment).
