@@ -19,6 +19,11 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Added
+
+- Entri changelog situs "Bucket terkelola" (id dan en), bertanggal 7 Desember
+  2026 pukul 08.15 WIB untuk pembukaan pilot bucket.
+
 ## [0.3.19] - 2026-12-07
 
 ### Changed
