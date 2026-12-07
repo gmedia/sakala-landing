@@ -1,7 +1,7 @@
 ---
 title: Managed buckets for file storage, limited pilot
 description: Workspaces with a quota can now create S3 buckets and attach them to projects, with AWS_* variables filled in by Sakala. Buckets open per workspace during the pilot.
-publishedAt: 2026-12-07T10:00:00+07:00
+publishedAt: 2026-12-07T08:15:00+07:00
 lang: en
 ---
 

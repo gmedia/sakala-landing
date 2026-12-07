@@ -1,7 +1,7 @@
 ---
 title: Bucket terkelola untuk menyimpan berkas, pilot terbatas
 description: Workspace yang diberi kuota kini bisa membuat bucket S3 dan memasangnya ke proyek, dengan variabel AWS_* yang diisi Sakala. Bucket dibuka per workspace selama pilot.
-publishedAt: 2026-12-07T10:00:00+07:00
+publishedAt: 2026-12-07T08:15:00+07:00
 lang: id
 ---
 

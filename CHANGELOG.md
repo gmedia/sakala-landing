@@ -22,11 +22,28 @@ versinya di file ini.
 ### Added
 
 - Entri changelog situs "Bucket terkelola" (id dan en), bertanggal 7 Desember
-  2026 pukul 10.00 WIB untuk pembukaan pilot bucket. Merge saat pilot benar-benar
-  dibuka, dan sesuaikan `publishedAt` kalau waktunya berbeda.
+  2026 pukul 08.15 WIB untuk pembukaan pilot bucket.
+
+## [0.3.19] - 2026-12-07
 
 ### Changed
 
+- Pemberitahuan Privasi `privasi-v4`, berlaku 14 Desember 2026 dan diumumkan
+  7 Desember 2026: bagian baru **Valkey terkelola** (isi Valkey sebagai data pengguna dan data pengguna aplikasinya,
+  mode cache tanpa backup dan mode persisten dengan AOF dan backup sekitar 14
+  hari, tidak bisa dijangkau dari internet, password yang hanya dibuka pemilik
+  dan admin dan dicatat, penghapusan seperti database) dan **Custom domain**
+  (data yang disimpan, pemeriksaan DNS setiap 6 jam, nonaktif setelah 72 jam,
+  Let's Encrypt sebagai pihak lain di Amerika Serikat, log Certificate
+  Transparency yang publik). Bagian baru **Verifikasi email kampus**
+  (ADR-025, sesuai implementasi `sakala-api` #222: hanya untuk akun dengan
+  email terverifikasi, alamat kampus terpisah, kode 6 digit berlaku 30 menit
+  yang disimpan sebagai hash, paling banyak 10 email per alamat kampus per 24
+  jam, 12 bulan + tenggang 30 hari, database dikunci tanpa dihapus, alamat
+  dikosongkan saat berakhir, diganti, atau dicabut, hash alamat yang dicabut
+  untuk menahan klaim ulang akun itu, dan jejak audit tanpa alamat). Tabel
+  data kini menyebut proses worker, jadwal, dan riwayat run jadwal.
+  `privasi-v3` berlaku 7 Desember sampai 13 Desember 2026.
 - Nama founding sponsor ditulis "GMEDIA - PT Media Sarana Data" di semua
   tempat: Pemberitahuan Privasi, Syarat Layanan, halaman tata kelola, fakta
   sponsor di beranda, dan data terstruktur (JSON-LD) situs. Isi dokumen hukum
@@ -714,7 +731,8 @@ sampai workflow release (#1 sampai #21).
   Source (#19).
 - Dependency diperbarui ke versi terbaru (#13).
 
-[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.18...HEAD
+[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.19...HEAD
+[0.3.19]: https://github.com/gmedia/sakala-landing/compare/v0.3.18...v0.3.19
 [0.3.18]: https://github.com/gmedia/sakala-landing/compare/v0.3.17...v0.3.18
 [0.3.17]: https://github.com/gmedia/sakala-landing/compare/v0.3.16...v0.3.17
 [0.3.16]: https://github.com/gmedia/sakala-landing/compare/v0.3.15...v0.3.16
