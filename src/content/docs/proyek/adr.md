@@ -1995,10 +1995,12 @@ answers `404`.
 - **Notices.** A new category, `project_uptime`, with bell and email on by
   default. The bell goes to owners and members. The `app_unreachable` email
   goes to owners and to the person who requested the active deployment while
-  they can still deploy it. A crashed project is not monitored, because the
-  heartbeat applies its crash report before its checks, so a crash gets only
-  `app_crashed`; once the Agent stops reporting the crash, an application
-  that still fails its checks gets `app_unreachable` as a new problem.
+  they can still deploy it. A crash the Agent has reported is not monitored,
+  because the heartbeat applies its crash report before its checks, so no
+  `app_unreachable` goes out while it lasts. An application that stops
+  answering before it counts as crashed can get `app_unreachable` before
+  `app_crashed`, and once the Agent stops reporting the crash, one that still
+  fails its checks gets `app_unreachable` as a new problem.
   `app_recovered` is emailed only when the down email reached
   at least one recipient. Emails are coalesced over 30 minutes and use fixed
   text; the application's response body is never stored or emailed.

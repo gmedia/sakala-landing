@@ -98,7 +98,7 @@ The results are in the **Metrik** tab, on the **Uptime** card: the current statu
 - **Not answering:** after 3 failed checks in a row, about 3 minutes after your application stops answering. The email says since when and why, and links to the runtime logs around that time.
 - **Answering again:** after 2 successful checks in a row. This email is sent only if the "not answering" email for the same outage was sent.
 - **Combined:** for each recipient and project, an email of the same kind is sent at most once every 30 minutes. Other outages within that window are not emailed separately, but they are counted and mentioned in the next email. The bell still gets every notice.
-- **When your application crashes:** while Sakala records that your application stopped by itself (crashed), its check results do not count, so the only email is the one saying it stopped by itself. If it then runs again but still does not answer, the "not answering" email is still sent, because the problem is a different one.
+- **When your application crashes:** while Sakala records that your application stopped by itself (crashed), its check results do not count, so the only email is the one saying it stopped by itself. You can still get both emails for one chain of events: if your application stops answering first and then dies, the "not answering" email comes first, and if it runs again after a crash but still does not answer, the "not answering" email follows, because the problem is a different one.
 
 If half or more of the applications on one server fail in the same round of checks, with at least 4 applications checked, Sakala treats it as a problem on Sakala's side, not in your application, and sends nothing.
 

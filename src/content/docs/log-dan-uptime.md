@@ -97,7 +97,7 @@ Hasilnya ada di tab **Metrik**, di kartu **Uptime**: status saat ini (**Menjawab
 - **Tidak menjawab:** setelah 3 pemeriksaan gagal berturut-turut, sekitar 3 menit setelah aplikasimu berhenti menjawab. Email-nya menyebut sejak kapan dan alasannya, lalu menautkan ke log runtime di sekitar waktu itu.
 - **Menjawab lagi:** setelah 2 pemeriksaan berhasil berturut-turut. Email ini hanya dikirim kalau email "tidak menjawab" untuk gangguan yang sama sudah terkirim.
 - **Digabung:** untuk setiap penerima dan proyek, email sejenis dikirim paling banyak sekali per 30 menit. Gangguan lain dalam jendela itu tidak dikirim tersendiri, tetapi dihitung dan disebut di email berikutnya. Lonceng tetap mendapat setiap kabar.
-- **Saat aplikasi crash:** selama Sakala mencatat aplikasimu berhenti sendiri (crash), hasil pemeriksaannya tidak dihitung, jadi kabarnya hanya email bahwa aplikasimu berhenti sendiri. Kalau setelah itu aplikasinya menyala lagi tetapi tetap tidak menjawab, email "tidak menjawab" tetap dikirim, karena masalahnya sudah berbeda.
+- **Saat aplikasi crash:** selama Sakala mencatat aplikasimu berhenti sendiri (crash), hasil pemeriksaannya tidak dihitung, jadi kabarnya hanya email bahwa aplikasimu berhenti sendiri. Kamu tetap bisa mendapat kedua email untuk satu rangkaian masalah: kalau aplikasimu berhenti menjawab dulu lalu mati, email "tidak menjawab" datang lebih dulu, dan kalau setelah crash aplikasinya menyala lagi tetapi tetap tidak menjawab, email "tidak menjawab" menyusul, karena masalahnya sudah berbeda.
 
 Kalau separuh atau lebih aplikasi di satu server gagal pada putaran pemeriksaan yang sama, dengan sedikitnya 4 aplikasi diperiksa, Sakala menganggapnya gangguan di sisi Sakala, bukan di aplikasimu, dan tidak mengirim kabar.
 
