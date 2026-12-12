@@ -30,6 +30,7 @@ Every account gets one personal workspace when it signs up. A workspace is where
 | Worker containers                                  | 1                  | 1              |
 | Enabled schedules                                  | 2                  | 2              |
 | Scheduled runs at the same time                    | 1                  | 1              |
+| [Custom domains](/en/docs/custom-domain)           | 1                  | 1              |
 
 One account can own up to 2 team workspaces. Sakala admins can give a specific workspace different limits through a limit profile, for example more than one replica, or a quota for [managed databases](/en/docs/database-terkelola) and [managed buckets](/en/docs/bucket-terkelola), which are in a limited pilot.
 
@@ -62,7 +63,6 @@ Your application is stopped while it sleeps and started again when it wakes, so 
 - Managed databases for every workspace. PostgreSQL databases are open only as a limited pilot; see [Managed Databases](/en/docs/database-terkelola).
 - Managed buckets for every workspace. S3 buckets for files are open only as a limited pilot; see [Managed Buckets](/en/docs/bucket-terkelola). Until then, keep files in object storage outside Sakala as described in [File Storage](/en/docs/penyimpanan-file).
 - Managed Valkey. Its guide is in [Managed Valkey](/en/docs/valkey-terkelola), but quotas are not open on `sakala.dev` yet.
-- Custom domains.
 - Limits on outgoing traffic from containers. These limits are being added. Applications already run in a gVisor sandbox, but do not keep sensitive data on Sakala during the pilot.
 
 ## The binding rules
