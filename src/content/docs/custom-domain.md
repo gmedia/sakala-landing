@@ -73,7 +73,7 @@ Setiap pemeriksaan melihat tiga hal: **TXT kepemilikan**, **CNAME ke Sakala**, d
 
 Begitu ketiganya lolos bersamaan, statusnya menjadi **Aktif** dan kamu mendapat notifikasi di Console. Sakala lalu meminta sertifikat HTTPS dari Let's Encrypt untuk domain itu. Biasanya ini hanya butuh beberapa saat; kalau browser masih menampilkan peringatan sertifikat tepat setelah domain aktif, tunggu beberapa menit lalu buka lagi. Alamat `http://` dialihkan ke `https://`.
 
-Kalau domain belum lolos dalam 72 jam sejak ditambahkan, statusnya menjadi **Gagal** dan Sakala berhenti memeriksanya sendiri. Perbaiki record-nya, lalu tekan **Periksa sekarang**.
+Kalau domain belum lolos dalam 72 jam sejak ditambahkan, statusnya menjadi **Gagal** dan Sakala berhenti memeriksanya sendiri. Waktu ketika Sakala tidak bisa menanyakan DNS-nya tidak ikut dihitung dalam 72 jam itu. Perbaiki record-nya, lalu tekan **Periksa sekarang**.
 
 ## Mengecek hasilnya
 
@@ -110,7 +110,7 @@ Sakala membuang atribut `Domain` dari setiap cookie yang dikirim aplikasimu, sam
 
 ## Kalau record DNS berubah
 
-Domain yang aktif diperiksa ulang setiap 6 jam. Kalau TXT atau CNAME-nya hilang atau diarahkan ke tempat lain, domainnya tidak langsung dimatikan:
+Domain yang aktif diperiksa ulang setiap 6 jam. Kalau TXT atau CNAME-nya hilang atau diarahkan ke tempat lain, domainnya tidak langsung dimatikan. Yang dihitung hanya pemeriksaan yang mendapat jawaban; pemeriksaan yang gagal karena DNS tidak bisa ditanya tidak memajukan jadwal di bawah:
 
 | Sejak pemeriksaan gagal pertama | Yang terjadi                                                                                      |
 | ------------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -131,21 +131,21 @@ Menghapus proyek ikut menghapus semua domainnya, dan memulihkan proyek tidak mem
 
 ## Pemecahan masalah
 
-| Yang tampil di Console                                 | Artinya dan yang perlu dilakukan                                                                                                                                                                             |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Record TXT belum ditemukan                             | TXT `_sakala.<domain>` belum ada atau belum terlihat. Cek namanya, lalu tunggu beberapa menit.                                                                                                               |
-| Record TXT ada, tetapi nilainya bukan token domain ini | Nilai TXT berasal dari klaim lama. Salin ulang nilainya dari Console.                                                                                                                                        |
-| Subdomain memakai record A atau AAAA                   | Hapus record `A` atau `AAAA` itu, lalu buat CNAME ke `edge.sakala.app`.                                                                                                                                      |
-| Domain belum mengarah ke Sakala                        | CNAME belum ada, mengarah ke tempat lain, atau proxy Cloudflare menyala. Perbaiki CNAME, dan pilih DNS only di Cloudflare.                                                                                   |
-| Masih punya alamat lain                                | Apex sudah mengarah ke Sakala, tetapi masih ada record `A` atau `AAAA` lain, misalnya dari hosting lama. Hapus record itu.                                                                                   |
-| Belum punya record yang mengarah ke mana pun           | Belum ada CNAME, `ALIAS`, atau alamat sama sekali untuk nama itu.                                                                                                                                            |
-| Record CAA tidak mengizinkan Let's Encrypt             | Tambahkan record `CAA` dengan nilai `0 issue "letsencrypt.org"`, atau hapus record CAA yang membatasi.                                                                                                       |
-| Server DNS tidak menjawab                              | Nameserver domain timeout atau error. Biasanya sementara dan diperiksa lagi otomatis. Kalau terus terjadi, cek pengaturan nameserver di registrar.                                                           |
-| Sudah aktif di proyek lain                             | Satu domain hanya bisa aktif di satu proyek. Hapus dulu dari proyek lain itu.                                                                                                                                |
-| **Menunggu server**                                    | DNS sudah benar, tetapi server yang menjalankan proyekmu belum mendukung custom domain, jadi pengunjung masih melihat 404. Tidak perlu mengubah DNS; laporkan ke admin Sakala kalau statusnya tidak berubah. |
-| **Dipakai proyek lain**                                | Domain ini nonaktif di proyekmu, lalu proyek lain memverifikasinya dengan TXT miliknya. Domain ini tidak bisa aktif lagi di sini; hapus dari daftar.                                                         |
-| **Dinonaktifkan admin**                                | Admin Sakala menonaktifkan domain ini, dengan alasan yang tertulis di Console dan dikirim ke pemilik. Domain tidak aktif lagi sendiri sampai admin membukanya.                                               |
-| Kuota custom domain habis                              | Domain yang menunggu, gagal, dan nonaktif ikut dihitung. Hapus yang tidak dipakai.                                                                                                                           |
-| Workspace ini belum punya kuota custom domain          | Profil batas workspace-mu memberi kuota 0. Minta ke admin Sakala.                                                                                                                                            |
+| Yang tampil di Console                                 | Artinya dan yang perlu dilakukan                                                                                                                                                                                               |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Record TXT belum ditemukan                             | TXT `_sakala.<domain>` belum ada atau belum terlihat. Cek namanya, lalu tunggu beberapa menit.                                                                                                                                 |
+| Record TXT ada, tetapi nilainya bukan token domain ini | Nilai TXT berasal dari klaim lama. Salin ulang nilainya dari Console.                                                                                                                                                          |
+| Subdomain memakai record A atau AAAA                   | Hapus record `A` atau `AAAA` itu, lalu buat CNAME ke `edge.sakala.app`.                                                                                                                                                        |
+| Domain belum mengarah ke Sakala                        | CNAME belum ada, mengarah ke tempat lain, atau proxy Cloudflare menyala. Perbaiki CNAME, dan pilih DNS only di Cloudflare.                                                                                                     |
+| Masih punya alamat lain                                | Apex sudah mengarah ke Sakala, tetapi masih ada record `A` atau `AAAA` lain, misalnya dari hosting lama. Hapus record itu.                                                                                                     |
+| Belum punya record yang mengarah ke mana pun           | Belum ada CNAME, `ALIAS`, atau alamat sama sekali untuk nama itu.                                                                                                                                                              |
+| Record CAA tidak mengizinkan Let's Encrypt             | Tambahkan record `CAA` dengan nilai `0 issue "letsencrypt.org"`, atau hapus record CAA yang membatasi.                                                                                                                         |
+| Server DNS tidak menjawab                              | Nameserver domain atau resolver Sakala timeout atau error. Biasanya sementara dan diperiksa lagi otomatis, dan tidak dihitung menuju **Gagal** atau **Nonaktif**. Kalau terus terjadi, cek pengaturan nameserver di registrar. |
+| Sudah aktif di proyek lain                             | Satu domain hanya bisa aktif di satu proyek. Hapus dulu dari proyek lain itu.                                                                                                                                                  |
+| **Menunggu server**                                    | DNS sudah benar, tetapi server yang menjalankan proyekmu belum mendukung custom domain, jadi pengunjung masih melihat 404. Tidak perlu mengubah DNS; laporkan ke admin Sakala kalau statusnya tidak berubah.                   |
+| **Dipakai proyek lain**                                | Domain ini nonaktif di proyekmu, lalu proyek lain memverifikasinya dengan TXT miliknya. Domain ini tidak bisa aktif lagi di sini; hapus dari daftar.                                                                           |
+| **Dinonaktifkan admin**                                | Admin Sakala menonaktifkan domain ini, dengan alasan yang tertulis di Console dan dikirim ke pemilik. Domain tidak aktif lagi sendiri sampai admin membukanya.                                                                 |
+| Kuota custom domain habis                              | Domain yang menunggu, gagal, dan nonaktif ikut dihitung. Hapus yang tidak dipakai.                                                                                                                                             |
+| Workspace ini belum punya kuota custom domain          | Profil batas workspace-mu memberi kuota 0. Minta ke admin Sakala.                                                                                                                                                              |
 
 Wildcard seperti `*.contoh.com`, alamat IP, dan domain di bawah `sakala.app` atau `sakala.dev` tidak bisa ditambahkan. Akhiran domain publik seperti `my.id` atau `ac.id` juga tidak; pakai domain yang kamu daftarkan di bawahnya, misalnya `nama.my.id`.
