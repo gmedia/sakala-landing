@@ -19,6 +19,28 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Added
+
+- Halaman panduan "Log dan Uptime" (id dan en) di `/docs/log-dan-uptime`:
+  mencari log runtime di tab **Log** dengan rentang, stream, dan proses;
+  retensi 7 hari per baris; batas 4 MB per proyek per hari UTC dan apa yang
+  terjadi saat penuh; siapa yang bisa mencari; pemeriksaan uptime `GET /`
+  setiap 60 detik dengan User-Agent `sakala-uptime`; kapan email tidak
+  menjawab dan menjawab lagi dikirim; cara mematikan email; baris
+  pemeriksaan yang disembunyikan dari pencarian; dan deploy ulang sekali
+  setelah fitur ini menyala. Ditandai belum aktif di `sakala.dev` sampai
+  versi Pemberitahuan Privasi yang mencakupnya berlaku.
+- ADR-027 (Proposed): pencarian log runtime dan notifikasi uptime. Log
+  runtime tetap di tabel `deployment_logs` dengan retensi bergulir per baris
+  dan budget harian per proyek; pemeriksaan uptime dijalankan agent dari
+  dalam node dan dilaporkan lewat heartbeat. Memuat keputusan maintainer 5
+  Desember 2026.
+
+### Changed
+
+- Hub docs (id dan en) menautkan panduan Log dan Uptime. Rollback dan
+  Restart serta Saat Deploy Gagal (id dan en) menautkan ke panduan itu.
+
 ## [0.3.20] - 2026-12-07
 
 ### Added
