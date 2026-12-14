@@ -10,7 +10,7 @@ order: 1.5
 
 Sakala hosted sedang dalam tahap pilot. Siapa pun bisa [mendaftar di Console](https://app.sakala.dev/register) dan memakainya tanpa biaya, dengan batas yang tertulis di halaman ini. Belum ada jaminan uptime, jadi Sakala belum cocok untuk aplikasi yang penting.
 
-> **Status per 23 November 2026, ditambah worker dan jadwal per 30 November 2026.** Angka di bawah adalah nilai default untuk workspace tanpa profil batas khusus. Perubahan batas kami umumkan di [Changelog](/changelog) sebelum berlaku.
+> **Status per 23 November 2026, ditambah worker dan jadwal per 30 November 2026, serta custom domain per 14 Desember 2026.** Angka di bawah adalah nilai default untuk workspace tanpa profil batas khusus. Perubahan batas kami umumkan di [Changelog](/changelog) sebelum berlaku.
 
 ## Batas per workspace
 
@@ -29,6 +29,7 @@ Setiap akun mendapat satu workspace pribadi saat mendaftar. Workspace adalah tem
 | Container worker                              | 1                 | 1             |
 | Jadwal aktif                                  | 2                 | 2             |
 | Run jadwal yang berjalan bersamaan            | 1                 | 1             |
+| [Custom domain](/docs/custom-domain)          | 1                 | 1             |
 
 Satu akun bisa memiliki sampai 2 workspace tim. Admin Sakala bisa memberi workspace tertentu batas yang berbeda lewat profil batas, misalnya replika lebih dari satu, atau kuota [database terkelola](/docs/database-terkelola) dan [bucket terkelola](/docs/bucket-terkelola) yang sedang dalam pilot terbatas.
 
@@ -61,7 +62,6 @@ Aplikasimu dihentikan saat tidur dan dijalankan lagi saat bangun, jadi apa pun y
 - Database terkelola untuk semua workspace. Database PostgreSQL baru dibuka sebagai pilot terbatas, lihat [Database Terkelola](/docs/database-terkelola).
 - Bucket terkelola untuk semua workspace. Bucket S3 untuk berkas baru dibuka sebagai pilot terbatas, lihat [Bucket Terkelola](/docs/bucket-terkelola). Sampai itu, simpan berkas di object storage di luar Sakala seperti di [Penyimpanan File](/docs/penyimpanan-file).
 - Valkey terkelola. Panduannya sudah ada di [Valkey Terkelola](/docs/valkey-terkelola), tetapi kuotanya belum dibuka di `sakala.dev`.
-- Custom domain.
 - Pembatasan lalu lintas keluar dari container. Pembatasan ini sedang ditambahkan. Aplikasi sudah berjalan di sandbox gVisor, tetapi selama pilot jangan menyimpan data sensitif di Sakala.
 
 ## Aturan yang mengikat
