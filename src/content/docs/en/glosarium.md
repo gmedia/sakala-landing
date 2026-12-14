@@ -23,7 +23,7 @@ Consistent language prevents accidental architecture. The terms on this page car
 
 **Active deployment** — The deployment currently serving the project or environment.
 
-**Workload or service** — A runnable unit. Currently a web service; workers, cron, and static sites are the next direction.
+**Workload or service** — A runnable unit. Currently a web service and workers, plus schedules that run a command as a one-off container; static sites are the next direction.
 
 **Environment** — A separate context such as production, preview, and development. Not available yet.
 

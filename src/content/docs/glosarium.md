@@ -22,7 +22,7 @@ Bahasa yang konsisten mencegah arsitektur yang tidak disengaja. Istilah di halam
 
 **Active deployment** — Deployment yang saat ini melayani project atau environment.
 
-**Workload atau service** — Unit yang dapat dijalankan. Saat ini berupa web service; worker, cron, dan static site adalah arah berikutnya.
+**Workload atau service** — Unit yang dapat dijalankan. Saat ini berupa web service dan worker, ditambah jadwal yang menjalankan perintah sebagai container sekali jalan; static site adalah arah berikutnya.
 
 **Environment** — Konteks terpisah seperti production, preview, dan development. Belum tersedia.
 

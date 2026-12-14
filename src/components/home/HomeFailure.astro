@@ -1,0 +1,139 @@
+---
+import ArtifactFigure from "../artifact/ArtifactFigure.astro";
+import ClarityArtifact from "../artifact/ClarityArtifact.astro";
+import Chapter from "../landing/Chapter.astro";
+import { localizePath, type Lang } from "../../i18n";
+import type { HomeCopy } from "../../i18n/home";
+
+interface Props {
+  c: HomeCopy["failure"];
+  lang: Lang;
+}
+
+const { c, lang } = Astro.props;
+const card = c.card;
+---
+
+<!-- Satu-satunya momen berani di beranda: permukaan Eerie Black untuk alat
+     diagnosis. Isinya prinsip Terang dalam bentuk produk, yaitu tahap yang
+     berhenti, penjelasan dalam bahasa manusia, dan log di tempat yang sama. -->
+<Chapter
+  tone="depth"
+  labelledby="failure-title"
+  class="fail-surface overflow-clip"
+>
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-center lg:gap-14">
+    <div>
+      <h2
+        id="failure-title"
+        class="max-w-[14ch] text-balance font-display text-narrative-m font-bold tracking-[-0.025em] text-on-depth"
+      >
+        {c.title}
+      </h2>
+      <p class="mt-5 text-pretty text-lg leading-8 text-on-depth-muted">
+        {c.lead}
+      </p>
+      <a
+        href={localizePath("/docs/deploy-gagal", lang)}
+        data-astro-prefetch="hover"
+        class="mt-6 inline-flex min-h-11 items-center font-semibold text-on-depth underline decoration-on-depth-subtle decoration-2 underline-offset-4 hover:decoration-on-depth"
+      >
+        {c.guide}
+      </a>
+    </div>
+
+    <div class="fail-run relative isolate" data-fail-run>
+      <span class="fail-wash" data-run="fail-wash" aria-hidden="true"></span>
+      <ArtifactFigure note={card.note} tone="depth">
+        <ClarityArtifact
+          animated
+          bannerTitle={card.bannerTitle}
+          bannerSub={card.bannerSub}
+          stages={card.stages}
+          stateDone={card.stateDone}
+          stateFailed={card.stateFailed}
+          explainLabel={card.explainLabel}
+          explainTitle={card.explainTitle}
+          checkLabel={card.checkLabel}
+          checks={card.checks}
+          logLabel={card.logLabel}
+          logs={card.logs}
+        />
+      </ArtifactFigure>
+    </div>
+  </div>
+</Chapter>
+
+<style is:inline>
+  /* `is:inline`: gaya ini ikut di dalam HTML, tidak digabung ke berkas CSS
+     halaman. Kalau digabung, berkas itu melewati batas inline Astro dan
+     menjadi satu permintaan pemblokir render tambahan (LCP HP mundur
+     sekitar 0,3 detik di jaringan lambat). Konsekuensinya gaya ini tidak
+     di-scope, jadi nama kelasnya dibuat khas komponen ini. */
+  /* Rona merah di belakang kartu: muncul sekali ketika tahapnya gagal, lalu
+     mereda dan tinggal samar. Satu denyut, bukan kedipan. */
+  .fail-wash {
+    position: absolute;
+    inset: -12% -10%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(252 165 165 / 26%),
+      rgb(252 165 165 / 0%)
+    );
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* Permukaan gelap masuk sebagai panel bersudut bulat yang melebar sampai
+     penuh selebar layar: pergantian dari bagian terang ke momen gagal
+     terasa sebagai satu peristiwa. Terikat guliran, hanya `clip-path`. */
+  @supports (animation-timeline: view()) {
+    [data-motion="on"] .fail-surface {
+      animation: fail-surface-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+
+  @keyframes fail-surface-in {
+    from {
+      clip-path: inset(0 4vw round 2.5rem);
+    }
+
+    to {
+      clip-path: inset(0 0 round 0);
+    }
+  }
+
+  /* Sebelum urutan diputar (hanya bila gerak aktif): tahap belum berjalan,
+     kegagalan belum terjadi. Pengaman CSS mengembalikan keadaan akhir bila
+     skripnya tidak pernah datang; lihat DeployRun.astro. */
+  [data-motion="on"]
+    .fail-run:not(.is-running, .is-done)
+    :is(
+      [data-run="fail-banner"],
+      [data-run="fail-mark"],
+      [data-run="fail-text"],
+      [data-run="fail-log"],
+      [data-run="fail-explain"],
+      [data-run="fail-wash"]
+    ) {
+    opacity: 0;
+    animation: fail-failsafe 400ms 8s forwards;
+  }
+
+  [data-motion="on"]
+    .fail-run:not(.is-running, .is-done)
+    :is([data-run="fail-stage"], [data-run="fail-failed"]) {
+    opacity: 0.3;
+    animation: fail-failsafe 400ms 8s forwards;
+  }
+
+  @keyframes fail-failsafe {
+    to {
+      opacity: 1;
+    }
+  }
+</style>

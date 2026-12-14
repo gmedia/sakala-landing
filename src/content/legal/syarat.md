@@ -11,7 +11,7 @@ Pemrosesan data pribadimu dijelaskan terpisah di [Pemberitahuan Privasi](/privas
 
 Layanan ini dikelola oleh Sakala Maintainers, yaitu pengelola proyek open-source Sakala. Sakala Maintainers belum punya badan hukum tersendiri.
 
-Infrastrukturnya didukung PT Media Sarana Data (GMEDIA) sebagai founding sponsor. Syarat ini tidak menyebut GMEDIA sebagai pihak dalam perjanjian, karena GMEDIA belum menyepakati peran itu.
+Infrastrukturnya didukung GMEDIA - PT Media Sarana Data sebagai founding sponsor. Syarat ini tidak menyebut GMEDIA sebagai pihak dalam perjanjian, karena GMEDIA belum menyepakati peran itu.
 
 Pihak pengelola bisa berubah, misalnya kalau badan hukum dibentuk. Kalau itu terjadi, kami memberi tahu kamu lewat email akun dan di situs ini sebelum perubahannya berlaku.
 

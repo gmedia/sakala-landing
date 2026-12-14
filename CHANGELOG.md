@@ -21,17 +21,218 @@ versinya di file ini.
 
 ### Added
 
-- ADR-024 (Proposed): custom domain untuk project. Kepemilikan dibuktikan
+- ADR-024 (Accepted): custom domain untuk project. Kepemilikan dibuktikan
   dengan record TXT berisi token acak per klaim, dan domain diarahkan hanya
   dengan CNAME ke `edge.sakala.app` (apex lewat CNAME flattening, ALIAS, atau
   ANAME), sesuai keputusan maintainer 25 November 2026. Domain baru aktif
   setelah TXT, arah DNS, dan CAA cocok; diperiksa ulang setiap 6 jam dan
   dinonaktifkan dengan email setelah 72 jam gagal, tidak pernah dihapus
   otomatis. Sakala Edge menulis satu site per domain dan Caddy mengurus
-  sertifikat Let's Encrypt-nya, tanpa on-demand TLS. ADR ini memuat
-  pertanyaan terbuka untuk maintainer (kuota bawaan, TXT tetap wajib, masa
-  tenggang, jalur sertifikat, versi pemberitahuan privasi). Roadmap
-  menautkannya.
+  sertifikat Let's Encrypt-nya, tanpa on-demand TLS. Diaktifkan di production
+  pada 14 Desember 2026 di bawah `privasi-v4` dengan kuota bawaan 1 domain
+  per workspace. Roadmap menautkannya.
+
+## [0.3.20] - 2026-12-07
+
+### Added
+
+- Entri changelog situs "Bucket terkelola" (id dan en), bertanggal 7 Desember
+  2026 pukul 08.15 WIB untuk pembukaan pilot bucket.
+
+## [0.3.19] - 2026-12-07
+
+### Changed
+
+- Pemberitahuan Privasi `privasi-v4`, berlaku 14 Desember 2026 dan diumumkan
+  7 Desember 2026: bagian baru **Valkey terkelola** (isi Valkey sebagai data pengguna dan data pengguna aplikasinya,
+  mode cache tanpa backup dan mode persisten dengan AOF dan backup sekitar 14
+  hari, tidak bisa dijangkau dari internet, password yang hanya dibuka pemilik
+  dan admin dan dicatat, penghapusan seperti database) dan **Custom domain**
+  (data yang disimpan, pemeriksaan DNS setiap 6 jam, nonaktif setelah 72 jam,
+  Let's Encrypt sebagai pihak lain di Amerika Serikat, log Certificate
+  Transparency yang publik). Bagian baru **Verifikasi email kampus**
+  (ADR-025, sesuai implementasi `sakala-api` #222: hanya untuk akun dengan
+  email terverifikasi, alamat kampus terpisah, kode 6 digit berlaku 30 menit
+  yang disimpan sebagai hash, paling banyak 10 email per alamat kampus per 24
+  jam, 12 bulan + tenggang 30 hari, database dikunci tanpa dihapus, alamat
+  dikosongkan saat berakhir, diganti, atau dicabut, hash alamat yang dicabut
+  untuk menahan klaim ulang akun itu, dan jejak audit tanpa alamat). Tabel
+  data kini menyebut proses worker, jadwal, dan riwayat run jadwal.
+  `privasi-v3` berlaku 7 Desember sampai 13 Desember 2026.
+- Nama founding sponsor ditulis "GMEDIA - PT Media Sarana Data" di semua
+  tempat: Pemberitahuan Privasi, Syarat Layanan, halaman tata kelola, fakta
+  sponsor di beranda, dan data terstruktur (JSON-LD) situs. Isi dokumen hukum
+  tidak berubah.
+
+## [0.3.18] - 2026-11-30
+
+### Changed
+
+- Beranda bahasa Inggris (`/en/`) memakai susunan v5 yang sama dengan
+  beranda Indonesia: h1 "From your laptop to a link anyone can open.",
+  putaran deployment di hero dengan aliran di kisinya, tiga langkah, diagram
+  satu proyek, kartu "Deployment failed", fakta keterbukaan dengan "Recently
+  shipped" dari koleksi changelog Inggris, FAQ "Before you sign up", dan
+  penutup. Komponen dan geraknya dipakai bersama; salinannya ditulis natif di
+  `src/i18n/home-en.ts`. Tangkapan Console tetap tangkapan asli berbahasa
+  Indonesia, dan keterangan serta teks alt-nya mengatakan begitu. Tinggi
+  halaman desktop turun dari sekitar 9.250 px menjadi sekitar 6.300 px.
+- Halaman Produk (Inggris): label pilar Connect, Build, Run, Explore, Learn,
+  tangkapan Console asli menggantikan kartu rancangan berlabel "Not a
+  screenshot", status per 30 November 2026, dan bucket berlabel pilot mulai
+  7 Desember.
+- Halaman Filosofi (Inggris) memuat tiga kalimat yang dulu menjadi judul bab
+  beranda Inggris.
+- Deskripsi meta beranda Inggris menyebut GitHub, alamat `*.sakala.app`, dan
+  pilot terbuka.
+
+### Removed
+
+- Enam bab beranda v4 (`Chapter*` selain `Chapter.astro`), artefak yang
+  hanya dipakai bab itu (`PossibilityArtifact`, `ThresholdArtifact`,
+  `AnalysisArtifact`, `DeploymentArtifact`, `LineageArtifact`,
+  `ProjectCardsArtifact`), skrip `becoming.ts` yang dulu dimuat di setiap
+  halaman, CSS yang hanya melayani bab itu, dan salinan beranda v4 di
+  `id.ts` dan `en.ts`.
+
+## [0.3.17] - 2026-11-30
+
+### Added
+
+- Beranda Bahasa Indonesia mendapat lapisan gerak. Di hero, satu deployment
+  diputar dari repository sampai alamat Live, dengan tombol Jeda dan Putar
+  ulang; urutannya disalin dari satu deployment nyata di lingkungan uji dan
+  berlabel "diputar lebih cepat". Kartu "Deployment gagal" diputar sekali saat
+  terlihat. Tangkapan Console hero, nomor tiga langkah, diagram proyek, dan
+  mark penutup bergerak mengikuti guliran (CSS scroll-driven animation).
+  Tombol memberi umpan balik, jawaban FAQ membuka dengan halus, dan
+  perpindahan halaman memakai View Transitions bawaan browser.
+- Visual ekspresif di beranda Indonesia, sesuai amandemen `AGENTS.md`
+  ("Motion rules"): aliran cahaya di kisi hero yang masuk ke kartu deployment
+  lalu keluar ke tangkapan Console (Canvas 2D, layar lebar saja, mengikuti
+  tombol Jeda), cahaya di tepi kartu deployment, sorotan kursor pada elemen
+  yang bisa diklik, tiga permintaan di diagram proyek, dan bagian "Kalau
+  gagal" yang masuk sebagai panel yang melebar. Tanpa JavaScript atau dengan
+  `prefers-reduced-motion` tidak ada canvas; latarnya jejak statis.
+- Dependency `motion` 14.14.0 (MIT) untuk dua urutan di atas, dipakai lewat
+  `motion/mini`. Alasan dan ukurannya di `docs/PROJECT_LANDING_BUILD.md`.
+
+### Changed
+
+- Susunan hero beranda Indonesia menjadi dua kolom di layar lebar: judul di
+  kiri, putaran deployment di kanan, tangkapan Console di bawahnya. h1,
+  salinan, dan urutan bagian tidak berubah.
+- Nomor tiga langkah kini lencana berisi warna (sebelumnya garis luar).
+- Baris fakta di "Kodenya terbuka" kini bisa diklik seluruhnya, dan tangkapan
+  Console hero berbingkai teal.
+
+### Fixed
+
+- Tanda silang pada tahap yang gagal tidak lagi hilang ketika gerak aktif
+  (kartu "Deployment gagal" di beranda Indonesia dan Inggris).
+- Tanda "+" pada FAQ beranda kini tepat di tengah lingkarannya.
+
+## [0.3.16] - 2026-11-30
+
+### Changed
+
+- Beranda Bahasa Indonesia disusun ulang (v5): h1 "Project di laptop, sekarang
+  bisa dibuka orang lain.", tangkapan Console asli di layar pertama (di HP satu
+  panel statis), tiga langkah dengan tangkapan deployment, diagram satu proyek
+  (web, worker, jadwal, lalu database dan bucket berlabel pilot), kartu
+  "Deployment gagal", fakta keterbukaan, tiga rilis terbaru dari koleksi
+  changelog, FAQ "Sebelum mendaftar", dan penutup "Setiap karya bermula sebagai
+  kemungkinan". Di HP subjudul kini tampil sebelum tombol. Tinggi halaman
+  desktop turun dari sekitar 9.300 px menjadi sekitar 6.200 px. Beranda bahasa
+  Inggris belum berubah.
+- Tesis beranda diamandemen di `docs/landing/HOME_V5_AMENDMENT.md`: judul
+  beranda literal, kalimat puitis pindah ke penutup dan halaman Filosofi.
+- Halaman Produk (Indonesia): label pilar berbahasa Indonesia (Hubungkan,
+  Bangun, Jaga, Jelajahi, Belajar), kartu rancangan berlabel "bukan tangkapan
+  layar" diganti tangkapan Console asli, status per 30 November 2026, dan
+  bucket berlabel pilot mulai 7 Desember.
+- Halaman Filosofi (Indonesia) memuat tiga kalimat yang dulu menjadi judul bab
+  beranda.
+
+### Added
+
+- Entri changelog situs "Worker dan jadwal untuk setiap proyek" (id dan en),
+  tersedia di sakala.dev sejak 30 November 2026.
+- Dependency `@lucide/astro` untuk ikon beranda, dirender sebagai SVG saat
+  build tanpa JavaScript.
+
+## [0.3.15] - 2026-11-30
+
+### Added
+
+- ADR-022 (Accepted 30 November 2026): worker dan jadwal (cron) per project.
+  Worker adalah container tambahan dari image yang sama dengan `web`, dengan
+  perintah, replika, dan resource sendiri, tanpa route, dihitung ke kuota
+  container, dan ikut tidur bersama project. Jadwal disimpan di API,
+  dijalankan sebagai container sekali jalan dari image yang live (command
+  Agent `RunJob`), paling banyak sekali per slot, tanpa tumpang tindih,
+  dengan batas waktu, riwayat, dan pemberitahuan gagal. ADR ini memuat
+  hitungan kapasitas node production, field profil batas baru, dan kuota
+  bawaan opsi A (1 container worker, 2 jadwal aktif, jarak minimal 15 menit,
+  1 run bersamaan per workspace). Statusnya Accepted karena worker dan
+  jadwal sudah berjalan di `sakala.dev` sejak 30 November 2026.
+- ADR-023 (Proposed): Valkey terkelola untuk project. Setiap Valkey milik
+  workspace dan berjalan di container sendiri di bawah gVisor, di network
+  internal dengan alamat tetap yang diikuti semua container project yang
+  memasangnya, tanpa port di host dan tanpa pengecualian egress baru. Mode
+  dipilih saat membuat: cache (tanpa persistensi, `allkeys-lru`) atau
+  persisten untuk antrean dan sesi (AOF, `noeviction`, backup malam).
+  `REDIS_URL`, `REDIS_HOST`, `REDIS_PORT`, dan `REDIS_PASSWORD` disuntik saat
+  deploy; kuota `max_valkeys` dan `max_valkey_memory_mb` default 0. ADR ini
+  memuat hitungan kapasitas node production dan keputusan maintainer per
+  24 November 2026: kuota bawaan 0 dengan pilot per profil batas, versi
+  pemberitahuan privasi tersendiri sebelum dibuka di `sakala.dev`, dan
+  anggaran memori node 384 MB. Statusnya tetap Proposed sampai Valkey
+  pertama melayani project di production. Roadmap menautkannya.
+- Halaman panduan "Worker dan Jadwal" (id dan en) di `/docs/worker-dan-jadwal`
+  untuk ADR-022: menambah worker di Pengaturan > Proses, saran
+  `queue:work` untuk Laravel, `worker_start_failed`, tidur sebagai satu
+  kesatuan, membuat jadwal cron di Pengaturan > Jadwal, status run
+  (dilewati, terlewat, menunggu giliran, melewati batas waktu), riwayat 100
+  run dan log 7 hari, jeda otomatis setelah 10 gagal, catatan Laravel
+  `schedule:run`, tabel batas bawaan, dan contoh `laravel-queue` di
+  `gmedia/sakala-examples`. Tersedia di `sakala.dev` sejak 30 November 2026.
+- Halaman panduan "Valkey Terkelola" (id dan en) di `/docs/valkey-terkelola`
+  untuk ADR-023: mode persisten dan cache, membuat dan memasang, variabel
+  `REDIS_URL` tanpa nomor database dan `REDIS_*`, Laravel (phpredis atau
+  predis) dan Node (ioredis, BullMQ), password dan rotasi, ukuran 32/64/128
+  MB, backup malam, serta cara meminta kuota. Ditandai pilot terbatas yang
+  belum dibuka di `sakala.dev` sampai Pemberitahuan Privasi yang mencakup
+  Valkey berlaku.
+
+### Changed
+
+- Roadmap Horizon G dan fase 9: worker dan cron per project tersedia di
+  `sakala.dev` sejak 30 November 2026; Redis atau Valkey terkelola dan custom
+  domain belum.
+- Hub docs (id dan en) menautkan kedua panduan baru beserta statusnya, dan
+  Roadmap menautkan panduan Worker dan Jadwal.
+- Batas Pilot (id dan en): tabel batas workspace mendapat baris Valkey
+  terkelola (0), container worker (1), jadwal aktif (2), dan run jadwal
+  bersamaan (1); worker dan cron dihapus dari "Yang belum ada", diganti
+  Valkey terkelola dan custom domain. Dockerfile, Monorepo, dan Glosarium
+  (id dan en) tidak lagi menyebut worker dan cron belum ada.
+- Halaman Produk (id dan en): worker dan jadwal per proyek tercatat
+  tersedia sejak 30 November 2026.
+
+## [0.3.14] - 2026-11-30
+
+### Changed
+
+- Pemberitahuan Privasi `privasi-v3`, berlaku 7 Desember 2026 dan diumumkan
+  30 November 2026: bagian baru **Bucket terkelola**
+  (isi bucket sebagai data pengguna dan data pengguna aplikasinya, disimpan
+  di server Sakala, secret key yang hanya dibuka pemilik dan admin dan
+  dicatat, penghapusan seperti database), backup isi bucket sekitar 14 hari,
+  dan bucket saat proyek atau akun dihapus. `privasi-v2` berlaku 30 November
+  sampai 6 Desember 2026.
+- Astro 7.4.13 dan `@astrojs/sitemap` 3.7.6 (#100).
+>>>>>>> origin/main
 
 ## [0.3.13] - 2026-11-24
 
@@ -546,7 +747,14 @@ sampai workflow release (#1 sampai #21).
   Source (#19).
 - Dependency diperbarui ke versi terbaru (#13).
 
-[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.13...HEAD
+[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.20...HEAD
+[0.3.20]: https://github.com/gmedia/sakala-landing/compare/v0.3.19...v0.3.20
+[0.3.19]: https://github.com/gmedia/sakala-landing/compare/v0.3.18...v0.3.19
+[0.3.18]: https://github.com/gmedia/sakala-landing/compare/v0.3.17...v0.3.18
+[0.3.17]: https://github.com/gmedia/sakala-landing/compare/v0.3.16...v0.3.17
+[0.3.16]: https://github.com/gmedia/sakala-landing/compare/v0.3.15...v0.3.16
+[0.3.15]: https://github.com/gmedia/sakala-landing/compare/v0.3.14...v0.3.15
+[0.3.14]: https://github.com/gmedia/sakala-landing/compare/v0.3.13...v0.3.14
 [0.3.13]: https://github.com/gmedia/sakala-landing/compare/v0.3.12...v0.3.13
 [0.3.12]: https://github.com/gmedia/sakala-landing/compare/v0.3.11...v0.3.12
 [0.3.11]: https://github.com/gmedia/sakala-landing/compare/v0.3.10...v0.3.11

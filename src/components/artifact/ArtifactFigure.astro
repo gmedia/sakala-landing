@@ -1,7 +1,9 @@
 ---
 interface Props {
-  /** Keterangan yang terlihat, menjelaskan apa yang ditunjukkan artefak. */
-  caption: string;
+  /** Keterangan yang terlihat, menjelaskan apa yang ditunjukkan artefak.
+   *  Boleh kosong bila judul di sampingnya sudah menjelaskan; penanda
+   *  kematangan (`note`) tetap tampil. */
+  caption?: string;
   /** Penanda kematangan. Artefak yang menggambarkan alur yang belum berjalan
    *  wajib menyatakannya, bukan tampil seolah sudah tersedia. */
   note?: string;
@@ -48,15 +50,17 @@ const style = {
     barulah ia butuh padanan tekstual tersendiri. */}
 <figure class:list={["not-prose m-0", className]}>
   <slot />
-  <figcaption
-    class:list={[
-      "mt-4 text-sm leading-6",
-      style.caption,
-      centered && "mx-auto max-w-xl text-center",
-    ]}
-  >
-    {caption}
-  </figcaption>
+  {caption && (
+    <figcaption
+      class:list={[
+        "mt-4 text-sm leading-6",
+        style.caption,
+        centered && "mx-auto max-w-xl text-center",
+      ]}
+    >
+      {caption}
+    </figcaption>
+  )}
   {note && (
     <p
       class:list={[

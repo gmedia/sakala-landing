@@ -38,8 +38,9 @@ const styles = {
   target={external ? "_blank" : undefined}
   rel={external ? "noreferrer" : undefined}
   data-astro-prefetch={!external ? prefetch : undefined}
+  data-spot
   class:list={[
-    "inline-flex min-h-11 items-center justify-center rounded-xl border px-5 py-3 text-sm font-semibold",
+    "btn inline-flex min-h-11 items-center justify-center rounded-xl border px-5 py-3 text-sm font-semibold",
     styles[tone][variant],
     className,
   ]}
