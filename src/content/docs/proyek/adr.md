@@ -1561,11 +1561,13 @@ above in three small ways, recorded in the Agent contract:
 
 ## ADR-023 — Managed Valkey for Projects
 
-**Status:** Proposed (drafted 2026-11-24 for stage 1 of the roadmap; the
-maintainer's decisions of that day are recorded below; built and tested on
-staging, and off on `sakala.dev` until a privacy notice version that covers
-Valkey is in force; becomes Accepted when the first managed Valkey serves a
-project in production)
+**Status:** Accepted (14 December 2026). Turned on for `sakala.dev` on
+14 December 2026 (`SAKALA_VALKEY_ENABLED=true`) once `privasi-v4` took
+effect, with a 384 MB node pool on the runtime node (`10.213.0.0/16`),
+nightly encrypted backups + off-host pull, a verified production restore
+drill (`VALKEY_RESTORE_OK` under `runsc`), and the first limited pilot quota
+(1 store × 64 MB) granted to `GMEDIA - PT Media Sarana Data` (default quota 0).
+Drafted 2026-11-24.
 
 ### Context
 

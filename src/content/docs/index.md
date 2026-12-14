@@ -28,7 +28,7 @@ Panduan pakai:
 - [Penyimpanan file](/docs/penyimpanan-file), karena berkas di dalam container hilang begitu container berhenti;
 - [Bucket terkelola](/docs/bucket-terkelola), object storage S3 dari Sakala yang masih pilot terbatas;
 - [Worker dan jadwal](/docs/worker-dan-jadwal), untuk antrean dan perintah terjadwal;
-- [Valkey terkelola](/docs/valkey-terkelola), penyimpanan kompatibel Redis untuk antrean dan cache, pilot terbatas yang belum dibuka di `sakala.dev`;
+- [Valkey terkelola](/docs/valkey-terkelola), penyimpanan kompatibel Redis untuk antrean dan cache yang masih pilot terbatas;
 - [Custom domain](/docs/custom-domain), untuk memakai domain milikmu di samping alamat `sakala.app`;
 - [Rollback dan Restart](/docs/rollback-dan-restart), untuk kembali ke versi sebelumnya atau menyalakan ulang container tanpa build;
 - [Saat deploy gagal](/docs/deploy-gagal), untuk membaca kode kegagalan dan memperbaikinya.
