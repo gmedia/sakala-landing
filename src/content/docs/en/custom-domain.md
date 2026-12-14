@@ -11,7 +11,7 @@ lang: en
 
 A custom domain is an extra address for your project, such as `www.contoh.com`. The default address `<slug>.sakala.app` keeps working. You add the domain in the Console, create two records at your DNS provider, and Sakala checks them and issues an HTTPS certificate on its own.
 
-> **Available on `sakala.dev`.** Every workspace has a default quota of 1 custom domain. A Sakala admin can give a workspace a different quota through its limit profile, including 0. If the **Domain** section does not appear in the project settings, the Sakala installation you use has not turned this feature on.
+> **Available on `sakala.dev` since 14 December 2026.** Every workspace has a default quota of 1 custom domain. A Sakala admin can give a workspace a different quota through its limit profile, including 0. If the **Domain** section does not appear in the project settings, the Sakala installation you use has not turned this feature on.
 
 What you need: a registered domain in your name or your organisation's, and access to change its DNS records at the DNS provider. The DNS provider is where the domain's records are managed, usually the registrar you bought it from, or Cloudflare if its name servers point there.
 

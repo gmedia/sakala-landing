@@ -11,7 +11,7 @@ lang: en
 
 Hosted Sakala is in its pilot. Anyone can [sign up in the Console](https://app.sakala.dev/register) and use it at no cost, within the limits on this page. There is no uptime guarantee yet, so Sakala is not a fit for important applications.
 
-> **Status as of 23 November 2026, with workers and schedules added on 30 November 2026.** The numbers below are the defaults for a workspace without a custom limit profile. We announce limit changes in the [Changelog](/en/changelog) before they take effect.
+> **Status as of 23 November 2026, with workers and schedules added on 30 November 2026 and custom domains on 14 December 2026.** The numbers below are the defaults for a workspace without a custom limit profile. We announce limit changes in the [Changelog](/en/changelog) before they take effect.
 
 ## Limits per workspace
 

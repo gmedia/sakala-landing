@@ -10,7 +10,7 @@ order: 1.5
 
 Sakala hosted sedang dalam tahap pilot. Siapa pun bisa [mendaftar di Console](https://app.sakala.dev/register) dan memakainya tanpa biaya, dengan batas yang tertulis di halaman ini. Belum ada jaminan uptime, jadi Sakala belum cocok untuk aplikasi yang penting.
 
-> **Status per 23 November 2026, ditambah worker dan jadwal per 30 November 2026.** Angka di bawah adalah nilai default untuk workspace tanpa profil batas khusus. Perubahan batas kami umumkan di [Changelog](/changelog) sebelum berlaku.
+> **Status per 23 November 2026, ditambah worker dan jadwal per 30 November 2026, serta custom domain per 14 Desember 2026.** Angka di bawah adalah nilai default untuk workspace tanpa profil batas khusus. Perubahan batas kami umumkan di [Changelog](/changelog) sebelum berlaku.
 
 ## Batas per workspace
 

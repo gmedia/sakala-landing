@@ -10,7 +10,7 @@ order: 4.3
 
 Custom domain adalah alamat tambahan untuk proyekmu, misalnya `www.contoh.com`. Alamat bawaan `<slug>.sakala.app` tetap aktif. Kamu menambahkan domain di Console, memasang dua record di DNS provider, lalu Sakala memeriksanya dan menerbitkan sertifikat HTTPS sendiri.
 
-> **Tersedia di `sakala.dev`.** Kuota bawaan setiap workspace adalah 1 custom domain. Admin Sakala bisa memberi workspace tertentu kuota lain lewat profil batas, termasuk 0. Kalau bagian **Domain** tidak muncul di pengaturan proyek, instalasi Sakala yang kamu pakai belum menyalakan fitur ini.
+> **Tersedia di `sakala.dev` sejak 14 Desember 2026.** Kuota bawaan setiap workspace adalah 1 custom domain. Admin Sakala bisa memberi workspace tertentu kuota lain lewat profil batas, termasuk 0. Kalau bagian **Domain** tidak muncul di pengaturan proyek, instalasi Sakala yang kamu pakai belum menyalakan fitur ini.
 
 Yang kamu butuhkan: domain yang sudah terdaftar atas namamu atau organisasimu, dan akses untuk mengubah record DNS-nya di DNS provider. DNS provider adalah tempat record domain diatur, biasanya registrar tempat domain dibeli, atau Cloudflare kalau nameserver-nya dipindah ke sana.
 
