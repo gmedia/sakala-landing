@@ -21,6 +21,15 @@ versinya di file ini.
 
 ### Added
 
+- ADR-025 (Accepted): verifikasi email kampus untuk workspace pribadi.
+  Pengguna membuktikan alamat `.ac.id` dengan kode 6 digit yang diketik di
+  Console, lalu workspace pribadinya mendapat profil batas "Kampus
+  terverifikasi" (satu database 256 MB). Satu alamat hanya untuk satu
+  akun, profil yang dipasang admin selalu menang, dan workspace tim tidak
+  tersentuh. Verifikasi berlaku 12 bulan dengan masa tenggang 30 hari;
+  setelah itu database dikunci, tidak dihapus. Diaktifkan di production pada
+  14 Desember 2026 di bawah `privasi-v4` dengan batas awal 20 akun aktif.
+  Roadmap menautkannya.
 - ADR-024 (Accepted): custom domain untuk project. Kepemilikan dibuktikan
   dengan record TXT berisi token acak per klaim, dan domain diarahkan hanya
   dengan CNAME ke `edge.sakala.app` (apex lewat CNAME flattening, ALIAS, atau

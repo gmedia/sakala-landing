@@ -93,6 +93,10 @@ Detail di [Sakala Learn](/docs/proyek/feature-education).
 
 **Status per 24 November 2026:** belum dibangun. Dikerjakan setelah layanan
 aplikasi (lihat [urutan setelah pilot publik](#urutan-setelah-pilot-publik)).
+Verifikasi email kampus untuk workspace pribadi tersedia untuk akhiran
+`.ac.id` dengan profil "Kampus terverifikasi" sejak 14 Desember 2026
+([ADR-025](/docs/proyek/adr#adr-025--campus-email-verification-for-personal-workspaces),
+Accepted).
 
 ### Horizon C — Self-host satu node
 
