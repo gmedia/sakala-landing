@@ -13,7 +13,7 @@ diatur oleh pihak yang menjalankannya.
 ## Siapa yang memproses
 
 **[isi: pihak hukum yang menjadi pengendali data untuk Sakala hosted, misalnya
-PT Media Sarana Data sebagai penyedia infrastruktur, beserta alamat dan
+GMEDIA - PT Media Sarana Data sebagai penyedia infrastruktur, beserta alamat dan
 kontak.]** Sakala sendiri adalah project open-source; pihak di atas adalah
 yang menjalankan layanan hosted.
 

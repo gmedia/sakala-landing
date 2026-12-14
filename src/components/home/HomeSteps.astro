@@ -1,0 +1,133 @@
+---
+import ConsoleShot from "../artifact/ConsoleShot.astro";
+import Chapter from "../landing/Chapter.astro";
+import { localizePath, type Lang } from "../../i18n";
+import type { HomeCopy } from "../../i18n/home";
+import deployment from "../../assets/console/deployment.png";
+
+interface Props {
+  c: HomeCopy["steps"];
+  lang: Lang;
+}
+
+const { c, lang } = Astro.props;
+---
+
+<!-- Tiga langkah untuk pembaca yang belum pernah deploy. Frasa tebal membawa
+     arti; kalimat sesudahnya boleh dilewati. Buktinya tangkapan deployment
+     asli dengan tahapan dan log. Di HP tangkapan desktop ini terlalu kecil
+     untuk dibaca, jadi ia hanya tampil mulai lebar sm; hero sudah memberi
+     satu panel Console yang dipotong khusus HP. Anchor #perjalanan dipertahankan untuk
+     tautan lama ke bab Perjalanan. -->
+<Chapter id="cara-kerja" labelledby="steps-title">
+  <span id="perjalanan" aria-hidden="true"></span>
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-14">
+    <div>
+      <h2
+        id="steps-title"
+        class="text-balance font-display text-narrative-m font-bold tracking-[-0.025em] text-ink"
+      >
+        {c.title}
+      </h2>
+      <ol class="steps-rail m-0 mt-9 list-none space-y-7 p-0">
+        {c.items.map((step, index) => (
+          <li
+            class="step relative grid grid-cols-[2.25rem_1fr] gap-4"
+            style={`--step: ${index}`}
+          >
+            <span
+              class="step-badge relative z-10 grid size-9 place-items-center rounded-full border border-primary bg-primary font-mono text-sm font-semibold text-white"
+              aria-hidden="true"
+            >
+              {index + 1}
+            </span>
+            <p class="m-0 pt-1 leading-7 text-muted">
+              <strong class="font-semibold text-ink">{step.title}</strong>{" "}
+              {step.text}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <a
+        href={localizePath("/docs/deploy-pertama", lang)}
+        data-astro-prefetch="hover"
+        class="mt-8 inline-flex min-h-11 items-center font-semibold text-primary-dark underline decoration-primary-soft decoration-2 underline-offset-4 hover:decoration-primary"
+      >
+        {c.guide}
+      </a>
+    </div>
+
+    <ConsoleShot
+      src={deployment}
+      alt={c.shotAlt}
+      caption={c.shotCaption}
+      maxWidth={680}
+      class="hidden sm:block"
+    />
+  </div>
+</Chapter>
+
+<style is:inline>
+  /* `is:inline`: gaya ini ikut di dalam HTML, tidak digabung ke berkas CSS
+     halaman. Kalau digabung, berkas itu melewati batas inline Astro dan
+     menjadi satu permintaan pemblokir render tambahan (LCP HP mundur
+     sekitar 0,3 detik di jaringan lambat). Konsekuensinya gaya ini tidak
+     di-scope, jadi nama kelasnya dibuat khas komponen ini. */
+  /* Rel di antara nomor langkah: Green Line yang sama dengan garis tahap
+     deployment. Tanpa gerak ia sudah terisi dan nomornya sudah menyala. */
+  .step:not(:last-child)::before,
+  .step:not(:last-child)::after {
+    position: absolute;
+    top: 2.25rem;
+    bottom: -1.75rem;
+    left: calc(1.125rem - 1px);
+    width: 2px;
+    content: "";
+  }
+
+  .step:not(:last-child)::before {
+    background: var(--color-border-strong);
+  }
+
+  .step:not(:last-child)::after {
+    transform-origin: top;
+    background: var(--color-primary);
+  }
+
+  /* Saat digulir, langkah menyala berurutan dan relnya terisi di antaranya.
+     Kemajuannya terikat posisi gulir daftar (CSS scroll-driven animation);
+     browser tanpa dukungan dan pengunjung yang meminta pengurangan gerak
+     melihat keadaan akhirnya. */
+  @supports (animation-timeline: view()) {
+    [data-motion="on"] .steps-rail {
+      view-timeline: --steps block;
+    }
+
+    [data-motion="on"] .step-badge {
+      animation: step-badge-on linear both;
+      animation-timeline: --steps;
+      animation-range: cover calc(20% + var(--step) * 10%) cover
+        calc(25% + var(--step) * 10%);
+    }
+
+    [data-motion="on"] .step:not(:last-child)::after {
+      animation: step-rail-fill linear both;
+      animation-timeline: --steps;
+      animation-range: cover calc(24% + var(--step) * 10%) cover
+        calc(31% + var(--step) * 10%);
+    }
+  }
+
+  @keyframes step-badge-on {
+    from {
+      background-color: var(--color-surface);
+      color: var(--color-primary-dark);
+    }
+  }
+
+  @keyframes step-rail-fill {
+    from {
+      transform: scaleY(0);
+    }
+  }
+</style>

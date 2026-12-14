@@ -211,7 +211,7 @@ Keep `-e PORT=3000` when you try this image on your laptop. Without it, nginx st
 
 As of 6 November 2026 only the two examples above have been tried. Python, Go, PHP, and other stacks are fine as long as the image builds, the application listens on `0.0.0.0:$PORT`, and `/` answers under 500. There is no tested example for them here yet, so use the steps in "Try it on your laptop" to check for yourself.
 
-For now Sakala runs one web service per project. Workers and cron are not available.
+Each project has one web service. Background processes such as queue workers, and scheduled commands, run in the same project; see [Workers and Schedules](/en/docs/worker-dan-jadwal).
 
 ## Variables needed during the build
 

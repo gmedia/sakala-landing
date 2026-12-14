@@ -210,7 +210,7 @@ Jangan lupa `-e PORT=3000` saat mencoba image ini di laptop. Tanpa itu nginx ber
 
 Per 6 November 2026 hanya dua contoh di atas yang sudah kami coba. Python, Go, PHP, dan stack lain boleh dipakai selama image-nya bisa dibangun, aplikasinya mendengarkan di `0.0.0.0:$PORT`, dan `/` menjawab di bawah 500. Hanya saja, belum ada contoh teruji untuk stack itu di sini, jadi pakai langkah di bagian "Coba di laptop" untuk memastikannya sendiri.
 
-Saat ini Sakala menjalankan satu web service per project. Worker dan cron belum ada.
+Setiap project punya satu web service. Proses latar seperti queue worker dan perintah terjadwal berjalan di project yang sama, lihat [Worker dan Jadwal](/docs/worker-dan-jadwal).
 
 ## Variabel yang dibutuhkan saat build
 
