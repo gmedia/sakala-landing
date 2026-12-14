@@ -232,7 +232,8 @@ versinya di file ini.
   dan bucket saat proyek atau akun dihapus. `privasi-v2` berlaku 30 November
   sampai 6 Desember 2026.
 - Astro 7.4.13 dan `@astrojs/sitemap` 3.7.6 (#100).
->>>>>>> origin/main
+
+> > > > > > > origin/main
 
 ## [0.3.13] - 2026-11-24
 
