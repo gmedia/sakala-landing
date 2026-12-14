@@ -19,6 +19,19 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Added
+
+- ADR-024 (Accepted): custom domain untuk project. Kepemilikan dibuktikan
+  dengan record TXT berisi token acak per klaim, dan domain diarahkan hanya
+  dengan CNAME ke `edge.sakala.app` (apex lewat CNAME flattening, ALIAS, atau
+  ANAME), sesuai keputusan maintainer 25 November 2026. Domain baru aktif
+  setelah TXT, arah DNS, dan CAA cocok; diperiksa ulang setiap 6 jam dan
+  dinonaktifkan dengan email setelah 72 jam gagal, tidak pernah dihapus
+  otomatis. Sakala Edge menulis satu site per domain dan Caddy mengurus
+  sertifikat Let's Encrypt-nya, tanpa on-demand TLS. Diaktifkan di production
+  pada 14 Desember 2026 di bawah `privasi-v4` dengan kuota bawaan 1 domain
+  per workspace. Roadmap menautkannya.
+
 ## [0.3.20] - 2026-12-07
 
 ### Added
@@ -219,6 +232,8 @@ versinya di file ini.
   dan bucket saat proyek atau akun dihapus. `privasi-v2` berlaku 30 November
   sampai 6 Desember 2026.
 - Astro 7.4.13 dan `@astrojs/sitemap` 3.7.6 (#100).
+
+> > > > > > > origin/main
 
 ## [0.3.13] - 2026-11-24
 
