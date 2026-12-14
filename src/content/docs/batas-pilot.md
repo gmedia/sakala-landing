@@ -61,7 +61,7 @@ Aplikasimu dihentikan saat tidur dan dijalankan lagi saat bangun, jadi apa pun y
 - Penyimpanan tetap di dalam container. Berkas yang ditulis aplikasi, termasuk SQLite dan hasil upload, hilang setiap kali deploy baru selesai. Untuk data, pakai database, yaitu [database eksternal](/docs/database-eksternal) atau [database terkelola](/docs/database-terkelola) kalau workspace-mu sudah mendapat kuotanya.
 - Database terkelola untuk semua workspace. Database PostgreSQL baru dibuka sebagai pilot terbatas, lihat [Database Terkelola](/docs/database-terkelola).
 - Bucket terkelola untuk semua workspace. Bucket S3 untuk berkas baru dibuka sebagai pilot terbatas, lihat [Bucket Terkelola](/docs/bucket-terkelola). Sampai itu, simpan berkas di object storage di luar Sakala seperti di [Penyimpanan File](/docs/penyimpanan-file).
-- Valkey terkelola. Panduannya sudah ada di [Valkey Terkelola](/docs/valkey-terkelola), tetapi kuotanya belum dibuka di `sakala.dev`.
+- Valkey terkelola untuk semua workspace. Penyimpanan key-value kompatibel Redis baru dibuka sebagai pilot terbatas, lihat [Valkey Terkelola](/docs/valkey-terkelola).
 - Pembatasan lalu lintas keluar dari container. Pembatasan ini sedang ditambahkan. Aplikasi sudah berjalan di sandbox gVisor, tetapi selama pilot jangan menyimpan data sensitif di Sakala.
 
 ## Aturan yang mengikat

@@ -19,8 +19,15 @@ versinya di file ini.
 
 ## [Unreleased]
 
+## [0.3.21] - 2026-12-14
+
 ### Added
 
+- Entri changelog situs untuk rilis 14 Desember 2026 (id dan en): custom domain
+  (1 per workspace, resolver DNS lokal Unbound), verifikasi email kampus
+  `.ac.id` (batas awal 20 aktif, profil 1 database 256 MB), pilot terbatas
+  Valkey terkelola (`GMEDIA - PT Media Sarana Data`, 1 store 64 MB), serta API
+  `v0.15.0`, Console `v0.16.0`, dan Agent & Edge `v0.23.0`.
 - ADR-025 (Accepted): verifikasi email kampus untuk workspace pribadi.
   Pengguna membuktikan alamat `.ac.id` dengan kode 6 digit yang diketik di
   Console, lalu workspace pribadinya mendapat profil batas "Kampus
@@ -40,6 +47,13 @@ versinya di file ini.
   sertifikat Let's Encrypt-nya, tanpa on-demand TLS. Diaktifkan di production
   pada 14 Desember 2026 di bawah `privasi-v4` dengan kuota bawaan 1 domain
   per workspace. Roadmap menautkannya.
+
+### Changed
+
+- ADR-023 (Managed Valkey) ditandai Accepted (14 Desember 2026, pilot untuk
+  `GMEDIA - PT Media Sarana Data`, 1 store × 64 MB, pool node 384 MB, drill
+  restore `VALKEY_RESTORE_OK` di `runsc`) dan halaman docs Valkey diperbarui
+  menjadi pilot terbatas yang dibuka di `sakala.dev`.
 
 ## [0.3.20] - 2026-12-07
 

@@ -166,9 +166,10 @@ Accepted) tersedia di `sakala.dev` sejak 30 November 2026, dengan panduan di
 [Worker dan Jadwal](/docs/worker-dan-jadwal). Kuota bawaannya satu container
 worker, dua jadwal aktif dengan jarak paling dekat 15 menit, dan satu run
 bersamaan per workspace. Valkey terkelola
-([ADR-023](/docs/proyek/adr#adr-023--managed-valkey-for-projects), Proposed)
-dikerjakan berikutnya, sebagai bagian dari layanan aplikasi. Layanan lain
-belum.
+([ADR-023](/docs/proyek/adr#adr-023--managed-valkey-for-projects), Accepted)
+dibuka sebagai pilot terbatas di `sakala.dev` sejak 14 Desember 2026
+(lihat [Valkey Terkelola](/docs/valkey-terkelola)) dengan kuota bawaan 0.
+Layanan lain belum.
 
 ### Horizon H — Platformisasi
 

@@ -29,7 +29,7 @@ Usage guides:
 - [File storage](/en/docs/penyimpanan-file), because files inside a container are lost when it stops;
 - [Managed buckets](/en/docs/bucket-terkelola), S3 object storage from Sakala, still a limited pilot;
 - [Workers and schedules](/en/docs/worker-dan-jadwal), for queues and scheduled commands;
-- [Managed Valkey](/en/docs/valkey-terkelola), a Redis-compatible store for queues and cache, a limited pilot not open on `sakala.dev` yet;
+- [Managed Valkey](/en/docs/valkey-terkelola), a Redis-compatible store for queues and cache, still a limited pilot;
 - [Custom domains](/en/docs/custom-domain), to use a domain you own next to the `sakala.app` address;
 - [Rollback and Restart](/en/docs/rollback-dan-restart), to go back to an earlier version or start containers again without a build;
 - [When a deploy fails](/en/docs/deploy-gagal), to read failure codes and fix them.
