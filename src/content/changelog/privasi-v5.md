@@ -24,13 +24,13 @@ Yang berubah:
   Sakala.
 - Selama aplikasimu berjalan, Sakala membuka halaman utamanya (GET /) dari
   dalam server setiap menit dengan User-Agent sakala-uptime. Yang disimpan
-  hanya status terakhir, kode status HTTP atau alasan pemeriksaan gagal, dan
-  catatan gangguan, yang dihapus 30 hari setelah gangguan berakhir. Isi
-  jawaban aplikasi tidak pernah disimpan.
+  hanya hasil terakhirnya, seperti kode status HTTP atau alasan pemeriksaan
+  gagal, serta catatan gangguan, yang dihapus 30 hari setelah gangguan
+  berakhir. Isi jawaban aplikasi tidak pernah disimpan.
 - Kalau aplikasimu berhenti menjawab lalu menjawab lagi, pemilik workspace dan
-  orang yang memicu deployment-nya mendapat email, yang bisa dimatikan di
-  pengaturan notifikasi. Email itu tidak pernah memuat isi jawaban aplikasi
-  atau potongan log.
+  orang yang memicu deployment-nya, selama ia masih pemilik atau anggota
+  workspace, mendapat email, yang bisa dimatikan di pengaturan notifikasi.
+  Email itu tidak pernah memuat isi jawaban aplikasi atau potongan log.
 - Log tidak ikut dicadangkan, jadi log tidak kembali kalau Sakala dipulihkan
   dari backup.
 - Saat aplikasimu tidur, Sakala Edge memeriksa alamat IP permintaan yang

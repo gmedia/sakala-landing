@@ -24,13 +24,14 @@ What changes:
   viewers included, and by Sakala admins.
 - While your app runs, Sakala opens its home page (GET /) from inside the
   server every minute, with the User-Agent sakala-uptime. Only the latest
-  status, the HTTP status code or the reason a check failed, and a record of
-  each outage are kept; outage records are deleted 30 days after the outage
-  ends. What your app answers is never stored.
+  result, such as the HTTP status code or the reason a check failed, and a
+  record of each outage are kept; outage records are deleted 30 days after the
+  outage ends. What your app answers is never stored.
 - When your app stops answering and when it answers again, workspace owners
-  and the person who triggered its deployment get an email, which can be
-  turned off in the notification settings. That email never contains what your
-  app answered or any log lines.
+  and the person who triggered its deployment, while they are still an owner
+  or member of the workspace, get an email, which can be turned off in the
+  notification settings. That email never contains what your app answered or
+  any log lines.
 - Logs are not backed up, so logs do not come back when Sakala is restored
   from a backup.
 - While your app sleeps, Sakala Edge checks the IP address of a request that
