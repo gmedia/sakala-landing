@@ -19,6 +19,20 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Changed
+
+- Pemberitahuan Privasi `privasi-v5`, DRAF, tanggal belum diputuskan (usulan:
+  diumumkan 18 Desember 2026, berlaku 25 Desember 2026): log runtime disimpan 7
+  hari sejak setiap baris ditulis dengan batas 4 MB per proyek per hari, bisa
+  dicari dan dibaca semua anggota workspace termasuk pengamat; pemeriksaan
+  uptime `GET /` dengan User-Agent `sakala-uptime`, data yang disimpan (status
+  terakhir dan catatan gangguan 30 hari), dan email aplikasi tidak menjawab;
+  log tidak ikut dicadangkan; pemeriksaan DNS Sakala Edge untuk Googlebot dan
+  bingbot saat aplikasi tidur, dengan alamat yang tidak lolos dicatat sebagai
+  jaringan /24 atau /48. Juga memperbaiki siapa yang bisa melihat log dan nilai
+  variabel di workspace tim. `privasi-v4` berlaku 14 Desember sampai
+  [SEHARI SEBELUMNYA]. Entri changelog situs `privasi-v5` (id dan en).
+
 ## [0.3.21] - 2026-12-14
 
 ### Added
