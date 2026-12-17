@@ -1,15 +1,12 @@
 ---
-# PLACEHOLDER, not decided: the title uses [EFFECTIVE DATE] (proposed
-# December 25, 2026), and publishedAt is the announcement day (proposed
-# December 18, 2026).
-title: Privacy Notice version 5 takes effect on [EFFECTIVE DATE]
-description: A new version of the Privacy Notice covers runtime log search, uptime checks, and DNS checks of crawlers. It takes effect on [EFFECTIVE DATE].
+title: Privacy Notice version 5 takes effect on December 25, 2026
+description: A new version of the Privacy Notice covers runtime log search, uptime checks, and DNS checks of crawlers. It takes effect on December 25, 2026.
 publishedAt: 2026-12-18
 lang: en
 ---
 
 Version `privasi-v5` of the [Privacy Notice](/en/privasi) takes effect on
-[EFFECTIVE DATE]. Until then, `privasi-v4` still applies. The notice does not ask for your
+December 25, 2026. Until then, `privasi-v4` still applies. The notice does not ask for your
 consent, and you do not need to do anything. The notice is written in
 Indonesian, and the Indonesian text is the one that governs.
 
@@ -35,9 +32,10 @@ What changes:
 - Logs are not backed up, so logs do not come back when Sakala is restored
   from a backup.
 - While your app sleeps, Sakala Edge checks the IP address of a request that
-  claims to be Googlebot or bingbot through DNS before waking the app. For an
-  address that does not pass, the Edge log records only its network, never the
-  full address.
+  claims to be Googlebot or bingbot through DNS before waking the app. That
+  check goes through the public DNS resolvers Google Public DNS or Cloudflare
+  DNS. For an address that does not pass, the Edge log records only its
+  network, never the full address, and Edge logs are kept for at most 14 days.
 - Correction: values of variables that are not secret are visible to every
   workspace member, viewers included. Secret values can only be revealed by
   workspace owners and members, not viewers, and by Sakala admins.

@@ -1,14 +1,11 @@
 ---
-# PLACEHOLDER, belum diputuskan: judul memakai [TANGGAL BERLAKU] (usulan
-# 25 Desember 2026), dan publishedAt adalah hari pengumuman (usulan
-# 18 Desember 2026).
-title: Pemberitahuan Privasi versi 5 berlaku [TANGGAL BERLAKU]
-description: Versi baru Pemberitahuan Privasi menjelaskan pencarian log runtime, pemeriksaan uptime, dan pemeriksaan DNS untuk crawler. Mulai berlaku [TANGGAL BERLAKU].
+title: Pemberitahuan Privasi versi 5 berlaku 25 Desember 2026
+description: Versi baru Pemberitahuan Privasi menjelaskan pencarian log runtime, pemeriksaan uptime, dan pemeriksaan DNS untuk crawler. Mulai berlaku 25 Desember 2026.
 publishedAt: 2026-12-18
 lang: id
 ---
 
-[Pemberitahuan Privasi](/privasi) versi `privasi-v5` mulai berlaku [TANGGAL BERLAKU]. Sampai
+[Pemberitahuan Privasi](/privasi) versi `privasi-v5` mulai berlaku 25 Desember 2026. Sampai
 tanggal itu, yang berlaku masih `privasi-v4`. Pemberitahuan ini tidak meminta
 persetujuanmu, dan kamu tidak perlu melakukan apa pun.
 
@@ -35,8 +32,10 @@ Yang berubah:
   dari backup.
 - Saat aplikasimu tidur, Sakala Edge memeriksa alamat IP permintaan yang
   mengaku sebagai Googlebot atau bingbot lewat DNS sebelum membangunkan
-  aplikasinya. Untuk alamat yang tidak lolos, log Edge hanya mencatat
-  jaringannya, bukan alamat lengkapnya.
+  aplikasinya. Pemeriksaan itu lewat resolver DNS publik Google Public DNS
+  atau Cloudflare DNS. Untuk alamat yang tidak lolos, log Edge hanya mencatat
+  jaringannya, bukan alamat lengkapnya, dan log Edge disimpan paling lama 14
+  hari.
 - Perbaikan: nilai variabel yang bukan secret terlihat oleh semua anggota
   workspace, termasuk pengamat. Nilai secret hanya bisa dibuka pemilik dan
   anggota workspace, bukan pengamat, serta admin Sakala.

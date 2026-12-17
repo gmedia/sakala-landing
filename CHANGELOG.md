@@ -21,17 +21,19 @@ versinya di file ini.
 
 ### Changed
 
-- Pemberitahuan Privasi `privasi-v5`, DRAF, tanggal belum diputuskan (usulan:
-  diumumkan 18 Desember 2026, berlaku 25 Desember 2026): log runtime disimpan 7
-  hari sejak setiap baris ditulis dengan batas 4 MB per proyek per hari, bisa
-  dicari dan dibaca semua anggota workspace termasuk pengamat; pemeriksaan
-  uptime `GET /` dengan User-Agent `sakala-uptime`, data yang disimpan (status
-  terakhir dan catatan gangguan 30 hari), dan email aplikasi tidak menjawab;
-  log tidak ikut dicadangkan; pemeriksaan DNS Sakala Edge untuk Googlebot dan
-  bingbot saat aplikasi tidur, dengan alamat yang tidak lolos dicatat sebagai
-  jaringan /24 atau /48. Juga memperbaiki siapa yang bisa melihat log dan nilai
-  variabel di workspace tim. `privasi-v4` berlaku 14 Desember sampai
-  [SEHARI SEBELUMNYA]. Entri changelog situs `privasi-v5` (id dan en).
+- Pemberitahuan Privasi `privasi-v5`, diumumkan 18 Desember 2026 dan berlaku
+  25 Desember 2026: log runtime disimpan 7 hari sejak setiap baris ditulis
+  dengan batas 4 MB per proyek per hari, bisa dicari dan dibaca semua anggota
+  workspace termasuk pengamat; pemeriksaan uptime `GET /` dengan User-Agent
+  `sakala-uptime`, data yang disimpan (status terakhir dan catatan gangguan 30
+  hari), dan email aplikasi tidak menjawab; log tidak ikut dicadangkan;
+  pemeriksaan DNS Sakala Edge untuk Googlebot dan bingbot saat aplikasi tidur
+  lewat Google Public DNS atau Cloudflare DNS (keduanya ditambahkan ke "Pihak
+  lain"), dengan alamat yang tidak lolos dicatat sebagai jaringan /24 atau /48
+  dan log Edge disimpan paling lama 14 hari. Juga memperbaiki siapa yang bisa
+  melihat log dan nilai variabel di workspace tim, dan resolver yang dipakai
+  untuk memeriksa custom domain (Unbound milik Sakala). `privasi-v4` berlaku 14
+  sampai 24 Desember 2026. Entri changelog situs `privasi-v5` (id dan en).
 
 ## [0.3.21] - 2026-12-14
 
