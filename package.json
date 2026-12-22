@@ -17,10 +17,10 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.1.6",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.6",
-    "@lucide/astro": "^1.84.0",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@lucide/astro": "^1.92.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "motion": "^14.14.0",
@@ -29,8 +29,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.2",
-    "prettier": "^3.10.1",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
     "vite": "^8.3.8"
