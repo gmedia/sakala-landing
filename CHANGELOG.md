@@ -19,10 +19,12 @@ versinya di file ini.
 
 ## [Unreleased]
 
+## [0.3.22] - 2026-12-22
+
 ### Changed
 
-- Pemberitahuan Privasi `privasi-v5`, diumumkan 18 Desember 2026 dan berlaku
-  25 Desember 2026: log runtime disimpan 7 hari sejak setiap baris ditulis
+- Pemberitahuan Privasi `privasi-v5`, diumumkan 22 Desember 2026 dan berlaku
+  29 Desember 2026: log runtime disimpan 7 hari sejak setiap baris ditulis
   dengan batas 4 MB per proyek per hari, bisa dicari dan dibaca semua anggota
   workspace termasuk pengamat; pemeriksaan uptime `GET /` dengan User-Agent
   `sakala-uptime`, data yang disimpan (status terakhir dan catatan gangguan 30
@@ -787,7 +789,9 @@ sampai workflow release (#1 sampai #21).
   Source (#19).
 - Dependency diperbarui ke versi terbaru (#13).
 
-[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.20...HEAD
+[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.22...HEAD
+[0.3.22]: https://github.com/gmedia/sakala-landing/compare/v0.3.21...v0.3.22
+[0.3.21]: https://github.com/gmedia/sakala-landing/compare/v0.3.20...v0.3.21
 [0.3.20]: https://github.com/gmedia/sakala-landing/compare/v0.3.19...v0.3.20
 [0.3.19]: https://github.com/gmedia/sakala-landing/compare/v0.3.18...v0.3.19
 [0.3.18]: https://github.com/gmedia/sakala-landing/compare/v0.3.17...v0.3.18

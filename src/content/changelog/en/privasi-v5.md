@@ -1,12 +1,12 @@
 ---
-title: Privacy Notice version 5 takes effect on December 25, 2026
-description: A new version of the Privacy Notice covers runtime log search, uptime checks, and DNS checks of crawlers. It takes effect on December 25, 2026.
-publishedAt: 2026-12-18
+title: Privacy Notice version 5 takes effect on December 29, 2026
+description: A new version of the Privacy Notice covers runtime log search, uptime checks, and DNS checks of crawlers. It takes effect on December 29, 2026.
+publishedAt: 2026-12-22
 lang: en
 ---
 
 Version `privasi-v5` of the [Privacy Notice](/en/privasi) takes effect on
-December 25, 2026. Until then, `privasi-v4` still applies. The notice does not ask for your
+December 29, 2026. Until then, `privasi-v4` still applies. The notice does not ask for your
 consent, and you do not need to do anything. The notice is written in
 Indonesian, and the Indonesian text is the one that governs.
 
