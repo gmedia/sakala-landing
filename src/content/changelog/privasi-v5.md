@@ -1,11 +1,11 @@
 ---
-title: Pemberitahuan Privasi versi 5 berlaku 25 Desember 2026
-description: Versi baru Pemberitahuan Privasi menjelaskan pencarian log runtime, pemeriksaan uptime, dan pemeriksaan DNS untuk crawler. Mulai berlaku 25 Desember 2026.
-publishedAt: 2026-12-18
+title: Pemberitahuan Privasi versi 5 berlaku 29 Desember 2026
+description: Versi baru Pemberitahuan Privasi menjelaskan pencarian log runtime, pemeriksaan uptime, dan pemeriksaan DNS untuk crawler. Mulai berlaku 29 Desember 2026.
+publishedAt: 2026-12-22
 lang: id
 ---
 
-[Pemberitahuan Privasi](/privasi) versi `privasi-v5` mulai berlaku 25 Desember 2026. Sampai
+[Pemberitahuan Privasi](/privasi) versi `privasi-v5` mulai berlaku 29 Desember 2026. Sampai
 tanggal itu, yang berlaku masih `privasi-v4`. Pemberitahuan ini tidak meminta
 persetujuanmu, dan kamu tidak perlu melakukan apa pun.
 

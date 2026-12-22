@@ -19,12 +19,12 @@ versinya di file ini.
 
 ## [Unreleased]
 
-## [0.3.22] - 2026-12-18
+## [0.3.22] - 2026-12-22
 
 ### Changed
 
-- Pemberitahuan Privasi `privasi-v5`, diumumkan 18 Desember 2026 dan berlaku
-  25 Desember 2026: log runtime disimpan 7 hari sejak setiap baris ditulis
+- Pemberitahuan Privasi `privasi-v5`, diumumkan 22 Desember 2026 dan berlaku
+  29 Desember 2026: log runtime disimpan 7 hari sejak setiap baris ditulis
   dengan batas 4 MB per proyek per hari, bisa dicari dan dibaca semua anggota
   workspace termasuk pengamat; pemeriksaan uptime `GET /` dengan User-Agent
   `sakala-uptime`, data yang disimpan (status terakhir dan catatan gangguan 30
