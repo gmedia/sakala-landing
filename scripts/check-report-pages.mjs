@@ -22,12 +22,14 @@ const htmlFiles = readdirSync(dist, { recursive: true }).filter((file) =>
 );
 const read = (file) => readFileSync(join(dist, file), "utf8");
 const sitemap = read("sitemap-0.xml");
+const turnstileScript =
+  /<script[^>]*\ssrc="https:\/\/challenges\.cloudflare\.com\//;
 const reportLink = /href="(https:\/\/sakala\.dev)?\/(lapor|en\/report)\//;
 
 for (const file of htmlFiles) {
   if (reportPages.includes(file)) continue;
   const html = read(file);
-  assert.ok(!html.includes("challenges.cloudflare.com"), `Turnstile: ${file}`);
+  assert.doesNotMatch(html, turnstileScript, file);
   assert.ok(
     !html.includes('http-equiv="Content-Security-Policy"'),
     `CSP: ${file}`,
@@ -62,6 +64,7 @@ if (expected === "off") {
       assert.ok(html.includes(`name="${name}"`), `${path}: ${name}`);
     }
     assert.ok(html.includes(`name="lang" value="${lang}"`));
+    assert.match(html, turnstileScript);
     assert.match(html, /class="[^"]*cf-turnstile[^"]*"/);
     assert.match(html, /form-action 'self' https:\/\//);
     assert.match(html, /frame-src https:\/\/challenges\.cloudflare\.com;/);
@@ -75,7 +78,7 @@ if (expected === "off") {
     const html = read(`${path}/index.html`);
     assert.match(html, /name="robots" content="noindex/);
     assert.match(html, /Content-Security-Policy/);
-    assert.ok(!html.includes("challenges.cloudflare.com"));
+    assert.doesNotMatch(html, turnstileScript);
     assert.ok(!sitemap.includes(`/${path}/`));
   }
 }

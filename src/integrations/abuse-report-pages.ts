@@ -16,7 +16,7 @@ const siteKeyShape = /^[0-9]x[0-9A-Za-z_-]{20,}$/;
 /** Kebijakan untuk satu halaman jadi. Skrip inline diizinkan lewat hash-nya. */
 function contentSecurityPolicy(html: string, turnstile: boolean): string {
   const hashes = [
-    ...html.matchAll(/<script(?<attrs>[^>]*)>(?<code>.*?)<\/script>/gs),
+    ...html.matchAll(/<script(?<attrs>[^>]*)>(?<code>.*?)<\/script[^>]*>/gis),
   ]
     .filter(({ groups }) => groups?.code && !groups.attrs.includes("ld+json"))
     .map(({ groups }) => {
