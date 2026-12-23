@@ -1,7 +1,7 @@
 ---
 version: penggunaan-wajar-v2
-# PLACEHOLDER: tanggalnya belum diputuskan. Diumumkan bersama privasi-v7. Ganti
-# juga setiap [TANGGAL BERLAKU] di bawah dan di entri changelog.
+# PLACEHOLDER: tanggalnya belum diputuskan. Berlaku bersama syarat-v2 dan
+# privasi-v7. Ganti juga setiap [TANGGAL BERLAKU] di bawah dan di entri changelog.
 effectiveDate: 2099-01-01
 ---
 
@@ -65,7 +65,7 @@ Penghapusan data mengikuti [Pemberitahuan Privasi](/privasi). Kami bisa menyimpa
 
 Alasan penangguhan dikirim persis seperti yang ditulis admin, dan notifikasinya tetap terkirim walaupun kamu mematikan kategori notifikasi itu.
 
-Kalau penangguhan dibuka, kamu mendapat notifikasi di Console. Aplikasinya tidak jalan sendiri, jadi kamu perlu men-deploy ulang.
+Kalau penangguhan dibuka, kamu mendapat notifikasi di Console. Sakala menyalakan lagi aplikasimu kalau container-nya masih tersimpan dan batas container workspace-mu belum penuh. Kalau tidak bisa, notifikasinya memintamu men-deploy ulang.
 
 Belum ada fitur penangguhan untuk akun. Yang bisa kami tangguhkan sekaligus adalah semua proyek di workspace yang kamu miliki, termasuk workspace tim yang juga punya pemilik lain. Akunnya kami tutup secara manual.
 
@@ -79,11 +79,9 @@ Kalau menurutmu penangguhan proyekmu keliru, buka halaman proyek itu di Console 
 - Satu penangguhan hanya bisa punya satu banding yang sedang ditinjau. Kalau ditolak, kamu boleh mengajukan lagi.
 - Yang meninjau adalah maintainer. Kalau memungkinkan, bukan orang yang mengambil keputusan awal.
 - Jawabannya dikirim lewat notifikasi di Console dan email, dan keduanya tidak bisa dimatikan. Kalau penangguhannya langsung dibuka tanpa jawaban tertulis, kamu mendapat notifikasi di Console. Proyekmu tetap ditangguhkan selama banding ditinjau.
-- Kalau bandingmu diterima, penangguhannya dibuka dan kamu perlu men-deploy ulang.
+- Kalau bandingmu diterima, penangguhannya dibuka seperti dijelaskan di atas.
 
 Banding di Console hanya untuk penangguhan proyek. Kalau kamu tidak bisa membukanya, atau keberatanmu soal custom domain, bucket, Valkey, atau akun, kirim email ke [`abuse@sakala.dev`](mailto:abuse@sakala.dev) dari email akunmu. Sebutkan nama proyek dan alamatnya, lalu jelaskan alasanmu. Lewat email, kamu tidak perlu menyetujui versi baru kebijakan ini lebih dulu.
-
-Syarat Layanan versi `syarat-v1` masih menyebut bahwa banding hanya lewat email dan proyek ditangguhkan satu per satu. Untuk dua hal itu, yang berlaku adalah kebijakan ini.
 
 ## Cara melapor
 

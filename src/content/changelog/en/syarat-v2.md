@@ -1,0 +1,26 @@
+---
+title: Terms of Service version 2 take effect on [EFFECTIVE DATE]
+description: The new version covers appeals in the Console and suspending all projects in the workspaces you own at once. Nothing else changes.
+# PLACEHOLDER: replace with the announcement date.
+publishedAt: 2099-01-01
+lang: en
+---
+
+Version `syarat-v2` of the [Terms of Service](/en/syarat) takes effect on
+[EFFECTIVE DATE], together with version `penggunaan-wajar-v2` of the
+[Acceptable Use Policy](/en/penggunaan-wajar). Until then, `syarat-v1` still
+applies. From that date, the Console asks for your agreement to both at once.
+Until you agree, you cannot create projects or deploy, and auto-deploy is
+skipped. Apps that are already running are not stopped because of this. The
+terms are written in Indonesian, and the Indonesian text is the one that
+governs.
+
+What changes:
+
+- You can appeal a project suspension from the project's page in the Console.
+  Email still works.
+- We can suspend all projects in the workspaces you own at once, including team
+  workspaces that have other owners too. The terms used to say one by one.
+
+We are also sending this summary to the email of every verified account.
+Questions can go to [`info@sakala.dev`](mailto:info@sakala.dev).

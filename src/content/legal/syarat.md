@@ -1,11 +1,15 @@
 ---
-version: syarat-v1
-effectiveDate: 2026-11-07
+version: syarat-v2
+# PLACEHOLDER: tanggalnya belum diputuskan. Berlaku bersama penggunaan-wajar-v2
+# dan privasi-v7. Ganti juga setiap [TANGGAL BERLAKU] di bawah dan di entri changelog.
+effectiveDate: 2099-01-01
 ---
 
 Dengan menyetujui syarat ini saat mendaftar, atau saat pertama kali masuk lewat GitHub atau Google, kamu boleh memakai layanan Sakala di `sakala.dev`, `app.sakala.dev`, dan `*.sakala.app`. Sakala masih tahap pilot, gratis, dan belum siap menjadi tempat aplikasi yang penting. Syarat ini ditulis supaya kamu tahu persis apa yang bisa dan tidak bisa kamu harapkan.
 
 Pemrosesan data pribadimu dijelaskan terpisah di [Pemberitahuan Privasi](/privasi), yang bukan bagian dari persetujuan ini.
+
+Versi ini berlaku mulai [TANGGAL BERLAKU]. Sebelumnya, yang berlaku adalah [`syarat-v1`](#15-riwayat-versi).
 
 ## 1. Siapa pengelolanya
 
@@ -87,7 +91,7 @@ Kami bisa menghentikan atau menangguhkan proyek kalau melanggar syarat ini, memb
 
 Penangguhan memutus trafik ke aplikasi dan menghentikan container-nya, tetapi tidak menghapus data. Selama ditangguhkan, proyek tidak bisa di-deploy.
 
-Saat proyekmu ditangguhkan, kamu menerima alasannya lewat email dan notifikasi di Console. Belum ada fitur banding di Console, jadi banding dikirim lewat email ke [`abuse@sakala.dev`](mailto:abuse@sakala.dev).
+Saat proyekmu ditangguhkan, kamu menerima alasannya lewat email dan notifikasi di Console. Kalau menurutmu penangguhan itu keliru, ajukan banding dari halaman proyeknya di Console, atau lewat email ke [`abuse@sakala.dev`](mailto:abuse@sakala.dev). Aturannya ada di [Kebijakan Penggunaan Wajar](/penggunaan-wajar).
 
 Kalau penangguhan dibuka, aplikasinya tidak jalan sendiri. Kamu perlu men-deploy ulang.
 
@@ -95,7 +99,7 @@ Kalau penangguhan dibuka, aplikasinya tidak jalan sendiri. Kamu perlu men-deploy
 
 Kamu bisa menghapus proyek atau akunmu kapan saja dari Console, dan bisa mengunduh salinan datamu lebih dulu. Penghapusan akun tidak bisa dibatalkan. Apa yang dihapus dan apa yang tetap ada dijelaskan di [Pemberitahuan Privasi](/privasi).
 
-Kami bisa menutup akun yang berulang kali atau sengaja melanggar syarat ini. Belum ada fitur penangguhan untuk akun. Kami menangguhkan proyeknya satu per satu, dan menutup akunnya secara manual.
+Kami bisa menutup akun yang berulang kali atau sengaja melanggar syarat ini. Belum ada fitur penangguhan untuk akun. Yang bisa kami tangguhkan sekaligus adalah semua proyek di workspace yang kamu miliki, termasuk workspace tim yang juga punya pemilik lain. Akunnya kami tutup secara manual.
 
 Kalau layanan ini ditutup sebagai keputusan terencana, kami akan memberi tahu paling sedikit 90 hari sebelumnya, serta menyediakan ekspor konfigurasi proyek dan pengalihan alamat, sejauh hukum dan teknis memungkinkan. Insiden, perintah hukum, atau berhentinya dukungan sponsor bisa membuat pemberitahuan sepanjang itu tidak mungkin. Dalam keadaan itu, kami memberi tahu secepat keadaan memungkinkan.
 
@@ -128,3 +132,8 @@ Syarat ini tunduk pada hukum Republik Indonesia. Kalau ada masalah, kami minta k
 - Umum: [`info@sakala.dev`](mailto:info@sakala.dev)
 - Privasi dan data pribadi: [`privacy@sakala.dev`](mailto:privacy@sakala.dev)
 - Abuse dan banding penangguhan: [`abuse@sakala.dev`](mailto:abuse@sakala.dev)
+
+## 15. Riwayat versi
+
+- `syarat-v2`, berlaku mulai [TANGGAL BERLAKU]. Menyebut bahwa banding penangguhan proyek bisa diajukan lewat Console, tidak hanya lewat email (bagian 8), dan bahwa semua proyek di workspace yang kamu miliki bisa ditangguhkan sekaligus (bagian 9). Bagian lain tidak berubah. Sampai sehari sebelum tanggal itu, yang berlaku adalah `syarat-v1`.
+- `syarat-v1`, berlaku 7 November 2026 sampai [SEHARI SEBELUM TANGGAL BERLAKU]. [Teks terakhirnya](https://github.com/gmedia/sakala-landing/blob/5b20c46b1d590ccf292aff87492d696f363aa21b/src/content/legal/syarat.md) tetap bisa dibaca di repository situs ini.
