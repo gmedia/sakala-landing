@@ -25,8 +25,13 @@ What changes:
 - Sakala will record how much each project and workspace uses per day: how
   long containers, jobs, and builds run, memory limits, CPU use, and storage
   size. This is kept for 13 months to plan capacity, warn about quotas, and
-  prepare billing. When a project is deleted, its records remain as an ID
-  without a name until the workspace is deleted or the retention period ends.
+  prepare billing. Every workspace member can see it, and the usage of your
+  workspaces is part of the data copy you download. When a project is deleted,
+  its records remain as an ID without a name until the workspace is deleted or
+  the retention period ends.
+- Workspace owners and members can get a notice in the Console when a quota is
+  nearly or fully used, and owners also by email. Both can be turned off in
+  the notification settings.
 - Operational alerts go to a private Telegram group of the people who run
   Sakala. They name the servers and services that have a problem, and can name
   a custom domain whose certificate has a problem, but contain no account data
@@ -41,8 +46,9 @@ What changes:
   some of your own actions in the Console: a rollback, deploying a chosen
   commit, a restart, changes to worker processes and schedules, running or
   stopping a schedule by hand, and campus email verification. The notice used
-  to say this only about admin actions. The audit trail has no retention limit
-  yet.
+  to say this only about admin actions. Email and password changes are now
+  recorded too, without what they were changed to. The audit trail has no
+  retention limit yet.
 - Addition: the data table now lists project CPU, memory, and restart metrics,
   kept for 24 hours per minute and 30 days per hour. The list of notes the
   Console keeps in your browser is also more complete.

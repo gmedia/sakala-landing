@@ -24,9 +24,13 @@ Yang berubah:
 - Sakala akan mencatat pemakaian setiap proyek dan workspace per hari: lama
   container, job, dan build berjalan, batas memory, pemakaian CPU, dan ukuran
   penyimpanan. Data ini disimpan 13 bulan untuk merencanakan kapasitas,
-  memberi peringatan kuota, dan menyiapkan penagihan. Kalau proyek dihapus,
-  catatannya tersisa sebagai ID tanpa nama sampai workspace-nya dihapus atau
-  masa simpannya habis.
+  memberi peringatan kuota, dan menyiapkan penagihan. Semua anggota workspace
+  bisa melihatnya, dan pemakaian workspace-mu ikut di salinan data yang kamu
+  unduh. Kalau proyek dihapus, catatannya tersisa sebagai ID tanpa nama sampai
+  workspace-nya dihapus atau masa simpannya habis.
+- Pemilik dan anggota workspace bisa mendapat notifikasi di Console saat kuota
+  hampir atau sudah habis, dan pemiliknya juga lewat email. Keduanya bisa
+  dimatikan di pengaturan notifikasi.
 - Alert operasional dikirim ke grup Telegram privat pengelola Sakala. Isinya
   nama server dan layanan yang bermasalah, dan bisa memuat nama custom domain
   yang sertifikatnya bermasalah, tetapi tidak memuat data akun atau log
@@ -41,7 +45,8 @@ Yang berubah:
   tindakanmu di Console, yaitu rollback, deploy commit tertentu, restart,
   perubahan proses worker dan jadwal, menjalankan atau menghentikan jadwal
   secara manual, dan verifikasi email kampus. Sebelumnya tertulis hanya untuk
-  tindakan admin. Jejak audit belum punya batas waktu simpan.
+  tindakan admin. Perubahan email dan kata sandi kini juga dicatat, tanpa
+  isinya. Jejak audit belum punya batas waktu simpan.
 - Pelengkap: tabel data kini menyebut metrik CPU, memory, dan restart proyek,
   yang disimpan 24 jam untuk data per menit dan 30 hari untuk data per jam.
   Daftar catatan yang disimpan Console di browser juga dilengkapi.
