@@ -7,7 +7,9 @@ effectiveDate: 2099-01-01
 
 Sakala adalah layanan gratis untuk belajar dan membawa project kecil sampai punya URL publik. Jangan memakainya untuk merugikan orang lain atau menghabiskan kapasitas bersama. Kalau kamu melanggar, proyekmu bisa ditangguhkan. Kebijakan ini adalah bagian dari [Syarat Layanan](/syarat).
 
-Melihat sesuatu yang berbahaya di `*.sakala.app`? Laporkan lewat formulir di `sakala.dev/lapor` atau email ke [`abuse@sakala.dev`](mailto:abuse@sakala.dev).
+Versi ini berlaku mulai [TANGGAL BERLAKU]. Formulir laporan dan banding di Console juga baru tersedia mulai tanggal itu. Sebelumnya, yang berlaku adalah [`penggunaan-wajar-v1`](#riwayat-versi), dan laporan serta banding dikirim ke [`abuse@sakala.dev`](mailto:abuse@sakala.dev).
+
+Melihat sesuatu yang berbahaya di `*.sakala.app`? Kirim email ke [`abuse@sakala.dev`](mailto:abuse@sakala.dev), atau isi formulir di `sakala.dev/lapor`.
 
 ## Yang dilarang
 
@@ -34,7 +36,7 @@ Belajar keamanan juga boleh, selama targetnya aplikasimu sendiri atau sistem yan
 
 Sumbernya laporan dari pengguna, vendor keamanan, atau registrar, peringatan browser dan filter email tentang alamat `sakala.app`, dan sinyal penggunaan seperti kegagalan deployment berulang.
 
-Jumlah koneksi keluar dari setiap container punya batas. Koneksi yang melewatinya dicatat, dan bisa ditolak. Koneksi keluar yang tidak wajar atau pemakaian CPU tinggi yang berlangsung lama bisa membuat kami memeriksa proyekmu.
+Jumlah koneksi keluar dari setiap container punya batas. Saat versi ini mulai berlaku, koneksi yang melewatinya hanya dicatat. Nanti kami bisa mulai menolaknya. Koneksi keluar yang tidak wajar atau pemakaian CPU tinggi yang berlangsung lama bisa membuat kami memeriksa proyekmu.
 
 Saat versi ini mulai berlaku, setiap penangguhan diputuskan oleh maintainer. Nanti kami bisa menyalakan penangguhan otomatis untuk pemindaian atau serangan yang jelas. Kalau proyekmu ditangguhkan otomatis, kamu tetap mendapat alasannya dan bisa mengajukan banding.
 
@@ -76,10 +78,12 @@ Kalau menurutmu penangguhan proyekmu keliru, buka halaman proyek itu di Console 
 - Pemilik dan anggota workspace bisa mengajukan banding. Pengamat tidak bisa.
 - Satu penangguhan hanya bisa punya satu banding yang sedang ditinjau. Kalau ditolak, kamu boleh mengajukan lagi.
 - Yang meninjau adalah maintainer. Kalau memungkinkan, bukan orang yang mengambil keputusan awal.
-- Jawabannya dikirim lewat notifikasi di Console dan email, dan keduanya tidak bisa dimatikan. Proyekmu tetap ditangguhkan selama banding ditinjau.
+- Jawabannya dikirim lewat notifikasi di Console dan email, dan keduanya tidak bisa dimatikan. Kalau penangguhannya langsung dibuka tanpa jawaban tertulis, kamu mendapat notifikasi di Console. Proyekmu tetap ditangguhkan selama banding ditinjau.
 - Kalau bandingmu diterima, penangguhannya dibuka dan kamu perlu men-deploy ulang.
 
-Banding di Console hanya untuk penangguhan proyek. Kalau kamu tidak bisa membukanya, atau keberatanmu soal custom domain, bucket, Valkey, atau akun, kirim email ke [`abuse@sakala.dev`](mailto:abuse@sakala.dev) dari email akunmu. Sebutkan nama proyek dan alamatnya, lalu jelaskan alasanmu.
+Banding di Console hanya untuk penangguhan proyek. Kalau kamu tidak bisa membukanya, atau keberatanmu soal custom domain, bucket, Valkey, atau akun, kirim email ke [`abuse@sakala.dev`](mailto:abuse@sakala.dev) dari email akunmu. Sebutkan nama proyek dan alamatnya, lalu jelaskan alasanmu. Lewat email, kamu tidak perlu menyetujui versi baru kebijakan ini lebih dulu.
+
+Syarat Layanan versi `syarat-v1` masih menyebut bahwa banding hanya lewat email dan proyek ditangguhkan satu per satu. Untuk dua hal itu, yang berlaku adalah kebijakan ini.
 
 ## Cara melapor
 

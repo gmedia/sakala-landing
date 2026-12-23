@@ -8,7 +8,7 @@ lang: en
 
 Version `penggunaan-wajar-v2` of the
 [Acceptable Use Policy](/en/penggunaan-wajar) takes effect on [EFFECTIVE DATE].
-From that date, the Console asks for your agreement again. Until you agree, you
+Until then, `penggunaan-wajar-v1` still applies. From that date, the Console asks for your agreement again. Until you agree, you
 cannot create projects or deploy, and auto-deploy is skipped. Apps that are
 already running are not stopped because of this. The policy is written in
 Indonesian, and the Indonesian text is the one that governs.
@@ -19,9 +19,10 @@ What changes:
   people's traffic. A reverse proxy in front of your own app is still fine.
 - You may not scan ports or addresses from Sakala, even when the target is your
   own system. Do that from your own computer.
-- Outgoing connections over the limit are logged and can be refused. Automatic
-  suspension is off when this version takes effect, but it can be turned on
-  later for clear scanning or attacks.
+- Outgoing connections over the limit are logged. When this version takes
+  effect, we do not refuse them yet and do not suspend projects automatically.
+  Both can be turned on later, automatic suspension only for clear scanning or
+  attacks.
 - If your project is suspended, you can appeal from its page in the Console.
   Email still works.
 - For repeated or deliberate violations, we can suspend all projects in the

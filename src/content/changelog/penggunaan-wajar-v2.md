@@ -7,7 +7,7 @@ lang: id
 ---
 
 [Kebijakan Penggunaan Wajar](/penggunaan-wajar) versi `penggunaan-wajar-v2`
-mulai berlaku [TANGGAL BERLAKU]. Mulai tanggal itu, Console meminta
+mulai berlaku [TANGGAL BERLAKU]. Sampai tanggal itu, yang berlaku masih `penggunaan-wajar-v1`. Mulai tanggal itu, Console meminta
 persetujuanmu lagi. Selama kamu belum menyetujuinya, kamu tidak bisa membuat
 proyek atau men-deploy, dan auto-deploy dilewati. Aplikasi yang sudah berjalan
 tidak dihentikan karena itu.
@@ -19,9 +19,10 @@ Yang berubah:
   tetap boleh.
 - Kamu tidak boleh memindai port atau alamat dari Sakala, juga kalau targetnya
   sistem milikmu. Lakukan dari komputermu sendiri.
-- Koneksi keluar yang melewati batas dicatat dan bisa ditolak. Penangguhan
-  otomatis belum menyala saat versi ini mulai berlaku, tetapi nanti bisa
-  dinyalakan untuk pemindaian atau serangan yang jelas.
+- Koneksi keluar yang melewati batas dicatat. Saat versi ini mulai berlaku,
+  kami belum menolaknya dan belum menangguhkan proyek secara otomatis. Nanti
+  keduanya bisa dinyalakan, penangguhan otomatis hanya untuk pemindaian atau
+  serangan yang jelas.
 - Kalau proyekmu ditangguhkan, kamu bisa mengajukan banding dari halaman
   proyeknya di Console. Email tetap bisa dipakai.
 - Kalau pelanggarannya berulang atau disengaja, kami bisa menangguhkan
