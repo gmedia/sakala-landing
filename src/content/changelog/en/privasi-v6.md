@@ -21,7 +21,8 @@ What changes:
   app when you sign in. Its secret is stored encrypted and its recovery codes
   as hashes, until you turn it off, an admin resets it, or your account is
   deleted. Sakala admins can see whether it is on, and can reset it after
-  verifying who you are.
+  verifying who you are. Team owners can see whether each member uses it, and
+  can require it for the whole team.
 - Sakala will record how much each project and workspace uses per day: how
   long containers, jobs, and builds run, memory limits, CPU use, and storage
   size. This is kept for 13 months to plan capacity and prepare billing. Every

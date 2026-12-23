@@ -20,7 +20,8 @@ Yang berubah:
   autentikator saat masuk. Secret-nya disimpan terenkripsi dan kode
   cadangannya sebagai hash, sampai kamu mematikannya, admin meresetnya, atau
   akunmu dihapus. Admin Sakala bisa melihat apakah fitur ini menyala dan bisa
-  meresetnya setelah memastikan identitasmu.
+  meresetnya setelah memastikan identitasmu. Pemilik tim bisa melihat apakah
+  setiap anggotanya memakainya, dan bisa mewajibkannya untuk seluruh tim.
 - Sakala akan mencatat pemakaian setiap proyek dan workspace per hari: lama
   container, job, dan build berjalan, batas memory, pemakaian CPU, dan ukuran
   penyimpanan. Data ini disimpan 13 bulan untuk merencanakan kapasitas dan
