@@ -11,7 +11,7 @@ Version `syarat-v2` of the [Terms of Service](/en/syarat) takes effect on
 [Acceptable Use Policy](/en/penggunaan-wajar). Until then, `syarat-v1` still
 applies. From that date, the Console asks for your agreement to both at once.
 Until you agree, you cannot create projects or deploy, and auto-deploy is
-skipped. Apps that are already running are not stopped because of this. The
+skipped. In the Console, pages other than Settings open only after you agree. Apps that are already running are not stopped because of this. The
 terms are written in Indonesian, and the Indonesian text is the one that
 governs.
 

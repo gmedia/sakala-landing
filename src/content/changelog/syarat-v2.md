@@ -11,8 +11,7 @@ bersama [Kebijakan Penggunaan Wajar](/penggunaan-wajar) versi
 `penggunaan-wajar-v2`. Sampai tanggal itu, yang berlaku masih `syarat-v1`.
 Mulai tanggal itu, Console meminta persetujuanmu atas keduanya sekaligus.
 Selama kamu belum menyetujuinya, kamu tidak bisa membuat proyek atau
-men-deploy, dan auto-deploy dilewati. Aplikasi yang sudah berjalan tidak
-dihentikan karena itu.
+men-deploy, dan auto-deploy dilewati. Di Console, halaman selain Pengaturan baru terbuka setelah kamu menyetujuinya. Aplikasi yang sudah berjalan tidak dihentikan karena itu.
 
 Yang berubah:
 

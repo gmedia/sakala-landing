@@ -9,8 +9,7 @@ lang: en
 Version `penggunaan-wajar-v2` of the
 [Acceptable Use Policy](/en/penggunaan-wajar) takes effect on [EFFECTIVE DATE].
 Until then, `penggunaan-wajar-v1` still applies. From that date, the Console asks for your agreement again. Until you agree, you
-cannot create projects or deploy, and auto-deploy is skipped. Apps that are
-already running are not stopped because of this. The policy is written in
+cannot create projects or deploy, and auto-deploy is skipped. In the Console, pages other than Settings open only after you agree. Apps that are already running are not stopped because of this. The policy is written in
 Indonesian, and the Indonesian text is the one that governs.
 
 What changes:

@@ -9,8 +9,7 @@ lang: id
 [Kebijakan Penggunaan Wajar](/penggunaan-wajar) versi `penggunaan-wajar-v2`
 mulai berlaku [TANGGAL BERLAKU]. Sampai tanggal itu, yang berlaku masih `penggunaan-wajar-v1`. Mulai tanggal itu, Console meminta
 persetujuanmu lagi. Selama kamu belum menyetujuinya, kamu tidak bisa membuat
-proyek atau men-deploy, dan auto-deploy dilewati. Aplikasi yang sudah berjalan
-tidak dihentikan karena itu.
+proyek atau men-deploy, dan auto-deploy dilewati. Di Console, halaman selain Pengaturan baru terbuka setelah kamu menyetujuinya. Aplikasi yang sudah berjalan tidak dihentikan karena itu.
 
 Yang berubah:
 
