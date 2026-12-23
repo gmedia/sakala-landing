@@ -23,6 +23,8 @@ export const bilingualRoutes = [
   "/privasi",
   "/syarat",
   "/penggunaan-wajar",
+  "/lapor",
+  "/lapor/terima-kasih",
 ] as const;
 
 export function isBilingual(path: string): boolean {

@@ -530,6 +530,7 @@ export const en: Dictionary = {
     license: "Apache-2.0",
     sponsor: "Founding sponsor: GMEDIA",
     legalLabel: "Legal",
+    reportAbuse: "Report abuse",
   },
   legal: {
     eyebrow: "Legal document",

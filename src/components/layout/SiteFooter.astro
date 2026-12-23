@@ -2,6 +2,7 @@
 import BrandLockup from "../brand/BrandLockup.astro";
 import Container from "../ui/Container.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { reportFormEnabled, reportPaths } from "../../data/abuse-report";
 import { legalIds } from "../../data/legal";
 import { links } from "../../data/links";
 import { isBilingual } from "../../data/navigation";
@@ -32,10 +33,20 @@ const project = [
   { label: t.nav.github, href: links.githubOrganization, external: true },
 ];
 
-const legal = legalIds.map((id) => ({
-  label: t.legal.documents[id].title,
-  href: localizePath(`/${id}`, lang),
-}));
+const legal = [
+  ...legalIds.map((id) => ({
+    label: t.legal.documents[id].title,
+    href: localizePath(`/${id}`, lang),
+  })),
+  ...(reportFormEnabled
+    ? [
+        {
+          label: t.footer.reportAbuse,
+          href: localizePath(reportPaths.form, lang),
+        },
+      ]
+    : []),
+];
 ---
 
 <!-- Penutup yang tenang di permukaan Eerie Black. Ia menutup halaman tanpa

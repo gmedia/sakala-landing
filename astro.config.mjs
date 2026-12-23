@@ -3,6 +3,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
+import { abuseReportPages } from "./src/integrations/abuse-report-pages.ts";
 
 const fontDir = "./src/assets/fonts";
 
@@ -53,7 +54,11 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
+    abuseReportPages(),
     sitemap({
+      // Halaman jawaban formulir, tidak berguna tanpa nomor laporan.
+      filter: (page) =>
+        !/\/(lapor\/terima-kasih|report\/thank-you)\/$/.test(page),
       i18n: {
         defaultLocale: "id",
         locales: { id: "id-ID", en: "en-US" },
