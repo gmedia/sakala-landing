@@ -26,7 +26,7 @@ versinya di file ini.
   pemakaian harian" (disimpan 13 bulan, dengan pemberitahuan kuota workspace),
   dan "Pemantauan layanan" (log pembatasan jaringan paling lama 14 hari, alert
   Telegram, dan halaman status di GitHub). Telegram ditambahkan ke "Pihak
-  lain". Metrik proyek dan log pembatasan jaringan sudah berjalan sebelumnya
+  lain". Metrik proyek, log pembatasan jaringan, dan salinan log container di server aplikasi sudah berjalan sebelumnya
   tetapi baru ditulis di versi ini, dan kapan jejak audit mencatat alamat IP
   diperbaiki. `privasi-v5` berlaku 29 Desember 2026 sampai 4 Januari 2027.
   Entri changelog situs `privasi-v6` (id dan en).
