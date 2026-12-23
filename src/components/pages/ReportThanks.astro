@@ -1,0 +1,112 @@
+---
+import AbuseEmail from "../report/AbuseEmail.astro";
+import Container from "../ui/Container.astro";
+import PageHeader from "../ui/PageHeader.astro";
+import { reportPaths } from "../../data/abuse-report";
+import { localizePath, type Lang } from "../../i18n";
+import { useReportCopy } from "../../i18n/report";
+import LandingLayout from "../../layouts/LandingLayout.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = useReportCopy(lang);
+const { thanks } = copy;
+const formPath = localizePath(reportPaths.form, lang);
+
+const breadcrumbs = [
+  { label: copy.home, href: localizePath("/", lang) },
+  { label: copy.eyebrow, href: formPath },
+  { label: thanks.heading },
+];
+---
+
+<LandingLayout
+  lang={lang}
+  title={thanks.title}
+  description={thanks.description}
+  availableLocales={["id", "en"]}
+  noindex
+  {breadcrumbs}
+>
+  <PageHeader eyebrow={copy.eyebrow} title={thanks.heading} {breadcrumbs} />
+
+  <Container className="py-12 sm:py-16">
+    <div class="max-w-2xl space-y-10 leading-7">
+      <!-- Nomornya datang sebagai ?ref=…, jadi hanya skrip yang bisa
+           menampilkannya. Tanpa nomor, halaman tidak mengaku menerima apa pun. -->
+      <div class="border-l-4 border-primary pl-5" data-with-reference hidden>
+        <p class="text-lg font-semibold text-ink">{thanks.received}</p>
+        <p class="mt-4 text-sm text-muted">{thanks.referenceLabel}</p>
+        <p
+          class="font-mono text-2xl font-semibold break-all text-ink"
+          data-reference
+        ></p>
+        <p class="mt-4 text-muted">{thanks.keep}</p>
+      </div>
+      <div class="border-l-4 border-warning pl-5" data-without-reference hidden>
+        <p class="text-lg font-semibold text-ink">{thanks.noReference.title}</p>
+        <p class="mt-2 text-muted">
+          {thanks.noReference.text} <AbuseEmail />.
+        </p>
+      </div>
+      <noscript>
+        <p class="border-l-4 border-primary pl-5">{thanks.noScript}</p>
+      </noscript>
+
+      <p>
+        {thanks.victim}{" "}
+        <a
+          class="font-semibold text-primary-dark underline underline-offset-4"
+          href={`${formPath}#korban`}
+          set:text={thanks.victimLink}
+        />
+        .
+      </p>
+
+      <section>
+        <h2 class="font-display text-xl font-bold text-ink">
+          {thanks.nextTitle}
+        </h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-muted">
+          {thanks.next.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-bold text-ink">
+          {thanks.addTitle}
+        </h2>
+        <p class="mt-3 text-muted">
+          {thanks.add} <AbuseEmail />.
+        </p>
+      </section>
+    </div>
+  </Container>
+</LandingLayout>
+
+<script>
+  import { parseReference, takeDraft } from "../../lib/abuse-report";
+
+  const reference = parseReference(location.search);
+  const output = document.querySelector<HTMLElement>("[data-reference]");
+  const state = reference ? "with" : "without";
+  const block = document.querySelector<HTMLElement>(
+    `[data-${state}-reference]`,
+  );
+  if (output) output.textContent = reference;
+  if (block) block.hidden = false;
+
+  // Laporannya sudah diterima, jadi isian yang disimpan di tab dihapus.
+  if (reference) {
+    try {
+      takeDraft(sessionStorage);
+    } catch {
+      // Penyimpanan browser dimatikan.
+    }
+  }
+</script>

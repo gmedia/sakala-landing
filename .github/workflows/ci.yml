@@ -32,5 +32,20 @@ jobs:
       - name: Check Astro project
         run: npm run check
 
+      - name: Unit tests
+        run: npm test
+
       - name: Build static website
         run: npm run build
+
+      - name: Check that the abuse report pages are left out
+        run: npm run check:report-pages -- off
+
+      # Cloudflare's documented test key, which always passes.
+      - name: Build with the abuse report pages
+        run: npm run build
+        env:
+          PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+
+      - name: Check the abuse report pages
+        run: npm run check:report-pages -- on

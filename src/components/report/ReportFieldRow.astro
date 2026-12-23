@@ -1,0 +1,37 @@
+---
+import type { ReportField } from "../../lib/abuse-report";
+
+interface Props {
+  name: ReportField;
+  label: string;
+  hint: string;
+  error: string;
+  /** Tulisan penanda isian yang boleh kosong. */
+  optional?: string;
+}
+
+const { name, label, hint, error, optional } = Astro.props;
+---
+
+<!-- Label, petunjuk, dan pesan salah satu isian. Kontrolnya masuk lewat slot
+     dan menunjuk petunjuknya dengan `aria-describedby`. -->
+<div class="scroll-mt-24" data-field={name}>
+  <label class="font-semibold text-ink" for={name}>
+    {label}{" "}
+    {optional && <span class="font-normal text-muted">({optional})</span>}
+  </label>
+  <p class="mt-1 text-sm leading-6 text-muted" id={`${name}-hint`}>
+    {hint}
+  </p>
+  <div class="mt-2">
+    <slot />
+  </div>
+  <p
+    class="mt-2 text-sm font-semibold leading-6 text-error"
+    id={`${name}-error`}
+    data-field-error
+    hidden
+  >
+    {error}
+  </p>
+</div>

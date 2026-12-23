@@ -19,6 +19,16 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Added
+
+- Halaman laporan penyalahgunaan `/lapor` dan `/en/report` beserta halaman
+  terima kasihnya: formulir HTML ke Sakala API dengan Cloudflare Turnstile,
+  langkah pertama untuk korban, panduan singkat melapor, dan
+  `abuse@sakala.dev` sebagai jalan lain. Halamannya belum ikut dibangun selama
+  `PUBLIC_TURNSTILE_SITE_KEY` kosong; cara menyalakannya ada di
+  `ARCHITECTURE.md`.
+- `npm test` dan `npm run check:report-pages`, dijalankan di CI.
+
 ## [0.3.22] - 2026-12-22
 
 ### Changed

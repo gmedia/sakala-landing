@@ -8,6 +8,9 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
+# Site key Turnstile bersifat publik. Tanpa nilai, halaman laporan
+# penyalahgunaan tidak ikut dibangun (src/data/abuse-report.ts).
+ARG PUBLIC_TURNSTILE_SITE_KEY=""
 RUN npm run build
 
 FROM caddy:2.11-alpine AS runtime
