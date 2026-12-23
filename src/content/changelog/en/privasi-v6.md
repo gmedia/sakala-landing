@@ -24,11 +24,11 @@ What changes:
   verifying who you are.
 - Sakala will record how much each project and workspace uses per day: how
   long containers, jobs, and builds run, memory limits, CPU use, and storage
-  size. This is kept for 13 months to plan capacity, warn about quotas, and
-  prepare billing. Every workspace member can see it, and the usage of your
-  workspaces is part of the data copy you download. When a project is deleted,
-  its records remain as an ID without a name until the workspace is deleted or
-  the retention period ends.
+  size. This is kept for 13 months to plan capacity and prepare billing. Every
+  workspace member can see it, and the usage of your workspaces is part of the
+  data copy you download. When a project is deleted, its records remain as an
+  ID without a name until the workspace is deleted or the retention period
+  ends.
 - Workspace owners and members can get a notice in the Console when a quota is
   nearly or fully used, and owners also by email. Both can be turned off in
   the notification settings.

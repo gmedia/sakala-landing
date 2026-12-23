@@ -23,11 +23,11 @@ Yang berubah:
   meresetnya setelah memastikan identitasmu.
 - Sakala akan mencatat pemakaian setiap proyek dan workspace per hari: lama
   container, job, dan build berjalan, batas memory, pemakaian CPU, dan ukuran
-  penyimpanan. Data ini disimpan 13 bulan untuk merencanakan kapasitas,
-  memberi peringatan kuota, dan menyiapkan penagihan. Semua anggota workspace
-  bisa melihatnya, dan pemakaian workspace-mu ikut di salinan data yang kamu
-  unduh. Kalau proyek dihapus, catatannya tersisa sebagai ID tanpa nama sampai
-  workspace-nya dihapus atau masa simpannya habis.
+  penyimpanan. Data ini disimpan 13 bulan untuk merencanakan kapasitas dan
+  menyiapkan penagihan. Semua anggota workspace bisa melihatnya, dan pemakaian
+  workspace-mu ikut di salinan data yang kamu unduh. Kalau proyek dihapus,
+  catatannya tersisa sebagai ID tanpa nama sampai workspace-nya dihapus atau
+  masa simpannya habis.
 - Pemilik dan anggota workspace bisa mendapat notifikasi di Console saat kuota
   hampir atau sudah habis, dan pemiliknya juga lewat email. Keduanya bisa
   dimatikan di pengaturan notifikasi.
