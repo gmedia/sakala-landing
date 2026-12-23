@@ -11,6 +11,8 @@ COPY . .
 # Site key Turnstile bersifat publik. Tanpa nilai, halaman laporan
 # penyalahgunaan tidak ikut dibangun (src/data/abuse-report.ts).
 ARG PUBLIC_TURNSTILE_SITE_KEY=""
+# Origin API tujuan formulirnya, untuk lingkungan uji. Kosong: production.
+ARG PUBLIC_API_URL=""
 RUN npm run build
 
 FROM caddy:2.11-alpine AS runtime

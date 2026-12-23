@@ -92,7 +92,7 @@ export const reportEn: ReportCopy = {
       "This check uses Cloudflare Turnstile, so Cloudflare processes your IP address and technical data about your browser.",
     checkPolicy: "Turnstile privacy policy",
     checkMissing:
-      "The bot check could not load, so this form cannot be sent yet. An ad blocker or your network may be stopping it. Reload the page, or email your report to",
+      "The bot check could not load, so this form cannot be sent yet. An ad blocker or your network may be stopping it. You can reload the page, but copy your entries first, because they will be lost. Or email your report to",
     checkPending:
       "The bot check is not finished. Wait until the box shows success, then send again. If it never finishes, email your report to",
     noScript: {
@@ -124,7 +124,8 @@ export const reportEn: ReportCopy = {
       text: "Try again in a few minutes. If it is urgent, email your report to",
     },
   },
-  restored: "Your entries are back in the form. Check them before sending.",
+  restored:
+    "Your entries are back in the form. Do not reload this page, because they would be lost.",
   notRestored:
     "Sorry, your entries could not be restored, so you need to write them again.",
 

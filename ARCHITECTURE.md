@@ -47,7 +47,7 @@ Untuk mematikannya, kosongkan variabel itu lalu rilis lagi, sebelum fitur di API
 
 **Turnstile dan CSP.** Skrip Cloudflare hanya dimuat di dua halaman formulir. Empat halaman laporan membawa Content Security Policy sendiri lewat `<meta>`, ditambahkan setelah build dengan hash skrip inline-nya; halaman lain tidak berubah. `form-action` memuat origin API dan `'self'`, karena browser juga memeriksa tujuan redirect. Server pengembangan tidak memasang CSP.
 
-**Isian pelapor.** Alamat halaman hanya membawa kode salah dan nama isian. Isiannya disimpan di `sessionStorage` tab itu sejak tombol kirim ditekan, lalu dihapus saat halaman jawabannya terbuka. Kalau tidak bisa dikembalikan, halamannya mengatakan itu. Tanpa JavaScript, Turnstile tidak bisa lolos, jadi formulirnya diganti petunjuk melapor lewat email.
+**Isian pelapor.** Alamat halaman hanya membawa kode salah dan nama isian. Isiannya disimpan di `sessionStorage` tab itu sejak tombol kirim ditekan, lalu dihapus saat halaman formulir atau halaman terima kasih terbuka lagi. Kalau API tidak pernah mengembalikan pelapor, isian itu tetap ada sampai salah satu halaman itu dibuka atau tabnya ditutup. Kalau tidak bisa dikembalikan, halamannya mengatakan itu. Tanpa JavaScript, Turnstile tidak bisa lolos, jadi formulirnya diganti petunjuk melapor lewat email.
 
 ## SEO dan Domain
 

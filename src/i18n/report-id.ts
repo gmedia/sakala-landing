@@ -91,7 +91,7 @@ export const reportId: ReportCopy = {
       "Pemeriksaan ini memakai Cloudflare Turnstile, jadi Cloudflare memproses alamat IP dan data teknis browsermu.",
     checkPolicy: "Kebijakan privasi Turnstile",
     checkMissing:
-      "Pemeriksaan bot tidak bisa dimuat, jadi formulir ini belum bisa dikirim. Pemblokir iklan atau jaringanmu mungkin menahannya. Muat ulang halaman, atau kirim laporanmu lewat email ke",
+      "Pemeriksaan bot tidak bisa dimuat, jadi formulir ini belum bisa dikirim. Pemblokir iklan atau jaringanmu mungkin menahannya. Kamu bisa memuat ulang halaman, tetapi salin dulu isianmu karena akan hilang. Atau kirim laporanmu lewat email ke",
     checkPending:
       "Pemeriksaan bot belum selesai. Tunggu sampai kotaknya bertanda berhasil, lalu kirim lagi. Kalau tidak kunjung selesai, kirim laporanmu lewat email ke",
     noScript: {
@@ -124,7 +124,7 @@ export const reportId: ReportCopy = {
     },
   },
   restored:
-    "Isianmu tadi sudah ada lagi di formulir. Periksa sebelum mengirim.",
+    "Isianmu tadi sudah ada lagi di formulir. Jangan memuat ulang halaman ini, karena isiannya akan hilang.",
   notRestored:
     "Maaf, isianmu tadi tidak bisa dikembalikan, jadi kamu perlu menulisnya lagi.",
 

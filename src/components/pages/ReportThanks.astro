@@ -101,12 +101,19 @@ const breadcrumbs = [
   if (output) output.textContent = reference;
   if (block) block.hidden = false;
 
-  // Laporannya sudah diterima, jadi isian yang disimpan di tab dihapus.
+  // Pemilih bahasa membawa nomornya ke halaman bahasa lain.
   if (reference) {
-    try {
-      takeDraft(sessionStorage);
-    } catch {
-      // Penyimpanan browser dimatikan.
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(
+      "a[hreflang]",
+    )) {
+      link.search = new URLSearchParams({ ref: reference }).toString();
     }
+  }
+
+  // API sudah menjawab, jadi isian yang disimpan di tab dihapus.
+  try {
+    takeDraft(sessionStorage);
+  } catch {
+    // Penyimpanan browser dimatikan.
   }
 </script>
