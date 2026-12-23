@@ -42,6 +42,12 @@ Yang berubah:
   yang diblokir atau melewati batas jumlah koneksi, termasuk alamat IP dan
   port tujuannya, tetapi tidak isi koneksinya. Log ini disimpan paling lama 14
   hari.
+- Pelengkap: server yang menjalankan aplikasimu menyimpan salinan mentah log
+  setiap container. Baris yang lebih tua dari 7 hari dibersihkan sekali
+  sehari, tetapi aplikasi yang terus berjalan dan jarang menulis log bisa
+  menyimpan baris yang lebih tua di sana. Salinan itu hanya bisa dijangkau
+  pengelola server, dan terhapus saat aplikasi di-deploy ulang atau proyeknya
+  dihapus.
 - Perbaikan: jejak audit juga mencatat alamat IP dan user agent untuk beberapa
   tindakanmu di Console, yaitu rollback, deploy commit tertentu, restart,
   perubahan proses worker dan jadwal, menjalankan atau menghentikan jadwal

@@ -43,6 +43,11 @@ What changes:
   containers that are blocked or go over the connection limits, including the
   destination IP address and port, but never what the connection carries.
   These logs are kept for at most 14 days.
+- Addition: the server that runs your app keeps a raw copy of each container's
+  log. Lines older than 7 days are cleaned up once a day, but an app that
+  keeps running and rarely logs can have older lines there. Only the people
+  who run the servers can reach that copy, and it is deleted when the app is
+  redeployed or the project is deleted.
 - Correction: the audit trail also records your IP address and user agent for
   some of your own actions in the Console: a rollback, deploying a chosen
   commit, a restart, changes to worker processes and schedules, running or
