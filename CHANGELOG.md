@@ -19,6 +19,21 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Changed
+
+- Kebijakan Penggunaan Wajar `penggunaan-wajar-v2`, [TANGGAL BERLAKU]: larangan
+  proxy, VPN, relay Tor, dan tunnel publik untuk lalu lintas orang lain; larangan
+  memindai dari Sakala yang lebih jelas; batas koneksi keluar dan kemungkinan
+  penangguhan otomatis; formulir laporan; dan banding lewat Console. Semua
+  pengguna perlu menyetujuinya lagi. Entri changelog situs
+  `penggunaan-wajar-v2` (id dan en).
+- Syarat Layanan `syarat-v2`, [TANGGAL BERLAKU], bersama kebijakan di atas:
+  banding lewat Console (bagian 8) dan penangguhan semua proyek di workspace
+  milik satu akun sekaligus (bagian 9). Penjelasan yang
+  sudah tidak sesuai diperbaiki dan dilengkapi di pembuka dan bagian 3, 4, 5, 8,
+  9, dan 12. Riwayat versi ditambahkan. Entri
+  changelog situs `syarat-v2` (id dan en).
+
 ## [0.3.22] - 2026-12-22
 
 ### Changed
