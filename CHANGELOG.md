@@ -19,6 +19,15 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Changed
+
+- Kebijakan Penggunaan Wajar `penggunaan-wajar-v2`, [TANGGAL BERLAKU]: larangan
+  proxy, VPN, relay Tor, dan tunnel publik untuk lalu lintas orang lain; larangan
+  memindai dari Sakala yang lebih jelas; batas koneksi keluar dan kemungkinan
+  penangguhan otomatis; formulir laporan; dan banding lewat Console. Semua
+  pengguna perlu menyetujuinya lagi. Entri changelog situs
+  `penggunaan-wajar-v2` (id dan en).
+
 ## [0.3.22] - 2026-12-22
 
 ### Changed
