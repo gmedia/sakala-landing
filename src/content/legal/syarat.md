@@ -5,7 +5,7 @@ version: syarat-v2
 effectiveDate: 2099-01-01
 ---
 
-Dengan menyetujui syarat ini saat mendaftar, atau saat pertama kali masuk lewat GitHub atau Google, kamu boleh memakai layanan Sakala di `sakala.dev`, `app.sakala.dev`, dan `*.sakala.app`. Sakala masih tahap pilot, gratis, dan belum siap menjadi tempat aplikasi yang penting. Syarat ini ditulis supaya kamu tahu persis apa yang bisa dan tidak bisa kamu harapkan.
+Dengan menyetujui syarat ini saat mendaftar, atau saat pertama kali masuk lewat GitHub atau Google, kamu boleh memakai layanan Sakala di `sakala.dev`, `app.sakala.dev`, `api.sakala.dev`, dan `*.sakala.app` (termasuk alamat bucket, `s3.sakala.app`), serta lewat custom domain yang kamu pasang. Sakala masih tahap pilot, gratis, dan belum siap menjadi tempat aplikasi yang penting. Syarat ini ditulis supaya kamu tahu persis apa yang bisa dan tidak bisa kamu harapkan.
 
 Pemrosesan data pribadimu dijelaskan terpisah di [Pemberitahuan Privasi](/privasi), yang bukan bagian dari persetujuan ini.
 
@@ -27,7 +27,7 @@ Kamu bertanggung jawab atas keamanan akunmu dan atas semua yang terjadi lewat ak
 
 ## 3. Apa yang kamu dapat
 
-Sakala mengambil source code dari repository GitHub-mu, membangunnya, menjalankannya sebagai satu web service, dan memberinya alamat `<slug>.sakala.app`.
+Sakala mengambil source code dari repository GitHub-mu, membangunnya, menjalankannya sebagai aplikasi web atau menyajikannya sebagai situs statis, dan memberinya alamat `<slug>.sakala.app`.
 
 Batas pilot saat ini, untuk workspace pribadi tanpa profil batas khusus:
 
@@ -44,33 +44,34 @@ Batas pilot saat ini, untuk workspace pribadi tanpa profil batas khusus:
 | Waktu build                      | 10 menit                                                       |
 | Waktu start sampai sehat         | 2 menit                                                        |
 | Waktu total satu perintah        | 15 menit                                                       |
-| Log yang tersimpan               | 7 hari setelah deployment selesai, maksimal 10 MB per perintah |
+| Log build yang tersimpan         | 7 hari setelah deployment selesai, maksimal 10 MB per perintah |
+| Log runtime yang tersimpan       | 7 hari sejak ditulis, maksimal 4 MB per proyek per hari        |
 
 Workspace tim, dan workspace yang diberi profil batas oleh admin, bisa punya batas yang berbeda. Rincian semua batas ada di [Batas Pilot](/docs/batas-pilot). Perubahan batas kami umumkan sebelum berlaku.
 
-Proyek yang tidak dikunjungi selama 30 menit ditidurkan, lalu dinyalakan lagi saat alamatnya dibuka atau saat kamu membangunkannya dari Console. Selama tidur, aplikasimu tidak berjalan.
+Proyek yang tidak dikunjungi selama 30 menit ditidurkan, lalu dinyalakan lagi saat alamatnya dibuka atau saat kamu membangunkannya dari Console. Selama tidur, aplikasi dan worker-nya tidak berjalan, sedangkan jadwal tetap jalan. Proyek belum bisa dibangunkan selama batas container workspace-mu penuh. Situs statis yang disajikan langsung sebagai file tidak ditidurkan. Profil batas bisa mengatur waktu tidur yang lain.
 
-Container tidak punya penyimpanan tetap. Berkas yang ditulis di dalam container, termasuk SQLite dan hasil upload, hilang setiap kali deploy baru selesai.
+Container tidak punya penyimpanan tetap. Berkas yang ditulis di dalam container, termasuk SQLite dan hasil upload, hilang setiap kali container berhenti: saat proyek tidur, di-restart, atau crash, dan setiap kali ada deploy baru. Cara menyimpannya dengan aman ada di [Penyimpanan File](/docs/penyimpanan-file).
 
 Kamu juga bisa memasang custom domain, menjalankan worker, dan membuat jadwal, dalam batas kuota workspace-mu. Database PostgreSQL, bucket, dan Valkey terkelola masih pilot terbatas: kuota bawaannya 0, jadi hanya bisa dipakai workspace yang mendapat kuota lewat profil batas. Kuota setiap fitur ada di [Batas Pilot](/docs/batas-pilot).
 
 ## 4. Tahap pilot: tidak ada jaminan
 
-Layanan ini disediakan apa adanya. Kami tidak menjanjikan uptime, SLA, pemulihan data, atau kecepatan penanganan gangguan. Basis data Sakala dan avatar yang diunggah dicadangkan setiap hari untuk memulihkan layanan, tetapi itu bukan jaminan datamu bisa dipulihkan, dan berkas di dalam container tidak ikut dicadangkan.
+Layanan ini disediakan apa adanya. Kami tidak menjanjikan uptime, SLA, pemulihan data, atau kecepatan penanganan gangguan. Basis data Sakala, avatar yang diunggah, database terkelola, bucket terkelola, dan Valkey terkelola mode persisten dicadangkan setiap hari untuk memulihkan layanan, tetapi itu bukan jaminan datamu bisa dipulihkan. Berkas di dalam container, log, dan Valkey mode cache tidak ikut dicadangkan.
 
 Hal berikut bisa terjadi, kadang tanpa pemberitahuan: layanan berhenti, proyek perlu di-deploy ulang, log terhapus lebih cepat dari biasanya, atau data hilang karena kerusakan node.
 
-Isolasi antarpengguna belum selesai. Aplikasi pengguna di production sudah berjalan di sandbox gVisor, dan lalu lintas keluar dari container-nya dibatasi: aplikasi bisa menjangkau internet publik, tetapi tidak jaringan privat server atau port SMTP 25, kecuali layanan terkelola yang kamu pasang. Jumlah koneksi keluarnya juga punya batas, seperti dijelaskan di [Kebijakan Penggunaan Wajar](/penggunaan-wajar). Tetapi build belum punya jalur isolasi tersendiri. Jadi jangan menjalankan aplikasi yang menyimpan data sensitif atau yang kegagalannya bisa merugikan orang lain.
+Isolasi antarpengguna belum selesai. Aplikasi pengguna di production sudah berjalan di sandbox gVisor, dan lalu lintas keluar dari container-nya dibatasi: aplikasi bisa menjangkau internet publik, tetapi tidak jaringan privat, port SMTP 25, atau port lain di server Sakala selain 80 dan 443, kecuali untuk layanan terkelola yang kamu pasang. Jumlah koneksi keluarnya juga punya batas, seperti dijelaskan di [Kebijakan Penggunaan Wajar](/penggunaan-wajar). Tetapi build belum punya jalur isolasi tersendiri. Jadi jangan menjalankan aplikasi yang menyimpan data sensitif atau yang kegagalannya bisa merugikan orang lain.
 
 Sejak 18 November 2026, aplikasi pengguna berjalan di domain terpisah, `*.sakala.app`, menggantikan `*.run.sakala.dev`. Kalau alamat ini berubah lagi, kami akan mengumumkannya lebih dulu.
 
 ## 5. Kode dan datamu tetap milikmu
 
-Kami tidak mengambil hak milik atas kode dan datamu. Kamu memberi kami izin terbatas untuk mengambil source code, membangun image, menjalankan container, menyimpan konfigurasi dan log, serta menampilkannya kepadamu. Izin ini hanya untuk menjalankan layanan, dan berakhir saat data proyeknya terhapus.
+Kami tidak mengambil hak milik atas kode dan datamu. Kamu memberi kami izin terbatas untuk mengambil source code, membangun image, menjalankan container, menyimpan konfigurasi dan log, serta menampilkannya kepadamu dan anggota lain di workspace-mu. Izin ini hanya untuk menjalankan layanan, dan berakhir saat data itu terhapus, termasuk dari backup, yang menyimpan salinannya sekitar 14 hari lagi.
 
 Kamu menjamin bahwa kamu berhak memakai kode dan konten yang kamu deploy.
 
-Admin Sakala secara teknis bisa membaca log dan nilai secret proyekmu, dan bisa memakainya untuk menangani insiden atau abuse.
+Admin Sakala secara teknis bisa membaca log dan nilai secret proyekmu, serta password database, secret key bucket, dan password Valkey terkelola, dan bisa memakainya untuk menangani insiden atau abuse.
 
 ## 6. Tanggung jawabmu atas aplikasimu
 
@@ -99,7 +100,7 @@ Kalau penangguhan dibuka, Sakala menyalakan lagi aplikasimu kalau bisa. Kalau ti
 
 ## 9. Berhenti memakai Sakala
 
-Kamu bisa menghapus proyek atau akunmu kapan saja dari Console, dan bisa mengunduh salinan datamu lebih dulu. Penghapusan akun tidak bisa dibatalkan. Apa yang dihapus dan apa yang tetap ada dijelaskan di [Pemberitahuan Privasi](/privasi).
+Kamu bisa menghapus proyek atau akunmu kapan saja dari Console, dan bisa mengunduh salinan datamu lebih dulu. Penghapusan akun tidak bisa dibatalkan. Akunmu belum bisa dihapus selama kamu satu-satunya pemilik tim yang masih punya isi, atau selama database, bucket, atau Valkey di workspace pribadimu masih dalam proses dibuat. Akun admin Sakala harus dicabut dulu peran adminnya. Apa yang dihapus dan apa yang tetap ada dijelaskan di [Pemberitahuan Privasi](/privasi).
 
 Kami bisa menutup akun yang berulang kali atau sengaja melanggar syarat ini. Belum ada fitur penangguhan untuk akun. Yang bisa kami tangguhkan sekaligus adalah semua proyek di workspace yang kamu miliki, termasuk workspace tim yang juga punya pemilik lain. Akunnya kami tutup secara manual.
 
@@ -123,7 +124,9 @@ Kalau suatu saat GMEDIA menawarkan kapasitas berbayar di atas kuota gratis, itu 
 
 Setiap perubahan mendapat versi baru. Perubahan yang berarti kami umumkan lebih dulu di situs ini dan lewat email akun sebelum berlaku.
 
-Sampai kamu menyetujui versi baru syarat ini atau Kebijakan Penggunaan Wajar, kamu tidak bisa membuat proyek, menganalisis ulang repository, atau men-deploy, dan auto-deploy dilewati. Kamu tetap bisa membaca datamu, membatalkan deployment, menghapus proyek, mengunduh salinan data, dan menghapus akun. Kalau kamu tidak setuju, kamu bisa berhenti memakai layanan.
+Sampai kamu menyetujui versi baru syarat ini atau Kebijakan Penggunaan Wajar, kamu tidak bisa membuat proyek, database, bucket, atau Valkey, menganalisis ulang repository, men-deploy, rollback, me-restart, atau menjalankan jadwal secara manual, dan auto-deploy dilewati. Aplikasi yang sudah berjalan tidak dihentikan karena itu.
+
+Di Console, yang terbuka sebelum kamu menyetujuinya hanya Pengaturan. Di sana kamu bisa mengunduh salinan data dan menghapus akun. Kalau kamu tidak setuju, kamu bisa berhenti memakai layanan.
 
 ## 13. Hukum yang berlaku
 
@@ -137,5 +140,5 @@ Syarat ini tunduk pada hukum Republik Indonesia. Kalau ada masalah, kami minta k
 
 ## 15. Riwayat versi
 
-- `syarat-v2`, berlaku mulai [TANGGAL BERLAKU]. Menyebut bahwa banding penangguhan proyek bisa diajukan lewat Console, tidak hanya lewat email (bagian 8), dan bahwa semua proyek di workspace yang kamu miliki bisa ditangguhkan sekaligus (bagian 9). Memperbaiki tiga hal yang sudah tidak sesuai: aplikasi bisa dinyalakan lagi setelah penangguhan dibuka (bagian 8), custom domain, worker, jadwal, dan layanan terkelola sudah ada (bagian 3), dan lalu lintas keluar dari container sudah dibatasi (bagian 4). Sampai sehari sebelum tanggal itu, yang berlaku adalah `syarat-v1`.
+- `syarat-v2`, berlaku mulai [TANGGAL BERLAKU]. Menyebut bahwa banding penangguhan proyek bisa diajukan lewat Console, tidak hanya lewat email (bagian 8), dan bahwa semua proyek di workspace yang kamu miliki bisa ditangguhkan sekaligus (bagian 9). Memperbaiki penjelasan yang sudah tidak sesuai: aplikasi bisa dinyalakan lagi setelah penangguhan dibuka (bagian 8); custom domain, worker, jadwal, dan layanan terkelola sudah ada, dan berkas di dalam container juga hilang saat proyek tidur, di-restart, atau crash (bagian 3); lalu lintas keluar dari container sudah dibatasi (bagian 4); dan yang terbuka di Console sebelum kamu menyetujui versi baru hanya Pengaturan (bagian 12). Melengkapi penjelasan tentang alamat layanan (pembuka), log dan tidur (bagian 3), backup (bagian 4), siapa yang bisa melihat datamu (bagian 5), dan syarat menghapus akun (bagian 9). Sampai sehari sebelum tanggal itu, yang berlaku adalah `syarat-v1`.
 - `syarat-v1`, berlaku 7 November 2026 sampai [SEHARI SEBELUM TANGGAL BERLAKU]. [Teks terakhirnya](https://github.com/gmedia/sakala-landing/blob/5b20c46b1d590ccf292aff87492d696f363aa21b/src/content/legal/syarat.md) tetap bisa dibaca di repository situs ini.
