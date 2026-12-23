@@ -19,6 +19,18 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Changed
+
+- Pemberitahuan Privasi `privasi-v6`, diumumkan 29 Desember 2026 dan berlaku 5
+  Januari 2027: bagian baru "Token API", "Verifikasi dua langkah", "Metrik dan
+  pemakaian harian" (disimpan 13 bulan), dan "Pemantauan layanan" (log
+  pembatasan jaringan paling lama 14 hari, alert Telegram, dan halaman status
+  di GitHub). Telegram ditambahkan ke "Pihak lain". Metrik proyek dan log
+  pembatasan jaringan sudah berjalan sebelumnya tetapi baru ditulis di versi
+  ini, dan kapan jejak audit mencatat alamat IP diperbaiki. `privasi-v5`
+  berlaku 29 Desember 2026 sampai 4 Januari 2027. Entri changelog situs
+  `privasi-v6` (id dan en).
+
 ## [0.3.22] - 2026-12-22
 
 ### Changed
