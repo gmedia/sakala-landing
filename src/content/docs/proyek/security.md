@@ -40,8 +40,7 @@ runtime directly.
 
 User code is untrusted code. Current measures:
 
-- rootless Docker on runtime nodes today. The decided target is rootful Docker
-  with `runsc`, ready as a feature but not yet enabled in production, because
+- rootful Docker with the gVisor runtime (`runsc`) on runtime nodes, because
   per-workload limits do not apply under `runsc` on rootless Docker
   ([ADR-014](/docs/proyek/adr));
 - per-container memory, CPU, and PID limits, with node hard ceilings the agent
@@ -107,18 +106,18 @@ the platform removes when it finds them are:
 
 ### Controls
 
-| Control                                        | Status                                                            |
-| ---------------------------------------------- | ----------------------------------------------------------------- |
-| Account verification (email or GitHub)         | in place                                                          |
-| Per-user project and deployment quotas         | in place                                                          |
-| Rate limits on login, registration, OAuth, API | in place                                                          |
-| Admin stop and suspend with reason and audit   | in place                                                          |
-| Reserved slugs (`api`, `app`, `admin`, …)      | in place                                                          |
-| Usage signals (for example repeated failures)  | in place                                                          |
-| Idle sleep and build rate limit                | required before public registration ([ADR-015](/docs/proyek/adr)) |
-| Egress policy for user containers              | in place since 19 November 2026                                   |
-| Separate registrable domain for user content   | proposed ([ADR-016](/docs/proyek/adr))                            |
-| Published abuse contact and takedown process   | published ([acceptable use policy](/penggunaan-wajar))            |
+| Control                                        | Status                                                        |
+| ---------------------------------------------- | ------------------------------------------------------------- |
+| Account verification (email or GitHub)         | in place                                                      |
+| Per-user project and deployment quotas         | in place                                                      |
+| Rate limits on login, registration, OAuth, API | in place                                                      |
+| Admin stop and suspend with reason and audit   | in place                                                      |
+| Reserved slugs (`api`, `app`, `admin`, …)      | in place                                                      |
+| Usage signals (for example repeated failures)  | in place                                                      |
+| Idle sleep and build rate limit                | in place ([ADR-015](/docs/proyek/adr))                        |
+| Egress policy for user containers              | in place since 19 November 2026                               |
+| Separate registrable domain for user content   | in place since 18 November 2026 ([ADR-016](/docs/proyek/adr)) |
+| Published abuse contact and takedown process   | published ([acceptable use policy](/penggunaan-wajar))        |
 
 The takedown process, with target times, is owned by
 [Platform Operations](/docs/proyek/platform-operations).

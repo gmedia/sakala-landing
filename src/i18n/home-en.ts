@@ -254,7 +254,7 @@ export const homeEn: HomeCopy = {
       },
       {
         q: "What about my data?",
-        a: "Files your app writes inside its container are gone each time a new deployment finishes, so keep data in a database. During the pilot, don't store sensitive data on Sakala. Your account data is covered by the Privacy Notice.",
+        a: "Files your app writes inside its container are lost every time the container stops, for example when the project sleeps or restarts, and on every new deploy, so keep data in a database. During the pilot, don't store sensitive data on Sakala. Your account data is covered by the Privacy Notice.",
         link: { label: "Privacy Notice", href: "/privasi" },
       },
       {
