@@ -1,6 +1,6 @@
 ---
 title: Terms of Service version 2 take effect on [EFFECTIVE DATE]
-description: The new version covers appeals in the Console and suspending all projects in the workspaces you own at once. Nothing else changes.
+description: The new version covers appeals in the Console and suspending all projects in the workspaces you own at once, and corrects three outdated facts.
 # PLACEHOLDER: replace with the announcement date.
 publishedAt: 2099-01-01
 lang: en
@@ -21,6 +21,14 @@ What changes:
   Email still works.
 - We can suspend all projects in the workspaces you own at once, including team
   workspaces that have other owners too. The terms used to say one by one.
+- When a suspension is lifted, Sakala starts your app again if it can. The
+  terms used to say that you always had to redeploy.
+- Updated facts: custom domains, workers, and schedules are available within
+  your workspace's quota. Managed databases, buckets, and Valkey are still a
+  limited pilot for workspaces that were given a quota.
+- Updated facts: outgoing traffic from containers is now restricted. Apps can
+  reach the public internet, but not the servers' private networks or SMTP
+  port 25, except for the managed services you attach.
 
 We are also sending this summary to the email of every verified account.
 Questions can go to [`info@sakala.dev`](mailto:info@sakala.dev).

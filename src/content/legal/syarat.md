@@ -50,7 +50,9 @@ Workspace tim, dan workspace yang diberi profil batas oleh admin, bisa punya bat
 
 Proyek yang tidak dikunjungi selama 30 menit ditidurkan, lalu dinyalakan lagi saat alamatnya dibuka atau saat kamu membangunkannya dari Console. Selama tidur, aplikasimu tidak berjalan.
 
-Container tidak punya penyimpanan tetap. Berkas yang ditulis di dalam container, termasuk SQLite dan hasil upload, hilang setiap kali deploy baru selesai. Sakala juga belum menyediakan basis data, custom domain, worker, atau cron.
+Container tidak punya penyimpanan tetap. Berkas yang ditulis di dalam container, termasuk SQLite dan hasil upload, hilang setiap kali deploy baru selesai.
+
+Kamu juga bisa memasang custom domain, menjalankan worker, dan membuat jadwal, dalam batas kuota workspace-mu. Database PostgreSQL, bucket, dan Valkey terkelola masih pilot terbatas: kuota bawaannya 0, jadi hanya bisa dipakai workspace yang mendapat kuota lewat profil batas. Kuota setiap fitur ada di [Batas Pilot](/docs/batas-pilot).
 
 ## 4. Tahap pilot: tidak ada jaminan
 
@@ -58,7 +60,7 @@ Layanan ini disediakan apa adanya. Kami tidak menjanjikan uptime, SLA, pemulihan
 
 Hal berikut bisa terjadi, kadang tanpa pemberitahuan: layanan berhenti, proyek perlu di-deploy ulang, log terhapus lebih cepat dari biasanya, atau data hilang karena kerusakan node.
 
-Isolasi antarpengguna belum selesai. Aplikasi pengguna di production sudah berjalan di sandbox gVisor, tetapi container pengguna belum dibatasi lalu lintas keluarnya. Jadi jangan menjalankan aplikasi yang menyimpan data sensitif atau yang kegagalannya bisa merugikan orang lain.
+Isolasi antarpengguna belum selesai. Aplikasi pengguna di production sudah berjalan di sandbox gVisor, dan lalu lintas keluar dari container-nya dibatasi: aplikasi bisa menjangkau internet publik, tetapi tidak jaringan privat server atau port SMTP 25, kecuali layanan terkelola yang kamu pasang. Jumlah koneksi keluarnya juga punya batas, seperti dijelaskan di [Kebijakan Penggunaan Wajar](/penggunaan-wajar). Tetapi build belum punya jalur isolasi tersendiri. Jadi jangan menjalankan aplikasi yang menyimpan data sensitif atau yang kegagalannya bisa merugikan orang lain.
 
 Sejak 18 November 2026, aplikasi pengguna berjalan di domain terpisah, `*.sakala.app`, menggantikan `*.run.sakala.dev`. Kalau alamat ini berubah lagi, kami akan mengumumkannya lebih dulu.
 
@@ -93,7 +95,7 @@ Penangguhan memutus trafik ke aplikasi dan menghentikan container-nya, tetapi ti
 
 Saat proyekmu ditangguhkan, kamu menerima alasannya lewat email dan notifikasi di Console. Kalau menurutmu penangguhan itu keliru, ajukan banding dari halaman proyeknya di Console, atau lewat email ke [`abuse@sakala.dev`](mailto:abuse@sakala.dev). Aturannya ada di [Kebijakan Penggunaan Wajar](/penggunaan-wajar).
 
-Kalau penangguhan dibuka, aplikasinya tidak jalan sendiri. Kamu perlu men-deploy ulang.
+Kalau penangguhan dibuka, Sakala menyalakan lagi aplikasimu kalau bisa. Kalau tidak, kamu perlu men-deploy ulang. Rinciannya ada di [Kebijakan Penggunaan Wajar](/penggunaan-wajar).
 
 ## 9. Berhenti memakai Sakala
 
@@ -135,5 +137,5 @@ Syarat ini tunduk pada hukum Republik Indonesia. Kalau ada masalah, kami minta k
 
 ## 15. Riwayat versi
 
-- `syarat-v2`, berlaku mulai [TANGGAL BERLAKU]. Menyebut bahwa banding penangguhan proyek bisa diajukan lewat Console, tidak hanya lewat email (bagian 8), dan bahwa semua proyek di workspace yang kamu miliki bisa ditangguhkan sekaligus (bagian 9). Bagian lain tidak berubah. Sampai sehari sebelum tanggal itu, yang berlaku adalah `syarat-v1`.
+- `syarat-v2`, berlaku mulai [TANGGAL BERLAKU]. Menyebut bahwa banding penangguhan proyek bisa diajukan lewat Console, tidak hanya lewat email (bagian 8), dan bahwa semua proyek di workspace yang kamu miliki bisa ditangguhkan sekaligus (bagian 9). Memperbaiki tiga hal yang sudah tidak sesuai: aplikasi bisa dinyalakan lagi setelah penangguhan dibuka (bagian 8), custom domain, worker, jadwal, dan layanan terkelola sudah ada (bagian 3), dan lalu lintas keluar dari container sudah dibatasi (bagian 4). Sampai sehari sebelum tanggal itu, yang berlaku adalah `syarat-v1`.
 - `syarat-v1`, berlaku 7 November 2026 sampai [SEHARI SEBELUM TANGGAL BERLAKU]. [Teks terakhirnya](https://github.com/gmedia/sakala-landing/blob/5b20c46b1d590ccf292aff87492d696f363aa21b/src/content/legal/syarat.md) tetap bisa dibaca di repository situs ini.

@@ -29,7 +29,9 @@ versinya di file ini.
   `penggunaan-wajar-v2` (id dan en).
 - Syarat Layanan `syarat-v2`, [TANGGAL BERLAKU], bersama kebijakan di atas:
   banding lewat Console (bagian 8) dan penangguhan semua proyek di workspace
-  milik satu akun sekaligus (bagian 9). Riwayat versi ditambahkan. Entri
+  milik satu akun sekaligus (bagian 9). Tiga fakta lama diperbaiki: aplikasi
+  setelah penangguhan dibuka (bagian 8), fitur yang sudah ada (bagian 3), dan
+  pembatasan lalu lintas keluar (bagian 4). Riwayat versi ditambahkan. Entri
   changelog situs `syarat-v2` (id dan en).
 
 ## [0.3.22] - 2026-12-22
