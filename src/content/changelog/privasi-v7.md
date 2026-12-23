@@ -42,7 +42,8 @@ Yang berubah:
   proyek, tetapi tidak memuat isi laporan atau identitas pelapor.
 - Laporan tentang proyekmu tidak ikut di salinan datamu, karena bisa
   mengungkap pelapornya. Laporan, temuan, dan catatan banding tetap ada
-  setelah proyek atau akunmu dihapus, sampai masa simpannya habis.
+  setelah proyek atau akunmu dihapus, sampai masa simpannya habis. Jawaban
+  atas banding yang diterima juga tetap ada di jejak audit.
 
 Kami juga mengirim ringkasan ini ke email setiap akun yang sudah terverifikasi.
 Pertanyaan bisa dikirim ke [`privacy@sakala.dev`](mailto:privacy@sakala.dev).

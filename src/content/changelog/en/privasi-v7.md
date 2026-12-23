@@ -45,6 +45,7 @@ What changes:
 - Reports about your project are not part of your data copy, because they
   could reveal who sent them. Reports, findings, and appeal records remain
   after your project or account is deleted, until their retention period ends.
+  The answer to an accepted appeal also stays in the audit trail.
 
 We are also sending this summary to the email of every verified account.
 Questions can go to [`privacy@sakala.dev`](mailto:privacy@sakala.dev).
