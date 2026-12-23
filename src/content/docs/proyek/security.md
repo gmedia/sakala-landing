@@ -55,9 +55,13 @@ Containers are not a sufficient boundary for hostile code.
 hosts that carry no control-plane service or database, running under gVisor.
 It is a precondition for opening public registration (MVP gate).
 
-Not yet in place, and required before public registration: an egress policy
-for user containers (at minimum, no access to the app node, the cloud
-metadata endpoint, or SMTP), and a separate isolation path for builds.
+User containers also have an egress policy, in place since 19 November 2026.
+They can reach the public internet, but not private networks, cloud metadata
+endpoints, or SMTP port 25, and the platform's own public addresses only on
+ports 80 and 443. The managed services a project attaches are the exception.
+Limits on the rate and number of outgoing connections only log for now.
+
+Not yet in place: a separate isolation path for builds.
 
 ## 3. Agent authentication
 
@@ -112,7 +116,7 @@ the platform removes when it finds them are:
 | Reserved slugs (`api`, `app`, `admin`, …)      | in place                                                          |
 | Usage signals (for example repeated failures)  | in place                                                          |
 | Idle sleep and build rate limit                | required before public registration ([ADR-015](/docs/proyek/adr)) |
-| Egress policy for user containers              | required before public registration                               |
+| Egress policy for user containers              | in place since 19 November 2026                                   |
 | Separate registrable domain for user content   | proposed ([ADR-016](/docs/proyek/adr))                            |
 | Published abuse contact and takedown process   | published ([acceptable use policy](/penggunaan-wajar))            |
 

@@ -147,11 +147,11 @@ berlaku setelah versi itu di-deploy. Untuk syarat 4, alamat `abuse@sakala.dev`
 dan alurnya sudah tertulis, sedangkan pemantauan alamat itu masih perlu
 dipastikan maintainer.
 
-Untuk syarat 1, runtime tersandbox gVisor **siap sebagai fitur, tetapi belum
-diaktifkan di production**. Maintainer memutuskan runtime node memakai Docker
+Untuk syarat 1, container pengguna di production sudah berjalan dengan runtime
+tersandbox gVisor. Maintainer memutuskan runtime node memakai Docker
 rootful dengan `runsc`, karena limit per workload tidak berlaku di bawah `runsc`
-pada Docker rootless ([ADR-014](/docs/proyek/adr)). Pengujiannya lolos di node
-staging. Dua butir lain di syarat 1 belum selesai, yaitu egress policy dan jalur
+pada Docker rootless ([ADR-014](/docs/proyek/adr)). Egress policy
+berlaku sejak 19 November 2026. Yang belum selesai di syarat 1 adalah jalur
 build tersendiri.
 
 ## Sinyal keberhasilan MVP

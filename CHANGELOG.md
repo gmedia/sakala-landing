@@ -19,6 +19,12 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Fixed
+
+- Dokumen Security, MVP, dan Batas Pilot: lalu lintas keluar container sudah
+  dibatasi sejak 19 November 2026, dan berkas di dalam container juga hilang
+  saat proyek tidur, di-restart, atau crash.
+
 ## [0.3.22] - 2026-12-22
 
 ### Changed

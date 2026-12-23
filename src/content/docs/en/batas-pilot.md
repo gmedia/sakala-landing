@@ -59,11 +59,11 @@ Your application is stopped while it sleeps and started again when it wakes, so 
 ## Not available during the pilot
 
 - An uptime guarantee, an SLA, or data recovery.
-- Persistent storage inside the container. Files the application writes, including SQLite and uploads, are lost every time a new deploy finishes. For data, use a database: an [external database](/en/docs/database-eksternal), or a [managed database](/en/docs/database-terkelola) once your workspace has a quota for it.
+- Persistent storage inside the container. Files the application writes, including SQLite and uploads, are lost every time the container stops: when the project sleeps, restarts, or crashes, and on every new deploy. For data, use a database: an [external database](/en/docs/database-eksternal), or a [managed database](/en/docs/database-terkelola) once your workspace has a quota for it.
 - Managed databases for every workspace. PostgreSQL databases are open only as a limited pilot; see [Managed Databases](/en/docs/database-terkelola).
 - Managed buckets for every workspace. S3 buckets for files are open only as a limited pilot; see [Managed Buckets](/en/docs/bucket-terkelola). Until then, keep files in object storage outside Sakala as described in [File Storage](/en/docs/penyimpanan-file).
 - Managed Valkey for every workspace. Redis-compatible key-value stores are open only as a limited pilot; see [Managed Valkey](/en/docs/valkey-terkelola).
-- Limits on outgoing traffic from containers. These limits are being added. Applications already run in a gVisor sandbox, but do not keep sensitive data on Sakala during the pilot.
+- Separate isolation for builds. Applications already run in a gVisor sandbox and their outgoing traffic is restricted, but do not keep sensitive data on Sakala during the pilot.
 
 ## The binding rules
 
