@@ -19,6 +19,15 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Fixed
+
+- Dokumen Security, MVP, dan Batas Pilot: lalu lintas keluar container sudah
+  dibatasi sejak 19 November 2026, dan berkas di dalam container juga hilang
+  saat proyek tidur, di-restart, atau crash.
+- Dokumen Security, MVP, dan Architecture: node runtime memakai Docker rootful
+  dengan gVisor, dan status sleep, batas build, serta domain terpisah
+  diperbarui. FAQ dan beranda ikut menyebut kapan berkas hilang.
+
 ## [0.3.22] - 2026-12-22
 
 ### Changed
