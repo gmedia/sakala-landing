@@ -1,6 +1,6 @@
 ---
 title: Pemberitahuan Privasi versi 7 berlaku [TANGGAL BERLAKU]
-description: Versi baru Pemberitahuan Privasi menjelaskan laporan penyalahgunaan, banding, hitungan koneksi keluar, dan kemungkinan penangguhan otomatis.
+description: Versi baru Pemberitahuan Privasi menjelaskan laporan penyalahgunaan, banding, hitungan koneksi keluar, kemungkinan penangguhan otomatis, dan verifikasi kampus saat mendaftar.
 # PLACEHOLDER: ganti dengan tanggal pengumuman.
 publishedAt: 2099-01-01
 lang: id
@@ -44,6 +44,11 @@ Yang berubah:
   mengungkap pelapornya. Laporan, temuan, dan catatan banding tetap ada
   setelah proyek atau akunmu dihapus, sampai masa simpannya habis. Jawaban
   atas banding yang diterima juga tetap ada di jejak audit.
+- Kalau kamu mendaftar dengan email dan kata sandi memakai alamat kampus
+  `.ac.id`, tombol yang memverifikasi email akunmu juga menyalakan verifikasi
+  kampus, tanpa kode. Halaman dan email verifikasinya menyebutkan hal itu, dan
+  kamu bisa melepasnya kapan saja di Pengaturan, tab Kampus. Akun yang sudah
+  ada tetap memakai kode.
 
 Kami juga mengirim ringkasan ini ke email setiap akun yang sudah terverifikasi.
 Pertanyaan bisa dikirim ke [`privacy@sakala.dev`](mailto:privacy@sakala.dev).

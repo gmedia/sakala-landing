@@ -33,6 +33,11 @@ What changes:
 - Workspace owners and members can get a notice in the Console when a quota is
   nearly or fully used, and owners also by email. Both can be turned off in
   the notification settings.
+- If your account email is an `.ac.id` campus address and you have never used
+  campus email verification, Sakala may send you one email inviting you to use
+  it. You still start it yourself, and the time it was sent is recorded so
+  that the invitation is not sent twice. If you do not want it, write to
+  `privacy@sakala.dev`.
 - Operational alerts go to a private Telegram group of the people who run
   Sakala. They name the servers and services that have a problem, and can name
   a custom domain whose certificate has a problem, but contain no account data

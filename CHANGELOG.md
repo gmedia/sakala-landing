@@ -25,8 +25,9 @@ versinya di file ini.
   penyalahgunaan, tanda terimanya, dan banding; Cloudflare Turnstile dan salinan
   sementara isian formulir di tab browser; jumlah koneksi keluar per proyek dan
   menit; pemeriksaan CPU; kemungkinan penangguhan otomatis dan hak meminta orang
-  meninjaunya; laporan di alert Telegram; serta masa simpan, ekspor, dan
-  penghapusannya. Entri changelog situs `privasi-v7` (id dan en).
+  meninjaunya; laporan di alert Telegram; masa simpan, ekspor, dan
+  penghapusannya; serta verifikasi kampus tanpa kode untuk akun yang mendaftar
+  memakai alamat kampus. Entri changelog situs `privasi-v7` (id dan en).
 - Pemberitahuan Privasi `privasi-v6`, diumumkan 29 Desember 2026 dan berlaku 5
   Januari 2027: bagian baru "Token API", "Verifikasi dua langkah", "Metrik dan
   pemakaian harian" (disimpan 13 bulan, dengan pemberitahuan kuota workspace),
@@ -35,6 +36,8 @@ versinya di file ini.
   lain". Metrik proyek, log pembatasan jaringan, dan salinan log container di server aplikasi sudah berjalan sebelumnya
   tetapi baru ditulis di versi ini, dan kapan jejak audit mencatat alamat IP
   diperbaiki. `privasi-v5` berlaku 29 Desember 2026 sampai 4 Januari 2027.
+  Daftar email menyebut ajakan verifikasi email kampus, paling banyak sekali per
+  akun.
   Entri changelog situs `privasi-v6` (id dan en).
 
 ### Fixed

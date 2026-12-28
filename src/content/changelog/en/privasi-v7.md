@@ -1,6 +1,6 @@
 ---
 title: Privacy Notice version 7 takes effect on [EFFECTIVE DATE]
-description: A new version of the Privacy Notice covers abuse reports, appeals, counts of outgoing connections, and possible automatic suspension.
+description: A new version of the Privacy Notice covers abuse reports, appeals, counts of outgoing connections, possible automatic suspension, and campus verification at registration.
 # PLACEHOLDER: replace with the announcement date.
 publishedAt: 2099-01-01
 lang: en
@@ -46,6 +46,11 @@ What changes:
   could reveal who sent them. Reports, findings, and appeal records remain
   after your project or account is deleted, until their retention period ends.
   The answer to an accepted appeal also stays in the audit trail.
+- If you register with an email address and password and use an `.ac.id` campus
+  address, the button that verifies your account email also turns on campus
+  verification, without a code. The verification page and email say so, and you
+  can release it at any time in Settings, on the Kampus tab. Existing accounts
+  still use a code.
 
 We are also sending this summary to the email of every verified account.
 Questions can go to [`privacy@sakala.dev`](mailto:privacy@sakala.dev).
