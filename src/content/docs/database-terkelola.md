@@ -54,7 +54,7 @@ Setelah memasang atau melepas database, tekan **Redeploy** di proyek itu. Selama
 
 Sakala tidak menjalankan migration sendiri. Isi **Release command** di tab **Pengaturan**, misalnya `php artisan migrate --force` untuk Laravel atau `npx prisma migrate deploy` untuk Prisma. Perintah itu berjalan sekali setiap deployment, setelah build dan sebelum versi baru menerima trafik. Caranya ada di [Database dan Perintah Rilis](/docs/perintah-rilis).
 
-Alamat database hanya bisa dijangkau aplikasi yang berjalan di Sakala, bukan dari laptopmu atau layanan lain, dan belum ada konsol SQL di Console. Jadi migration dan data awal harus dijalankan lewat aplikasimu. Kalau butuh data awal, tulis seeder yang aman dijalankan berulang, misalnya hanya mengisi kalau tabelnya masih kosong, karena perintah rilis berjalan di setiap deployment.
+Alamat database hanya bisa dijangkau aplikasi yang berjalan di Sakala, bukan dari laptopmu atau layanan lain, dan belum ada konsol SQL di Console. Jadi migration dan data awal harus dijalankan lewat aplikasimu. Kalau butuh data awal, tulis seeder yang aman dijalankan berulang, misalnya hanya mengisi kalau tabelnya masih kosong, karena perintah rilis berjalan di setiap deployment. `pg_dump` juga harus dijalankan dari proyek di Sakala, dan caranya ada di [Mengambil Isi Database](/docs/ambil-isi-database).
 
 ## Melihat detail koneksi
 
@@ -84,19 +84,19 @@ Di halaman database kamu bisa memasang `pgcrypto`, `citext`, `pg_trgm`, `unaccen
 
 Batas koneksi yang kecil berarti jumlah koneksi aplikasimu juga harus kecil. Hitung koneksi maksimum per proses dikali jumlah proses dan replika, lalu pastikan totalnya di bawah 5. Untuk Node dengan `pg`, itu berarti `max` yang kecil di `Pool`. Koneksi yang ditolak karena batas ini biasanya muncul di log sebagai `too many connections`.
 
-Saat total ukuran database di workspace mencapai 80% kuota, pemilik dan anggota mendapat notifikasi. Saat mencapai 100%, semua database di workspace itu **Terkunci**: aplikasi tidak bisa terhubung sampai ukurannya turun atau kuotanya dinaikkan. Karena aplikasi tidak bisa terhubung, data di dalamnya juga tidak bisa dikurangi dari aplikasi, jadi hapus database yang tidak dipakai atau minta admin Sakala menaikkan kuota. Backup malam tetap berjalan selama terkunci.
+Saat total ukuran database di workspace mencapai 80% kuota, pemilik dan anggota mendapat notifikasi. Saat mencapai 100%, semua database di workspace itu **Terkunci**: aplikasi tidak bisa terhubung sampai ukurannya turun atau kuotanya dinaikkan. Karena aplikasi tidak bisa terhubung, data di dalamnya juga tidak bisa dikurangi dari aplikasi, jadi hapus database yang tidak dipakai atau minta admin Sakala menaikkan kuota. Isi database yang terkunci juga tidak bisa kamu ambil sendiri, jadi [ambil isinya](/docs/ambil-isi-database) sebelum kuota habis, dan jangan menghapus database yang isinya masih kamu butuhkan. Backup malam tetap berjalan selama terkunci.
 
 ## Melepas dan menghapus
 
 **Lepas** di halaman database memutus database dari proyek. Datanya tetap ada, dan proyek itu berhenti menerima variabel koneksinya setelah redeploy berikutnya.
 
-Database yang masih terpasang ke proyek tidak bisa dihapus. Lepas dulu dari semua proyek, lalu tekan **Hapus database**. Menghapus database menghapus datanya dari server database.
+Database yang masih terpasang ke proyek tidak bisa dihapus. Kalau isinya masih kamu butuhkan, [ambil dulu](/docs/ambil-isi-database). Lalu lepas dari semua proyek dan tekan **Hapus database**. Menghapus database menghapus datanya dari server database.
 
 ## Backup dan pemulihan
 
 Operator Sakala mem-backup setiap database setiap malam dalam bentuk terenkripsi. Di `sakala.dev`, salinannya disimpan sekitar satu minggu di server database, dan salinan lain sekitar dua minggu di server terpisah. Artinya, data yang ditulis setelah backup terakhir, sampai sekitar satu hari, bisa hilang. Data yang kamu hapus juga bisa masih ada di backup selama masa simpan itu.
 
-Belum ada tombol unduh dump atau pemulihan di Console. Kalau datamu perlu dipulihkan dari backup, maintainer yang melakukannya, dan selama pilot pemulihan belum dijamin. Pertanyaan soal ini bisa diajukan di [GitHub Discussions, kategori Q&A](https://github.com/gmedia/sakala/discussions/categories/q-a). Discussions bisa dibaca publik, jadi jangan menulis password, `DATABASE_URL`, atau isi datamu di sana.
+Belum ada tombol unduh dump atau pemulihan di Console. Kamu tetap bisa mengambil isi database sendiri lewat proyek sementara, lihat [Mengambil Isi Database](/docs/ambil-isi-database). Kalau datamu perlu dipulihkan dari backup, maintainer yang melakukannya, dan selama pilot pemulihan belum dijamin. Pertanyaan soal ini bisa diajukan di [GitHub Discussions, kategori Q&A](https://github.com/gmedia/sakala/discussions/categories/q-a). Discussions bisa dibaca publik, jadi jangan menulis password, `DATABASE_URL`, atau isi datamu di sana.
 
 Pemulihan selalu dijalankan dengan user database milikmu sendiri, tidak pernah sebagai superuser. Isi dump, seperti fungsi, trigger, dan nilai default, ikut dijalankan saat dipulihkan dengan hak user yang memulihkannya. Kalau pemulihan berjalan sebagai superuser, kode di dalam satu database ikut berjalan sebagai superuser, dan dari situ bisa membaca atau mengubah database milik orang lain di server yang sama. Alasan lengkapnya ada di [ADR-020](/docs/proyek/adr#adr-020--managed-postgresql-for-projects).
 
