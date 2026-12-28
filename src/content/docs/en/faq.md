@@ -15,7 +15,7 @@ Sakala is an open-source deployment platform that carries a project from a Git r
 
 ## Can Sakala be used in production yet?
 
-Not for important applications. During the pilot there is no uptime guarantee, SLA, or data recovery, and files inside the container are lost every time a new deploy finishes. For assignments, portfolios, and demos, Sakala can already be used within the limits described in [Pilot Limits](/en/docs/batas-pilot).
+Not for important applications. During the pilot there is no uptime guarantee, SLA, or data recovery, and files inside the container are lost every time the container stops, for example when the project sleeps or restarts, and on every new deploy. For assignments, portfolios, and demos, Sakala can already be used within the limits described in [Pilot Limits](/en/docs/batas-pilot).
 
 ## Is this only for students?
 

@@ -14,7 +14,7 @@ Sakala adalah platform deployment open-source yang membawa project dari reposito
 
 ## Apakah Sakala dapat langsung dipakai production?
 
-Belum untuk aplikasi yang penting. Selama pilot tidak ada jaminan uptime, SLA, atau pemulihan data, dan berkas di dalam container hilang setiap kali deploy baru selesai. Untuk tugas, portfolio, dan demo, Sakala sudah bisa dipakai dengan batas yang dijelaskan di [Batas Pilot](/docs/batas-pilot).
+Belum untuk aplikasi yang penting. Selama pilot tidak ada jaminan uptime, SLA, atau pemulihan data, dan berkas di dalam container hilang setiap kali container berhenti, misalnya saat proyek tidur atau di-restart, dan setiap kali ada deploy baru. Untuk tugas, portfolio, dan demo, Sakala sudah bisa dipakai dengan batas yang dijelaskan di [Batas Pilot](/docs/batas-pilot).
 
 ## Apakah platform ini hanya untuk mahasiswa?
 
