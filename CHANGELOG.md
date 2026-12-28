@@ -19,6 +19,12 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Added
+
+- Panduan Custom Domain: anjuran memakai custom domain untuk situs yang
+  mengandalkan mesin pencari, `rel="canonical"`, dan pilihan "Sembunyikan dari
+  mesin pencari". Rilis setelah pilihan itu ada di Console production.
+
 ### Fixed
 
 - Dokumen Security, MVP, dan Batas Pilot: lalu lintas keluar container sudah

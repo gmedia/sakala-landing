@@ -124,6 +124,26 @@ One passing check clears the clock. After 30 days, automatic checks stop, but **
 
 Emails go to the workspace owners and the person who added the domain, if email for **Masalah proyek** (project issues) is on in their notification settings. Console notifications reach workspace owners and members.
 
+## If you depend on search engines
+
+Use a custom domain for a site whose visitors come from Google or another search engine, such as a shop, a blog, or a business profile. The address is yours: if the site ever moves to other hosting, existing links and search results still lead to the same address. A `sakala.app` address may be indexed, but you cannot take it with you.
+
+A custom domain does not guarantee that your site appears in search results or ranks higher. That is entirely up to the search engine.
+
+Once the domain is active, your site opens at two addresses with the same content. Tell search engines which one is the main one with [`rel="canonical"`](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) in the `<head>` of every page, set to that page's full address on your domain:
+
+```html
+<link rel="canonical" href="https://www.contoh.com/tentang" />
+```
+
+### Hiding a site
+
+If your site is not ready to be found, open **Pengaturan** (settings), **Umum** (general), turn on **Sembunyikan dari mesin pencari** (hide from search engines), then press **Simpan perubahan** (save changes). Sakala then sends `X-Robots-Tag: noindex` on the `sakala.app` address and every custom domain of the project, without a new deployment. Projects in a class workspace are hidden from the start, and the participant can turn this off. If the option is missing, the server running your project does not support it yet.
+
+- Search engines only notice when they visit your site again, which can take months.
+- Do not block the same pages in `robots.txt`. A blocked search engine never reads this request.
+- This is not protection. Anyone who knows the address can still open your site.
+
 ## Deleting a domain
 
 Press **Hapus** (delete) on the domain, then **Hapus domain**. The domain stops serving within about 10 seconds, and the default address keeps working. Afterwards, remove both records at your DNS provider too.
