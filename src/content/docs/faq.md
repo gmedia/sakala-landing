@@ -36,6 +36,10 @@ Sebelum memakainya untuk demo atau penilaian, ingat bahwa proyek tidur setelah 3
 
 Kalau kelasmu butuh batas yang berbeda atau ada pertanyaan lain, tanyakan di [GitHub Discussions, kategori Q&A](https://github.com/gmedia/sakala/discussions/categories/q-a). Discussions bisa dibaca publik, jadi jangan menulis data mahasiswa, password, atau token di sana.
 
+## Apakah Sakala membuat preview untuk setiap pull request?
+
+Tidak. Untuk mencoba perubahan di alamat terpisah, buat proyek kedua dari repository yang sama dengan branch lain. Proyek itu memakai satu kuota proyek, dan variabelnya diisi sendiri. Langkahnya ada di [Mencoba Branch Sebelum Live](/docs/uji-branch).
+
 ## Mengapa open source?
 
 Deployment lebih bermanfaat untuk pembelajaran bila alur, kontrak, dan trade-off teknisnya dapat dibaca serta diperbaiki bersama.

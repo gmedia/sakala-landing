@@ -30,6 +30,7 @@ Panduan pakai:
 - [Worker dan jadwal](/docs/worker-dan-jadwal), untuk antrean dan perintah terjadwal;
 - [Valkey terkelola](/docs/valkey-terkelola), penyimpanan kompatibel Redis untuk antrean dan cache yang masih pilot terbatas;
 - [Custom domain](/docs/custom-domain), untuk memakai domain milikmu di samping alamat `sakala.app`;
+- [Mencoba branch sebelum live](/docs/uji-branch), untuk melihat perubahan di alamat terpisah lewat proyek kedua;
 - [Rollback dan Restart](/docs/rollback-dan-restart), untuk kembali ke versi sebelumnya atau menyalakan ulang container tanpa build;
 - [Saat deploy gagal](/docs/deploy-gagal), untuk membaca kode kegagalan dan memperbaikinya.
 

@@ -169,4 +169,4 @@ Masih buntu? Lihat [Kegagalan yang belum dikenali](/docs/deploy-gagal#kegagalan-
 
 ## Langkah berikutnya
 
-Kamu sudah punya alur dasarnya. Berikutnya, pakai aplikasimu sendiri dengan bantuan [Menyiapkan Dockerfile](/docs/dockerfile), atau hubungkan data lewat [Database Terkelola](/docs/database-terkelola) atau [Menghubungkan database eksternal](/docs/database-eksternal). Kalau ada yang membingungkan selama pilot, ceritakan lewat menu **Kirim masukan** di Console.
+Kamu sudah punya alur dasarnya. Berikutnya, pakai aplikasimu sendiri dengan bantuan [Menyiapkan Dockerfile](/docs/dockerfile), atau hubungkan data lewat [Database Terkelola](/docs/database-terkelola) atau [Menghubungkan database eksternal](/docs/database-eksternal). Kalau aplikasimu sudah dipakai orang lain, baca cara [mencoba branch sebelum live](/docs/uji-branch). Kalau ada yang membingungkan selama pilot, ceritakan lewat menu **Kirim masukan** di Console.

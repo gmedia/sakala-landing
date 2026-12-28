@@ -19,6 +19,13 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Added
+
+- Halaman panduan "Mencoba Branch Sebelum Live" (id dan en) di
+  `/docs/uji-branch`: proyek kedua dari repository yang sama dengan branch
+  lain, nilai uji, alamat publik, merge ke branch utama, penghapusan proyek
+  uji, dan batasnya. Hub docs, Deploy Pertamamu, dan FAQ menautkannya.
+
 ### Fixed
 
 - Dokumen Security, MVP, dan Batas Pilot: lalu lintas keluar container sudah
