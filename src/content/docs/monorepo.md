@@ -78,7 +78,7 @@ Di **Environment variable (opsional)**, isi variabel berikut. Inilah yang dibutu
 
 Tambahkan juga variabel lain yang diminta `.env.example` aplikasimu. Untuk aplikasi yang terbuka di internet, isi `APP_ENV=production` dan `APP_DEBUG=false`, supaya pesan error tidak membocorkan detail aplikasi.
 
-Lalu tekan **Buat dan deploy**. Kalau tidak ada yang perlu dikonfirmasi, deploy pertama dimulai sendiri. Kalau muncul saran variabel atau pilihan database, periksa dulu, lalu tekan **Deploy sekarang**. Untuk database, pilih **Tanpa database**, karena panduan ini memakai database eksternal.
+Lalu tekan **Buat dan deploy**. Kalau tidak ada yang perlu dikonfirmasi, deploy pertama dimulai sendiri. Kalau muncul saran variabel atau pilihan database, periksa dulu. Untuk database, pilih **Tanpa database**, karena panduan ini memakai database eksternal. Lalu tekan **Deploy sekarang**.
 
 **Yang seharusnya terlihat:** di tahap **Deploy**, **Builder** berisi **Build otomatis dengan Railpack** dan **Framework** berisi Laravel. Kalau keduanya belum terlihat, buka **Hasil deteksi**. Setelah muncul **facility-api sudah live**, catat URL publik proyek ini.
 

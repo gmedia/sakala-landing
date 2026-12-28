@@ -79,7 +79,7 @@ Under **Environment variable (opsional)**, fill in these variables. They are wha
 
 Also add any other variables your application's `.env.example` asks for. For an application open to the internet, set `APP_ENV=production` and `APP_DEBUG=false`, so error pages do not reveal details of the application.
 
-Then press **Buat dan deploy** (create and deploy). If there is nothing to confirm, the first deploy starts by itself. If variable suggestions or a database choice appear, check them first, then press **Deploy sekarang** (deploy now). For the database, choose **Tanpa database** (no database), because this guide uses an external one.
+Then press **Buat dan deploy** (create and deploy). If there is nothing to confirm, the first deploy starts by itself. If variable suggestions or a database choice appear, check them first. For the database, choose **Tanpa database** (no database), because this guide uses an external one. Then press **Deploy sekarang** (deploy now).
 
 **What you should see:** in the **Deploy** stage, **Builder** shows **Build otomatis dengan Railpack** (automatic build with Railpack) and **Framework** shows Laravel. If you do not see them, open **Hasil deteksi** (detection result). Once **facility-api sudah live** (facility-api is live) appears, note this project's public URL.
 
