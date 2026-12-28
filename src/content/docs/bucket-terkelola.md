@@ -245,14 +245,25 @@ Berkas yang diunggah atau dihapus aplikasimu selama penyalinan bisa membuat angk
 
 ### Menyalin ke penyedia S3 lain
 
-Buat bucket kosong di penyedia tujuan, lalu tambahkan blok kedua bernama `[tujuan]` di berkas konfigurasi yang sama. Isi `provider`, `endpoint`, `region`, dan kuncinya mengikuti [petunjuk rclone untuk penyedia itu](https://rclone.org/s3/). Tambahkan juga `no_check_bucket = true`, karena bucket-nya sudah kamu buat.
+Buat bucket kosong di penyedia tujuan, lalu tambahkan blok kedua ini di berkas konfigurasi yang sama. Nilai `provider`, `endpoint`, dan `region` untuk tiap penyedia ada di [petunjuk rclone](https://rclone.org/s3/).
+
+```ini
+[tujuan]
+type = s3
+provider = ISI_NAMA_PENYEDIA
+endpoint = ISI_ENDPOINT
+region = ISI_REGION
+no_check_bucket = true
+access_key_id = ISI_ACCESS_KEY_ID_TUJUAN
+secret_access_key = ISI_SECRET_ACCESS_KEY_TUJUAN
+```
 
 ```bash
 rclone copy sakala:NAMA_BUCKET tujuan:BUCKET_TUJUAN --metadata --progress
 rclone check sakala:NAMA_BUCKET tujuan:BUCKET_TUJUAN --one-way --download
 ```
 
-Semua data lewat komputermu, jadi berkasnya diunduh lalu diunggah lagi. Setelah hasilnya cocok, ganti variabel aplikasimu seperti di [Penyimpanan File](/docs/penyimpanan-file).
+Semua data lewat komputermu, jadi berkasnya diunduh lalu diunggah lagi. Setelah hasilnya cocok, lepas bucket dari proyekmu, isi variabel penyedia baru seperti di [Penyimpanan File](/docs/penyimpanan-file), lalu tekan **Redeploy**. Selama bucket masih terpasang, Sakala tetap mengisi variabel `AWS_*` yang tidak kamu isi sendiri dengan nilai bucket lama.
 
 ### Yang tidak ikut tersalin
 
@@ -261,7 +272,7 @@ Semua data lewat komputermu, jadi berkasnya diunduh lalu diunggah lagi. Setelah 
 - **Metadata, kalau disalin ke komputer.** Isi, nama, dan waktu berkas ikut, tetapi `Content-Type`, `Cache-Control`, dan metadata buatanmu tidak. Ke penyedia S3 lain, ketiganya ikut karena ada `--metadata`.
 - **Penanda folder,** yaitu objek kosong yang namanya diakhiri `/`. Berkas di dalam foldernya tetap disalin.
 - **Berkas yang namanya hanya berbeda huruf besar dan kecil,** misalnya `Foto.jpg` dan `foto.jpg`. Windows, dan macOS dengan pengaturan bawaannya, hanya bisa menyimpan salah satunya. rclone menulis `Duplicate object found in source` lalu tetap dianggap berhasil, jadi cocokkan jumlah berkas di langkah 4. Untuk kasus ini, salin dari Linux atau langsung ke penyedia S3 lain.
-- **Key yang sekaligus menjadi awalan key lain,** misalnya `a` di samping `a/b`, kalau disalin ke komputer. rclone berhenti dengan pesan `not a directory` untuk berkas itu.
+- **Key yang sekaligus menjadi awalan key lain,** misalnya `a` di samping `a/b`, kalau disalin ke komputer. Komputer hanya bisa menyimpan salah satunya. rclone melaporkan error untuk yang lain, sedangkan berkas lainnya tetap disalin.
 
 Di Windows, karakter yang dilarang di nama berkas, misalnya `:` dan `?`, diganti dengan karakter yang mirip. rclone mengembalikannya ke nama asli saat berkas disalin kembali ke bucket.
 
@@ -275,7 +286,7 @@ rclone copy ./salinan-bucket sakala:NAMA_BUCKET --progress
 rclone check ./salinan-bucket sakala:NAMA_BUCKET --one-way --download
 ```
 
-Berkas bernama sama di bucket ditimpa, walaupun yang di bucket lebih baru. Kalau hanya mau mengisi berkas yang hilang, tambahkan `--ignore-existing` ke kedua perintah `copy`. [Kuota bucket](#kuota-dan-batas) tetap berlaku, dan `Content-Type` ditebak dari ekstensi berkasnya.
+Berkas bernama sama di bucket ditimpa, walaupun yang di bucket lebih baru. Kalau hanya mau mengisi berkas yang hilang, tambahkan `--ignore-existing` ke kedua perintah `copy`. Dengan opsi itu, `check` melaporkan `contents differ` atau `sizes differ` untuk berkas yang sengaja tidak ditimpa. Itu wajar, jadi jangan mengulang `copy` tanpa opsi itu. [Kuota bucket](#kuota-dan-batas) tetap berlaku, dan `Content-Type` ditebak dari ekstensi berkasnya.
 
 ### Setelah selesai
 
@@ -284,6 +295,8 @@ Hapus kuncinya dari komputer kalau tidak dipakai lagi:
 ```bash
 rclone config delete sakala
 ```
+
+Kalau kamu membuat blok `[tujuan]`, hapus juga dengan `rclone config delete tujuan`.
 
 Folder salinan bisa berisi data pengguna aplikasimu, jadi simpan di tempat yang hanya bisa kamu buka. Kalau secret key sempat terlihat orang lain, [ganti secret key](#mengganti-secret-key).
 

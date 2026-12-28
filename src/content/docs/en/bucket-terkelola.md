@@ -246,14 +246,25 @@ Files your application uploads or deletes while you are copying can make the num
 
 ### Copying to another S3 provider
 
-Create an empty bucket at the other provider, then add a second block named `[destination]` to the same configuration file. Fill in `provider`, `endpoint`, `region`, and the keys by following [rclone's instructions for that provider](https://rclone.org/s3/). Also add `no_check_bucket = true`, because you already created the bucket.
+Create an empty bucket at the other provider, then add this second block to the same configuration file. The `provider`, `endpoint`, and `region` values for each provider are in [rclone's instructions](https://rclone.org/s3/).
+
+```ini
+[destination]
+type = s3
+provider = PROVIDER_NAME
+endpoint = PROVIDER_ENDPOINT
+region = PROVIDER_REGION
+no_check_bucket = true
+access_key_id = DESTINATION_ACCESS_KEY_ID
+secret_access_key = DESTINATION_SECRET_ACCESS_KEY
+```
 
 ```bash
 rclone copy sakala:BUCKET_NAME destination:DESTINATION_BUCKET --metadata --progress
 rclone check sakala:BUCKET_NAME destination:DESTINATION_BUCKET --one-way --download
 ```
 
-All data passes through your computer, so files are downloaded and then uploaded again. Once the result matches, change your application's variables as described in [File Storage](/en/docs/penyimpanan-file).
+All data passes through your computer, so files are downloaded and then uploaded again. Once the result matches, detach the bucket from your project, set the new provider's variables as described in [File Storage](/en/docs/penyimpanan-file), then press **Redeploy**. While the bucket is still attached, Sakala keeps filling every `AWS_*` variable you did not set yourself with the old bucket's values.
 
 ### What is not copied
 
@@ -262,7 +273,7 @@ All data passes through your computer, so files are downloaded and then uploaded
 - **Metadata, when copying to a computer.** File contents, names, and times come along, but `Content-Type`, `Cache-Control`, and your own metadata do not. To another S3 provider, all three come along because of `--metadata`.
 - **Folder markers,** which are empty objects whose name ends in `/`. The files inside those folders are still copied.
 - **Files whose names differ only in upper and lower case,** such as `Photo.jpg` and `photo.jpg`. Windows, and macOS with its default settings, can store only one of them. rclone prints `Duplicate object found in source` and still counts the run as successful, so compare the number of files in step 4. In that case, copy from Linux or straight to another S3 provider.
-- **A key that is also the prefix of another key,** such as `a` next to `a/b`, when copying to a computer. rclone reports `not a directory` for that file.
+- **A key that is also the prefix of another key,** such as `a` next to `a/b`, when copying to a computer. A computer can store only one of them. rclone reports an error for the other one, while all other files are still copied.
 
 On Windows, characters that are not allowed in file names, such as `:` and `?`, are replaced with similar-looking ones. rclone turns them back into the original name when the files are copied back to a bucket.
 
@@ -276,7 +287,7 @@ rclone copy ./bucket-copy sakala:BUCKET_NAME --progress
 rclone check ./bucket-copy sakala:BUCKET_NAME --one-way --download
 ```
 
-Files of the same name in the bucket are overwritten, even when the one in the bucket is newer. If you only want to fill in missing files, add `--ignore-existing` to both `copy` commands. The [bucket quota](#quota-and-limits) still applies, and `Content-Type` is guessed from each file's extension.
+Files of the same name in the bucket are overwritten, even when the one in the bucket is newer. If you only want to fill in missing files, add `--ignore-existing` to both `copy` commands. With that option, `check` reports `contents differ` or `sizes differ` for the files it left alone on purpose. That is expected, so do not repeat `copy` without the option. The [bucket quota](#quota-and-limits) still applies, and `Content-Type` is guessed from each file's extension.
 
 ### When you are done
 
@@ -285,6 +296,8 @@ Remove the key from your computer if you no longer need it:
 ```bash
 rclone config delete sakala
 ```
+
+If you created the `[destination]` block, remove it too with `rclone config delete destination`.
 
 The copied folder may contain your users' data, so keep it somewhere only you can open. If someone else may have seen the secret key, [replace it](#replacing-the-secret-key).
 
