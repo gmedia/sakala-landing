@@ -32,6 +32,10 @@ Yang berubah:
 - Pemilik dan anggota workspace bisa mendapat notifikasi di Console saat kuota
   hampir atau sudah habis, dan pemiliknya juga lewat email. Keduanya bisa
   dimatikan di pengaturan notifikasi.
+- Kalau email akunmu alamat kampus `.ac.id` dan belum terverifikasi sebagai
+  email kampus, Sakala bisa mengirim satu email ajakan untuk memakai
+  verifikasi email kampus. Kamu tetap memulainya sendiri, dan waktu
+  pengirimannya dicatat supaya ajakannya tidak dikirim dua kali.
 - Alert operasional dikirim ke grup Telegram privat pengelola Sakala. Isinya
   nama server dan layanan yang bermasalah, dan bisa memuat nama custom domain
   yang sertifikatnya bermasalah, tetapi tidak memuat data akun atau log

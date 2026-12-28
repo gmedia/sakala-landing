@@ -29,6 +29,8 @@ versinya di file ini.
   lain". Metrik proyek, log pembatasan jaringan, dan salinan log container di server aplikasi sudah berjalan sebelumnya
   tetapi baru ditulis di versi ini, dan kapan jejak audit mencatat alamat IP
   diperbaiki. `privasi-v5` berlaku 29 Desember 2026 sampai 4 Januari 2027.
+  Daftar email menyebut ajakan verifikasi email kampus, paling banyak sekali per
+  akun.
   Entri changelog situs `privasi-v6` (id dan en).
 
 ### Fixed
