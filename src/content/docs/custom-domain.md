@@ -137,7 +137,7 @@ Setelah domainnya aktif, situsmu bisa dibuka lewat dua alamat dengan isi yang sa
 
 ### Menyembunyikan situs
 
-Kalau situsmu belum siap dicari orang, buka **Pengaturan**, **Umum**, nyalakan **Sembunyikan dari mesin pencari**, lalu tekan **Simpan perubahan**. Sakala lalu mengirim `X-Robots-Tag: noindex` di alamat `sakala.app` dan semua custom domain proyek itu, tanpa deploy ulang. Proyek di ruang kelas tersembunyi sejak dibuat, dan pesertanya bisa mematikan pilihan ini. Kalau pilihannya tidak ada, server tempat proyekmu berjalan belum mendukungnya.
+Kalau situsmu belum siap dicari orang, buka **Pengaturan**, **Umum**, nyalakan **Sembunyikan dari mesin pencari**, lalu tekan **Simpan perubahan**. Sakala lalu mengirim `X-Robots-Tag: noindex` di alamat `sakala.app` dan semua custom domain proyek itu, tanpa deploy ulang. Kalau pilihannya tidak ada, server tempat proyekmu berjalan belum mendukungnya.
 
 - Mesin pencari baru tahu saat mengunjungi situsmu lagi, dan itu bisa berbulan-bulan.
 - Jangan memblokir halaman yang sama di `robots.txt`. Mesin pencari yang diblokir tidak pernah membaca permintaan ini.

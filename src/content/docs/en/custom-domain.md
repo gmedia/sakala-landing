@@ -138,7 +138,7 @@ Once the domain is active, your site opens at two addresses with the same conten
 
 ### Hiding a site
 
-If your site is not ready to be found, open **Pengaturan** (settings), **Umum** (general), turn on **Sembunyikan dari mesin pencari** (hide from search engines), then press **Simpan perubahan** (save changes). Sakala then sends `X-Robots-Tag: noindex` on the `sakala.app` address and every custom domain of the project, without a new deployment. Projects in a class workspace are hidden from the start, and the participant can turn this off. If the option is missing, the server running your project does not support it yet.
+If your site is not ready to be found, open **Pengaturan** (settings), **Umum** (general), turn on **Sembunyikan dari mesin pencari** (hide from search engines), then press **Simpan perubahan** (save changes). Sakala then sends `X-Robots-Tag: noindex` on the `sakala.app` address and every custom domain of the project, without a new deployment. If the option is missing, the server running your project does not support it yet.
 
 - Search engines only notice when they visit your site again, which can take months.
 - Do not block the same pages in `robots.txt`. A blocked search engine never reads this request.
