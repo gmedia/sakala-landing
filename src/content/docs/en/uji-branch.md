@@ -31,26 +31,26 @@ For a small change you already tried on your laptop, you usually do not need one
 ## Step 1: create the test project
 
 1. On the **Proyek** (projects) page, press **Buat proyek** (create project), then choose the same repository as the main project. Use **Dari GitHub** (from GitHub) if you want later pushes to deploy automatically. Press **Lanjut** (continue).
-2. Change **Nama proyek** (project name), for example to `coffee-shop-test`. The project's address is made from this name, and **Domain preview** shows what it will be.
+2. Change **Nama proyek** (project name), for example to `coffee-shop-test`. The project's address is made from this name, and **Domain preview** shows the likely address.
 3. Under **Branch**, replace the default choice with the branch you want to try.
 4. Turn on **Auto-deploy** if every push to that branch should deploy right away.
 5. Open **Pengaturan lanjutan** (advanced settings) and match the main project, for example its Root directory and Release command. The main project's settings, workers, and schedules are not copied.
 
-Keep this page open. You fill in the variables in step 2, before the first deploy.
+Keep this page open. You fill in the variables in step 2, before you press any button.
 
-## Step 2: use test values
+## Step 2: fill in test values, then deploy
 
-The test project starts without the main project's variables, database, Valkey, or bucket. Fill in its variables under **Environment variable**. Every value comes from you, so you also decide which data this new code can touch.
+The test project starts without the main project's variables, database, Valkey, or bucket. Fill in its variables under **Environment variable**, following three rules:
 
-**Do not use the production database.** Unfinished code can change or delete user data, and a Release command such as `php artisan migrate --force` changes its tables right away. Create a separate database for testing, on Sakala if your workspace has a [database quota](/en/docs/database-terkelola) or at an [external provider](/en/docs/database-eksternal).
+- **Do not use the production database.** Unfinished code can change or delete user data, and a Release command such as `php artisan migrate --force` changes its tables right away. Create a separate database for testing, on Sakala if your workspace has a [database quota](/en/docs/database-terkelola) or at an [external provider](/en/docs/database-eksternal).
+- **Do not use production keys.** For payments, email, and other services, use the provider's test-mode keys. If you use **Tempel dari .env** (paste from .env), make sure it does not hold production values.
+- **Change variables that hold an address,** such as `APP_URL`, the API address, and the callback address for signing in with GitHub or Google. If `VITE_API_BASE_URL` still points at the production API, the test version changes real data.
 
-If the **Persiapan** (preparation) phase shows the database choices, **Pakai database yang sudah ada** (use an existing database) may list the main project's database, because one database can be attached to several projects. Do not choose that one. The same goes for attaching Valkey and buckets.
+Then press **Buat dan deploy** (create and deploy). From there it works like your [first deploy](/en/docs/deploy-pertama#step-5-the-deploy-stage).
 
-**Do not use production keys.** For payments, email, and other services, use the provider's test-mode keys. If you use **Tempel dari .env** (paste from .env), first check that it does not hold production values.
+If a **Persiapan** (preparation) phase appears after that, check it before pressing **Deploy sekarang** (deploy now). Variables from the repository's `.env.example` are already filled in there, so make sure none of them holds a production address or value. If Sakala offers a database, choose **Buat database baru untuk proyek ini** (create a new database for this project), or **Tanpa database** (no database) if you use an external provider.
 
-**Change variables that hold an address.** Examples are `APP_URL`, the API address, and the callback address for signing in with GitHub or Google. If `VITE_API_BASE_URL` still points at the production API, the test version changes real data.
-
-Once the variables are filled in, press **Buat dan deploy** (create and deploy). From there it works like your [first deploy](/en/docs/deploy-pertama#step-5-the-deploy-stage).
+You can also attach a managed database, Valkey, or bucket later through **Pasang ke proyek** (attach to a project) on its own page. One database can be attached to several projects, so do not attach the main project's to the test project.
 
 ## Step 3: try it and fix it
 
@@ -61,8 +61,10 @@ If **Auto-deploy** is on, a push to that branch updates the test project. If not
 ## Step 4: take the change to the live application
 
 1. If your change needs new variables, first add them to the main project with their production values.
-2. Merge your branch into `main` on GitHub.
-3. If the main project has **Auto-deploy** on, the merge deploys right away. If not, open the main project and press **Redeploy**.
+2. Wait until the test project's deployment has finished, then merge your branch into `main` on GitHub.
+3. If the main project has **Auto-deploy** on, the merge starts a new deployment. If it is off, or no deployment appears in **Riwayat** (history), press **Redeploy** in the main project.
+
+The waiting matters in a team workspace, because by default only one deployment is processed at a time. A push that arrives while that limit is reached is skipped, not queued.
 
 The main project runs its own deployment from `main`, with its own variables and database. So check the live application again once that deployment succeeds.
 
@@ -77,9 +79,9 @@ The project quota is free again right away. If you have another branch to try, y
 
 ## Limits
 
-- **It uses the workspace's quota.** The default is 3 projects in a personal workspace and 2 in a team workspace. Running containers and builds per hour are shared with your other projects too. All the numbers are in [Pilot Limits](/en/docs/batas-pilot).
+- **It uses the workspace's quota.** The default is 3 projects in a personal workspace and 2 in a team workspace. Running containers, simultaneous deployments, and builds per hour are shared with your other projects too. When the container limit is reached, a sleeping main project cannot wake up, so delete the test project once you are done. All the numbers are in [Pilot Limits](/en/docs/batas-pilot).
 - **One project, one branch, one `sakala.app` address.** To try two branches at the same time, you need two test projects.
-- **It does not follow pull requests.** Opening a pull request does not create a test project, and closing or merging one does not delete it. The test project keeps running even after its branch is deleted on GitHub.
+- **It does not follow pull requests.** Opening a pull request does not create a test project, and closing or merging one does not delete it. If its branch is deleted on GitHub, the test project keeps running its last version, but cannot be deployed again from that branch.
 - **Auto-deploy only works for repositories from the GitHub App.** A project from **URL GitHub publik** (public GitHub URL) deploys through **Redeploy**.
 
 ## Next steps

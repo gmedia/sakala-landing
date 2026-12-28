@@ -35,21 +35,21 @@ Untuk perubahan kecil yang sudah kamu coba di laptop, proyek uji biasanya tidak 
 4. Nyalakan **Auto-deploy** kalau setiap push ke branch itu harus langsung di-deploy.
 5. Buka **Pengaturan lanjutan**, lalu samakan isinya dengan proyek utama, misalnya Root directory dan Release command. Pengaturan, worker, dan jadwal proyek utama tidak ikut tersalin.
 
-Biarkan halaman ini terbuka. Variabelnya diisi di langkah 2, sebelum deploy pertama.
+Biarkan halaman ini terbuka. Variabelnya diisi di langkah 2, sebelum kamu menekan tombol apa pun.
 
-## Langkah 2: pakai nilai uji
+## Langkah 2: isi nilai uji, lalu deploy
 
-Proyek uji mulai tanpa variabel, database, Valkey, atau bucket dari proyek utama. Isi variabelnya di bagian **Environment variable**. Semua nilainya dari kamu, jadi kamu juga yang menentukan data mana yang bisa disentuh kode baru ini.
+Proyek uji mulai tanpa variabel, database, Valkey, atau bucket dari proyek utama. Isi variabelnya di bagian **Environment variable**, dengan tiga aturan:
 
-**Jangan pakai database production.** Kode yang belum selesai bisa mengubah atau menghapus data pengguna, dan Release command seperti `php artisan migrate --force` langsung mengubah tabelnya. Buat database lain untuk uji, di Sakala kalau workspace-mu punya [kuota database](/docs/database-terkelola) atau di [penyedia luar](/docs/database-eksternal).
+- **Jangan pakai database production.** Kode yang belum selesai bisa mengubah atau menghapus data pengguna, dan Release command seperti `php artisan migrate --force` langsung mengubah tabelnya. Buat database lain untuk uji, di Sakala kalau workspace-mu punya [kuota database](/docs/database-terkelola) atau di [penyedia luar](/docs/database-eksternal).
+- **Jangan pakai key production.** Untuk pembayaran, email, dan layanan lain, pakai key mode uji dari penyedianya. Kalau kamu memakai **Tempel dari .env**, pastikan isinya bukan nilai production.
+- **Ganti variabel yang berisi alamat,** misalnya `APP_URL`, alamat API, dan alamat kembali untuk login GitHub atau Google. Kalau `VITE_API_BASE_URL` masih menunjuk API production, versi uji akan mengubah data sungguhan.
 
-Kalau tahap **Persiapan** menampilkan pilihan database, **Pakai database yang sudah ada** bisa menampilkan database proyek utama, karena satu database boleh dipasang ke beberapa proyek. Jangan pilih database itu. Hal yang sama berlaku saat memasang Valkey dan bucket.
+Lalu tekan **Buat dan deploy**. Kelanjutannya sama seperti [deploy pertama](/docs/deploy-pertama#langkah-5-tahap-deploy).
 
-**Jangan pakai key production.** Untuk pembayaran, email, dan layanan lain, pakai key mode uji dari penyedianya. Kalau kamu memakai **Tempel dari .env**, periksa dulu apakah isinya bukan nilai production.
+Kalau setelah itu muncul tahap **Persiapan**, periksa dulu sebelum menekan **Deploy sekarang**. Variabel dari `.env.example` di repository sudah terisi di sana, jadi pastikan tidak ada alamat atau nilai production. Kalau Sakala menawarkan database, pilih **Buat database baru untuk proyek ini**, atau **Tanpa database** kalau kamu memakai penyedia luar.
 
-**Ganti variabel yang berisi alamat.** Contohnya `APP_URL`, alamat API, dan alamat kembali untuk login GitHub atau Google. Kalau `VITE_API_BASE_URL` masih menunjuk API production, tampilan uji akan mengubah data sungguhan.
-
-Setelah variabelnya terisi, tekan **Buat dan deploy**. Kelanjutannya sama seperti [deploy pertama](/docs/deploy-pertama#langkah-5-tahap-deploy).
+Database terkelola, Valkey, dan bucket juga bisa dipasang nanti lewat **Pasang ke proyek** di halamannya masing-masing. Satu database bisa dipasang ke beberapa proyek, jadi jangan memasang milik proyek utama ke proyek uji.
 
 ## Langkah 3: coba dan perbaiki
 
@@ -60,8 +60,10 @@ Kalau **Auto-deploy** menyala, push ke branch itu memperbarui proyek uji. Kalau 
 ## Langkah 4: bawa perubahan ke aplikasi live
 
 1. Kalau perubahanmu butuh variabel baru, tambahkan dulu di proyek utama dengan nilai production.
-2. Merge branch-mu ke `main` di GitHub.
-3. Kalau **Auto-deploy** proyek utama menyala, merge itu langsung di-deploy. Kalau tidak, buka proyek utama lalu tekan **Redeploy**.
+2. Tunggu sampai deployment proyek uji selesai, lalu merge branch-mu ke `main` di GitHub.
+3. Kalau **Auto-deploy** proyek utama menyala, merge itu memulai deployment baru. Kalau mati, atau deployment-nya tidak muncul di **Riwayat**, tekan **Redeploy** di proyek utama.
+
+Langkah menunggu itu penting di workspace tim, karena bawaannya hanya satu deployment yang diproses bersamaan. Push yang datang saat batas itu penuh dilewati, bukan mengantre.
 
 Proyek utama menjalankan deployment-nya sendiri dari `main`, dengan variabel dan database miliknya. Jadi periksa lagi aplikasi live setelah deployment berhasil.
 
@@ -76,9 +78,9 @@ Kuota proyeknya langsung bisa dipakai lagi. Kalau kamu masih punya branch lain u
 
 ## Batasnya
 
-- **Memakai kuota workspace.** Bawaannya 3 proyek di workspace pribadi dan 2 di workspace tim. Container yang berjalan dan build per jam juga dihitung bersama proyek lain. Angka lengkapnya ada di [Batas Pilot](/docs/batas-pilot).
+- **Memakai kuota workspace.** Bawaannya 3 proyek di workspace pribadi dan 2 di workspace tim. Container yang berjalan, deployment bersamaan, dan build per jam juga dihitung bersama proyek lain. Kalau batas container penuh, proyek utama yang sedang tidur tidak bisa bangun, jadi hapus proyek uji begitu selesai. Angka lengkapnya ada di [Batas Pilot](/docs/batas-pilot).
 - **Satu proyek, satu branch, satu alamat `sakala.app`.** Untuk mencoba dua branch bersamaan, kamu butuh dua proyek uji.
-- **Tidak mengikuti pull request.** Membuka pull request tidak membuat proyek uji, dan menutup atau me-merge-nya tidak menghapus proyek itu. Proyek uji tetap berjalan walaupun branch-nya sudah dihapus di GitHub.
+- **Tidak mengikuti pull request.** Membuka pull request tidak membuat proyek uji, dan menutup atau me-merge-nya tidak menghapus proyek itu. Kalau branch-nya dihapus di GitHub, proyek uji tetap berjalan dengan versi terakhirnya, tetapi tidak bisa di-deploy ulang dari branch itu.
 - **Auto-deploy hanya untuk repository dari GitHub App.** Proyek dari **URL GitHub publik** di-deploy lewat **Redeploy**.
 
 ## Langkah berikutnya
