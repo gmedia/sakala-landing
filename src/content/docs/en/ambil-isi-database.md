@@ -13,7 +13,7 @@ By the end of this guide you have one file, `shop.dump`, that holds your entire 
 
 A managed database is reachable only from projects running on Sakala. That is why `pg_dump`, PostgreSQL's own export tool, cannot run from your laptop. This guide runs it in a temporary project that you delete afterwards. Your main application needs no changes and keeps running.
 
-> **Status as of 29 December 2026.** We ran every command on this page on our own computer, with PostgreSQL 18, the same access rules as on Sakala, and a database of about 150 MB. The full path on Sakala itself has not been tried yet.
+> **Status as of 29 December 2026.** We ran the commands that send, download, check, and restore the file on our own computer, with PostgreSQL 18, the same access rules as on Sakala, and a database of about 150 MB. The full path on Sakala itself has not been tried yet.
 
 ## When to use it
 
@@ -100,7 +100,7 @@ Open the temporary project's page and press **Deploy sekarang** (deploy now).
 [release] SHA-256: 286928098a5a09a9607670ef3d4ac6c3db2fed8add124d0376fea7f8e9529697
 ```
 
-They say that it dumps the database, reads the file back in full, uploads it, and is done, followed by the size and checksum. Write down the file name and the SHA-256. If the release command fails, no file reaches the bucket. To take the latest content later, press **Redeploy**.
+They say that it dumps the database, reads the file back in full, uploads it, and is done, followed by the size and checksum. Write down the file name and the SHA-256. If part of the name shows as `[REDACTED]`, look up the full name in the bucket. If the release command fails, no file reaches the bucket. To take the latest content later, press **Redeploy**.
 
 **Way B.** Wait until the deployment succeeds. The project's address shows a single sentence, which is normal.
 
@@ -137,11 +137,11 @@ docker run --rm -v "$PWD:/data:ro" postgres:18-alpine sha256sum /data/shop.dump
 read -rs TOKEN
 ```
 
-Replace the address with your project's:
+Copy the address from the temporary project's page in the Console and put it in place of `YOUR-PROJECT-ADDRESS`. Do not guess it from the project name, because Sakala may add a number to it. With a wrong address, your token goes to someone else's project.
 
 ```bash
 printf 'Authorization: Bearer %s\n' "$TOKEN" |
-  curl --fail -H @- -o shop.dump https://database-copy.sakala.app/download
+  curl --fail --proto '=https' -H @- -o shop.dump https://YOUR-PROJECT-ADDRESS/download
 unset TOKEN
 ```
 
@@ -212,7 +212,7 @@ When you are done, `docker rm -f -v shop-local` removes that PostgreSQL and its 
 
 ## Restoring at another provider
 
-1. Create an **empty** database at the other provider. Pick PostgreSQL 18 if it is offered.
+1. Create an **empty** database at the other provider. It has to be PostgreSQL 17 or newer, preferably 18.
 2. If you use the `vector` extension, turn it on there first, usually in the provider's panel or with `CREATE EXTENSION vector;`. The restore installs the other extensions itself, as long as the provider allows it.
 3. Keep the target database's address in a variable. Paste the address after running this, then press Enter:
 
@@ -234,7 +234,7 @@ The restore succeeded when it prints **Done**. If it stops halfway, empty the ta
 
 - **Roles and ownership.** The user on Sakala has a random name, `p_` followed by letters and digits, that exists nowhere else. `--no-owner` gives every table to the user doing the restore, and `--no-acl` skips the old privileges.
 - **Extensions.** `permission denied to create extension` means that extension has to be turned on through the provider first. The `COMMENT - EXTENSION` filter is needed because an ordinary user may not change the description of an extension an admin owns, and the restore would stop there.
-- **Versions.** `pg_restore` 16 and older reject this file with `unsupported version`. The command above always uses version 18.
+- **Versions.** `pg_restore` 16 and older reject this file with `unsupported version`. The command above always uses version 18. If the target server itself is 16 or older, the restore stops with `unrecognized configuration parameter "transaction_timeout"`.
 
 Finally, compare the number of rows in a few tables with your old application, then point your application's `DATABASE_URL` at the new database.
 
@@ -246,16 +246,18 @@ Finally, compare the number of rows in a few tables with your old application, t
 
 ## When it fails
 
-| Message                                                | What to do                                                                                                                |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| `database belum dipasang` or `bucket belum diatur`     | The database or bucket is not attached. Repeat [step 2](#step-2-attach-the-database), then press **Redeploy**             |
-| `too many connections`                                 | All five database connections are in use. Try again when your application is quiet                                        |
-| `canceling statement due to lock timeout`              | A table is being changed, for example by a migration. Try again when it is done                                           |
-| `query would be affected by row-level security policy` | Run `ALTER TABLE table_name NO FORCE ROW LEVEL SECURITY` in a migration, take the content out, then turn it back on       |
-| `curl` with status `401`                               | Wrong token. Paste it again without spaces                                                                                |
-| `curl` with status `409`                               | Another download is still running. Wait until it finishes                                                                 |
-| `curl` with status `502`                               | `pg_dump` failed. Set **Release command** to `./dump.sh > /dev/null`, press **Redeploy**, and read the reason in **Logs** |
-| `curl` with status `503`                               | The project is asleep. Open its address in a browser, then try again                                                      |
+| Message                                                | What to do                                                                                                                  |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `database belum dipasang` or `bucket belum diatur`     | The database or bucket is not attached. Repeat [step 2](#step-2-attach-the-database), then press **Redeploy**               |
+| `too many connections`                                 | All five database connections are in use. Try again when your application is quiet                                          |
+| `canceling statement due to lock timeout`              | A table is being changed, for example by a migration. Try again when it is done                                             |
+| `query would be affected by row-level security policy` | Run `ALTER TABLE table_name NO FORCE ROW LEVEL SECURITY` in a migration, take the content out, then turn it back on         |
+| `403` or `AccessDenied` during the upload              | The access key is wrong or may not write to that bucket                                                                     |
+| `connection refused` during the upload                 | The S3 address is wrong, or uses a port that cannot be reached from Sakala. Use an `https://` address without a port number |
+| `curl` with status `401`                               | Wrong token. Paste it again without spaces                                                                                  |
+| `curl` with status `409`                               | Another download is still running. Wait until it finishes                                                                   |
+| `curl` with status `502`                               | `pg_dump` failed. Set **Release command** to `./dump.sh > /dev/null`, press **Redeploy**, and read the reason in **Logs**   |
+| `curl` with status `503`                               | The project is asleep. Open its address in a browser, then try again                                                        |
 
 Never write a release command that prints the output of `pg_dump` to the screen. A release command's output goes to the deployment log, so your database would be stored there.
 

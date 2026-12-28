@@ -12,7 +12,7 @@ Di akhir panduan ini kamu punya satu berkas, `toko.dump`, yang berisi seluruh [d
 
 Alamat database terkelola hanya bisa dijangkau dari proyek yang berjalan di Sakala. Karena itu `pg_dump`, alat ekspor bawaan PostgreSQL, tidak bisa dijalankan dari laptop. Panduan ini menjalankannya di proyek sementara, yang kamu hapus setelah selesai. Aplikasi utamamu tidak perlu diubah dan tetap berjalan.
 
-> **Status per 29 Desember 2026.** Semua perintah di halaman ini sudah dijalankan di komputer kami dengan PostgreSQL 18, aturan akses yang sama seperti di Sakala, dan database sekitar 150 MB. Jalur lengkapnya di Sakala sendiri belum dicoba.
+> **Status per 29 Desember 2026.** Perintah untuk mengirim, mengunduh, memeriksa, dan memulihkan berkas sudah dijalankan di komputer kami dengan PostgreSQL 18, aturan akses yang sama seperti di Sakala, dan database sekitar 150 MB. Jalur lengkapnya di Sakala sendiri belum dicoba.
 
 ## Kapan memakainya
 
@@ -99,7 +99,7 @@ Buka halaman proyek sementara, lalu tekan **Deploy sekarang**.
 [release] SHA-256: 286928098a5a09a9607670ef3d4ac6c3db2fed8add124d0376fea7f8e9529697
 ```
 
-Catat nama berkas dan SHA-256-nya. Kalau perintah rilisnya gagal, tidak ada berkas yang masuk ke bucket. Untuk mengambil isi terbaru nanti, tekan **Redeploy**.
+Catat nama berkas dan SHA-256-nya. Kalau sebagian namanya tertulis `[REDACTED]`, lihat nama lengkapnya di bucket. Kalau perintah rilisnya gagal, tidak ada berkas yang masuk ke bucket. Untuk mengambil isi terbaru nanti, tekan **Redeploy**.
 
 **Cara B.** Tunggu sampai deployment berhasil. Alamat proyeknya hanya menampilkan satu kalimat, dan itu wajar.
 
@@ -136,11 +136,11 @@ docker run --rm -v "$PWD:/data:ro" postgres:18-alpine sha256sum /data/toko.dump
 read -rs TOKEN
 ```
 
-Ganti alamatnya dengan alamat proyekmu:
+Salin alamat dari halaman proyek sementara di Console, lalu ganti `ALAMAT-PROYEKMU` dengan alamat itu. Jangan menebaknya dari nama proyek, karena Sakala bisa menambahkan angka di belakangnya. Kalau alamatnya salah, tokenmu terkirim ke proyek orang lain.
 
 ```bash
 printf 'Authorization: Bearer %s\n' "$TOKEN" |
-  curl --fail -H @- -o toko.dump https://ambil-database.sakala.app/download
+  curl --fail --proto '=https' -H @- -o toko.dump https://ALAMAT-PROYEKMU/download
 unset TOKEN
 ```
 
@@ -211,7 +211,7 @@ Setelah selesai, `docker rm -f -v toko-lokal` menghapus PostgreSQL itu beserta d
 
 ## Memulihkan di penyedia lain
 
-1. Buat database **kosong** di penyedia tujuan. Pilih PostgreSQL 18 kalau ada.
+1. Buat database **kosong** di penyedia tujuan. Versinya harus PostgreSQL 17 atau lebih baru, dan sebaiknya 18.
 2. Kalau kamu memakai extension `vector`, nyalakan dulu di sana, biasanya lewat panel penyedia atau dengan `CREATE EXTENSION vector;`. Extension lain dipasang sendiri saat pemulihan, asalkan penyedianya mengizinkan.
 3. Simpan alamat database tujuan ke variabel. Tempel alamatnya setelah menjalankan perintah ini, lalu tekan Enter:
 
@@ -233,7 +233,7 @@ Pemulihan berhasil kalau muncul **Selesai**. Kalau berhenti di tengah, kosongkan
 
 - **Role dan kepemilikan.** User di Sakala bernama acak, `p_` diikuti huruf dan angka, dan tidak ada di tempat lain. `--no-owner` membuat semua tabel menjadi milik user yang memulihkan, dan `--no-acl` melewati hak akses lama.
 - **Extension.** `permission denied to create extension` berarti extension itu harus dinyalakan dulu lewat penyedianya. Penyaring `COMMENT - EXTENSION` dibutuhkan karena user biasa tidak boleh mengubah keterangan extension milik admin, dan pemulihannya akan berhenti di situ.
-- **Versi.** `pg_restore` versi 16 ke bawah menolak berkas ini dengan `unsupported version`. Perintah di atas selalu memakai versi 18.
+- **Versi.** `pg_restore` versi 16 ke bawah menolak berkas ini dengan `unsupported version`. Perintah di atas selalu memakai versi 18. Kalau server tujuannya yang versi 16 ke bawah, pemulihan berhenti dengan `unrecognized configuration parameter "transaction_timeout"`.
 
 Terakhir, bandingkan jumlah baris di beberapa tabel dengan aplikasi lama, lalu ganti `DATABASE_URL` aplikasimu ke database baru.
 
@@ -251,6 +251,8 @@ Terakhir, bandingkan jumlah baris di beberapa tabel dengan aplikasi lama, lalu g
 | `too many connections`                                 | Lima koneksi database sedang terpakai. Coba lagi saat aplikasimu sepi                                                        |
 | `canceling statement due to lock timeout`              | Ada tabel yang sedang diubah, misalnya oleh migration. Coba lagi setelah selesai                                             |
 | `query would be affected by row-level security policy` | Jalankan `ALTER TABLE nama_tabel NO FORCE ROW LEVEL SECURITY` lewat migration, ambil isinya, lalu nyalakan lagi              |
+| `403` atau `AccessDenied` saat mengunggah              | Access key salah atau tidak boleh menulis ke bucket itu                                                                      |
+| `connection refused` saat mengunggah                   | Alamat S3 salah, atau memakai port yang tidak bisa dijangkau dari Sakala. Pakai alamat `https://` tanpa nomor port           |
 | `curl` dengan status `401`                             | Token salah. Tempel ulang tanpa spasi                                                                                        |
 | `curl` dengan status `409`                             | Unduhan lain masih berjalan. Tunggu sampai selesai                                                                           |
 | `curl` dengan status `502`                             | `pg_dump` gagal. Isi **Release command** dengan `./dump.sh > /dev/null`, tekan **Redeploy**, lalu baca alasannya di **Logs** |
