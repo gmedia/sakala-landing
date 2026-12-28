@@ -131,7 +131,7 @@ For large files, SDKs usually send them in parts through a _multipart upload_. T
 
 Detaching a bucket on the bucket page disconnects it from the project. Its contents stay, and that project stops receiving its variables after the next redeploy.
 
-A bucket still attached to a project cannot be deleted. Detach it from every project first, then delete the bucket from its settings by typing its name. Deleting a bucket immediately removes every file in it, along with its key, from the storage server, and it cannot be undone from the Console. Copies remain in backups for up to about 14 days.
+A bucket still attached to a project cannot be deleted. If you still need its contents, [copy them first](#copying-a-buckets-contents). Then detach it from every project and delete the bucket from its settings by typing its name. Deleting a bucket immediately removes every file in it, along with its key, from the storage server, and it cannot be undone from the Console. Copies remain in backups for up to about 14 days.
 
 Deleting a project does not delete its bucket; the bucket is only detached. Deleting your account deletes every bucket in your personal workspace. A team that still has buckets cannot be deleted until its buckets are.
 
@@ -146,14 +146,154 @@ The backup copies every object as an ordinary file, which brings two limits:
 - Keys that cannot be files are skipped and not backed up. Examples are folder markers ending in `/`, such as `folder/`, and a key that is also the prefix of another key, such as `a` next to `a/b`. Avoid these two kinds of key. You do not need folder markers, because S3 folders come from the `/` inside keys on their own.
 - Object metadata is not kept. After a restore, each file's `Content-Type` is guessed from its extension. Setting `Content-Type` on upload is still fine and useful for normal use, but the value may change after a restore. So give files an extension that matches their content, such as `.jpg` or `.pdf`.
 
-There is no button to download a bucket's contents or restore it in the Console yet. If a bucket needs to be restored from a backup, a maintainer does it, and restores are not guaranteed during the pilot. Questions about this can be asked in [GitHub Discussions, Q&A category](https://github.com/gmedia/sakala/discussions/categories/q-a). Discussions are public, so do not post your secret key or file contents there. You can still copy a bucket's contents yourself at any time with ordinary S3 tools from your laptop, using the keys from **Untuk .env di laptop**.
+There is no button to download a bucket's contents or restore it in the Console yet. If a bucket needs to be restored from a backup, a maintainer does it, and restores are not guaranteed during the pilot. Questions about this can be asked in [GitHub Discussions, Q&A category](https://github.com/gmedia/sakala/discussions/categories/q-a). Discussions are public, so do not post your secret key or file contents there. You can still copy a bucket's contents yourself at any time, see [Copying a bucket's contents](#copying-a-buckets-contents).
+
+## Copying a bucket's contents
+
+You can copy every file in your bucket at any time to your own computer or to another S3 provider, for example as your own backup or before leaving Sakala. This guide uses [rclone](https://rclone.org), an open source program that copies files to and from S3 storage. Apart from installing rclone and opening its configuration file, the commands are the same on Linux, macOS, and PowerShell on Windows.
+
+You need to be the workspace owner, because only the owner can see the secret key. The same key can also write and delete files, so watch the order: in every command, the source comes first, then the destination.
+
+### 1. Install rclone
+
+Pick the one for your operating system. All three are official methods from the [rclone installation page](https://rclone.org/install/).
+
+Linux:
+
+```bash
+sudo -v ; curl https://rclone.org/install.sh | sudo bash
+```
+
+macOS, with [Homebrew](https://brew.sh):
+
+```bash
+brew install rclone
+```
+
+Windows, in PowerShell:
+
+```powershell
+winget install Rclone.Rclone
+```
+
+Open a new terminal, then run `rclone version` to make sure rclone is installed.
+
+### 2. Put the key in the configuration file
+
+Do not type the secret key inside a command, because terminals keep a history of commands. Put the key in rclone's configuration file instead. The first command creates that file if it does not exist yet, the second shows where it is:
+
+```bash
+rclone config touch
+rclone config file
+```
+
+The message `not found - using defaults` is normal the first time.
+
+Open the file. On Linux and macOS:
+
+```bash
+nano ~/.config/rclone/rclone.conf
+```
+
+On Windows:
+
+```powershell
+notepad "$env:APPDATA\rclone\rclone.conf"
+```
+
+Paste this block at the very bottom, then replace the values with the ones in the **Koneksi** (connection) card on the bucket page. **Secret access key** only becomes visible after you press **Tampilkan secret key** (show secret key).
+
+```ini
+[sakala]
+type = s3
+provider = Other
+endpoint = https://s3.sakala.app
+region = us-east-1
+force_path_style = true
+no_check_bucket = true
+access_key_id = YOUR_ACCESS_KEY_ID
+secret_access_key = YOUR_SECRET_ACCESS_KEY
+```
+
+The `no_check_bucket` line stops rclone from trying to create the bucket when it uploads, because a Sakala bucket key is not allowed to.
+
+The secret key is stored in this file as plain text. Do not copy the file into a repository or send it to anyone.
+
+### 3. Copy to your computer
+
+Open a terminal in a folder that has enough free space and is not part of a repository. Replace `BUCKET_NAME` with the **Bucket** value in the **Koneksi** card, which starts with `b-`, not the name you chose yourself in Sakala.
+
+```bash
+rclone size sakala:BUCKET_NAME
+rclone copy sakala:BUCKET_NAME ./bucket-copy --progress
+```
+
+The first command shows the number of files (`Total objects`) and their size. The second copies everything into the `bucket-copy` folder. If the connection drops, run the same command again; files that already finished are skipped.
+
+Use `copy`, not `sync`. `rclone sync` makes the destination identical to the source, so it **deletes** files at the destination that are not in the source. A file deleted from the bucket would disappear from your backup too. If source and destination get swapped, a `sync` from an empty folder empties the bucket.
+
+`copy` does not delete, but it does overwrite a file of the same name whose content has changed. To keep several backups, use a new folder each time, for example `./bucket-copy-2026-12-28`.
+
+### 4. Check the result
+
+```bash
+rclone check sakala:BUCKET_NAME ./bucket-copy --one-way --download
+```
+
+Your copy is complete when it prints `0 differences found` and the number of `matching files` equals `Total objects` from step 3. This command downloads the bucket's contents once more and compares them with your copy. Without `--download`, some large files may only be compared by size. `--one-way` keeps older files that exist only in your copy from counting as errors.
+
+Files your application uploads or deletes while you are copying can make the numbers differ. If you are leaving, stop uploads in your application first, then repeat steps 3 and 4.
+
+### Copying to another S3 provider
+
+Create an empty bucket at the other provider, then add a second block named `[destination]` to the same configuration file. Fill in `provider`, `endpoint`, `region`, and the keys by following [rclone's instructions for that provider](https://rclone.org/s3/). Also add `no_check_bucket = true`, because you already created the bucket.
+
+```bash
+rclone copy sakala:BUCKET_NAME destination:DESTINATION_BUCKET --metadata --progress
+rclone check sakala:BUCKET_NAME destination:DESTINATION_BUCKET --one-way --download
+```
+
+All data passes through your computer, so files are downloaded and then uploaded again. Once the result matches, change your application's variables as described in [File Storage](/en/docs/penyimpanan-file).
+
+### What is not copied
+
+- **Old versions.** A managed bucket keeps only the latest version of each file. A file that was overwritten or deleted can no longer be copied.
+- **Access settings and temporary links.** Decide yourself who may open the files at the destination. Temporary links you already shared keep pointing at the bucket on Sakala.
+- **Metadata, when copying to a computer.** File contents, names, and times come along, but `Content-Type`, `Cache-Control`, and your own metadata do not. To another S3 provider, all three come along because of `--metadata`.
+- **Folder markers,** which are empty objects whose name ends in `/`. The files inside those folders are still copied.
+- **Files whose names differ only in upper and lower case,** such as `Photo.jpg` and `photo.jpg`. Windows, and macOS with its default settings, can store only one of them. rclone prints `Duplicate object found in source` and still counts the run as successful, so compare the number of files in step 4. In that case, copy from Linux or straight to another S3 provider.
+- **A key that is also the prefix of another key,** such as `a` next to `a/b`, when copying to a computer. rclone reports `not a directory` for that file.
+
+On Windows, characters that are not allowed in file names, such as `:` and `?`, are replaced with similar-looking ones. rclone turns them back into the original name when the files are copied back to a bucket.
+
+### Copying back to the bucket
+
+Swap the order. Run it with `--dry-run` first to see what would be copied without changing anything:
+
+```bash
+rclone copy ./bucket-copy sakala:BUCKET_NAME --dry-run
+rclone copy ./bucket-copy sakala:BUCKET_NAME --progress
+rclone check ./bucket-copy sakala:BUCKET_NAME --one-way --download
+```
+
+Files of the same name in the bucket are overwritten, even when the one in the bucket is newer. If you only want to fill in missing files, add `--ignore-existing` to both `copy` commands. The [bucket quota](#quota-and-limits) still applies, and `Content-Type` is guessed from each file's extension.
+
+### When you are done
+
+Remove the key from your computer if you no longer need it:
+
+```bash
+rclone config delete sakala
+```
+
+The copied folder may contain your users' data, so keep it somewhere only you can open. If someone else may have seen the secret key, [replace it](#replacing-the-secret-key).
 
 ## Not supported yet
 
 - **Public buckets.** Every bucket is private, with no anonymous access and no bucket policy.
 - **Static website hosting** from a bucket.
 - **Direct uploads from the browser** to the bucket, because CORS settings are not available yet. For now, send uploads to your application, and let the application store them in the bucket.
-- **Downloading bucket contents and self-service restores** from the Console.
+- **Downloading bucket contents and self-service restores** from the Console. To download, follow [Copying a bucket's contents](#copying-a-buckets-contents).
 - **More than one bucket per project.**
 
 The reasoning behind these limits is in [ADR-021](/en/docs/proyek/adr#adr-021--managed-object-storage-for-projects).

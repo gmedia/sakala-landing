@@ -19,6 +19,11 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Added
+
+- Panduan Bucket Terkelola (id dan en): menyalin isi bucket ke komputer atau ke
+  penyedia S3 lain dengan rclone, memeriksa hasilnya, dan menyalinnya kembali.
+
 ### Fixed
 
 - Dokumen Security, MVP, dan Batas Pilot: lalu lintas keluar container sudah

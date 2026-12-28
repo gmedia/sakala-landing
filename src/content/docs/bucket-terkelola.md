@@ -130,7 +130,7 @@ Untuk berkas besar, SDK biasanya mengirimnya per bagian lewat _multipart upload_
 
 Melepas bucket di halaman bucket memutusnya dari proyek. Isinya tetap ada, dan proyek itu berhenti menerima variabelnya setelah redeploy berikutnya.
 
-Bucket yang masih terpasang ke proyek tidak bisa dihapus. Lepas dulu dari semua proyek, lalu hapus bucket dari pengaturannya dengan mengetik ulang namanya. Menghapus bucket langsung menghapus semua berkas di dalamnya beserta kuncinya dari server penyimpanan, dan tidak bisa dibatalkan dari Console. Salinannya tetap ada di backup sampai sekitar 14 hari.
+Bucket yang masih terpasang ke proyek tidak bisa dihapus. Kalau isinya masih kamu butuhkan, [salin dulu](#menyalin-isi-bucket). Lalu lepas dari semua proyek dan hapus bucket dari pengaturannya dengan mengetik ulang namanya. Menghapus bucket langsung menghapus semua berkas di dalamnya beserta kuncinya dari server penyimpanan, dan tidak bisa dibatalkan dari Console. Salinannya tetap ada di backup sampai sekitar 14 hari.
 
 Menghapus proyek tidak menghapus bucket-nya; bucket hanya dilepas. Menghapus akun menghapus semua bucket di workspace pribadimu. Tim yang masih punya bucket tidak bisa dihapus sampai bucket-nya dihapus.
 
@@ -145,14 +145,154 @@ Backup menyalin setiap objek sebagai berkas biasa, dan itu membawa dua batasan:
 - Key yang tidak bisa menjadi berkas dilewati dan tidak ikut di-backup. Contohnya penanda folder yang diakhiri `/`, misalnya `folder/`, dan key yang sekaligus menjadi awalan key lain, misalnya `a` di samping `a/b`. Hindari dua bentuk key ini. Kamu tidak butuh penanda folder, karena di S3 folder terbentuk sendiri dari `/` di dalam key.
 - Metadata objek tidak ikut tersimpan. Setelah dipulihkan, `Content-Type` setiap berkas ditebak dari ekstensinya. Mengisi `Content-Type` saat upload tetap boleh dan berguna untuk pemakaian biasa, tetapi nilainya bisa berubah setelah pemulihan. Jadi beri berkas ekstensi yang sesuai isinya, misalnya `.jpg` atau `.pdf`.
 
-Belum ada tombol unduh isi bucket atau pemulihan di Console. Kalau isi bucket perlu dipulihkan dari backup, maintainer yang melakukannya, dan selama pilot pemulihan belum dijamin. Pertanyaan soal ini bisa diajukan di [GitHub Discussions, kategori Q&A](https://github.com/gmedia/sakala/discussions/categories/q-a). Discussions bisa dibaca publik, jadi jangan menulis secret key atau isi berkasmu di sana. Kamu sendiri tetap bisa menyalin isi bucket kapan saja dengan alat S3 biasa dari laptop, memakai kunci dari **Untuk .env di laptop**.
+Belum ada tombol unduh isi bucket atau pemulihan di Console. Kalau isi bucket perlu dipulihkan dari backup, maintainer yang melakukannya, dan selama pilot pemulihan belum dijamin. Pertanyaan soal ini bisa diajukan di [GitHub Discussions, kategori Q&A](https://github.com/gmedia/sakala/discussions/categories/q-a). Discussions bisa dibaca publik, jadi jangan menulis secret key atau isi berkasmu di sana. Kamu sendiri tetap bisa menyalin isi bucket kapan saja, lihat [Menyalin isi bucket](#menyalin-isi-bucket).
+
+## Menyalin isi bucket
+
+Kamu bisa menyalin semua berkas di bucket kapan saja ke komputermu atau ke penyedia S3 lain, misalnya sebagai cadangan sendiri atau sebelum pindah dari Sakala. Panduan ini memakai [rclone](https://rclone.org), program open source untuk menyalin berkas dari dan ke penyimpanan S3. Selain memasang rclone dan membuka berkas konfigurasinya, perintahnya sama di Linux, macOS, dan PowerShell di Windows.
+
+Kamu harus pemilik workspace, karena hanya pemilik yang bisa melihat secret key. Kunci yang sama juga bisa menulis dan menghapus berkas, jadi perhatikan urutannya: di setiap perintah, sumber ditulis lebih dulu, lalu tujuan.
+
+### 1. Pasang rclone
+
+Pilih satu sesuai sistem operasimu. Ketiganya cara resmi dari [halaman pemasangan rclone](https://rclone.org/install/).
+
+Linux:
+
+```bash
+sudo -v ; curl https://rclone.org/install.sh | sudo bash
+```
+
+macOS, dengan [Homebrew](https://brew.sh):
+
+```bash
+brew install rclone
+```
+
+Windows, di PowerShell:
+
+```powershell
+winget install Rclone.Rclone
+```
+
+Buka terminal baru, lalu jalankan `rclone version` untuk memastikan rclone sudah terpasang.
+
+### 2. Simpan kunci di berkas konfigurasi
+
+Jangan mengetik secret key di dalam perintah, karena terminal menyimpan riwayat perintah. Taruh kuncinya di berkas konfigurasi rclone. Perintah pertama membuat berkas itu kalau belum ada, yang kedua menampilkan letaknya:
+
+```bash
+rclone config touch
+rclone config file
+```
+
+Pesan `not found - using defaults` saat pertama kali dijalankan itu wajar.
+
+Buka berkas itu. Di Linux dan macOS:
+
+```bash
+nano ~/.config/rclone/rclone.conf
+```
+
+Di Windows:
+
+```powershell
+notepad "$env:APPDATA\rclone\rclone.conf"
+```
+
+Tempel blok ini di baris paling bawah, lalu ganti nilainya dengan yang ada di kartu **Koneksi** di halaman bucket. **Secret access key** baru terlihat setelah kamu menekan **Tampilkan secret key**.
+
+```ini
+[sakala]
+type = s3
+provider = Other
+endpoint = https://s3.sakala.app
+region = us-east-1
+force_path_style = true
+no_check_bucket = true
+access_key_id = ISI_ACCESS_KEY_ID
+secret_access_key = ISI_SECRET_ACCESS_KEY
+```
+
+Baris `no_check_bucket` mencegah rclone mencoba membuat bucket saat mengunggah, karena kunci bucket Sakala tidak punya izin itu.
+
+Secret key tersimpan di berkas ini sebagai teks biasa. Jangan menyalin berkasnya ke repository atau mengirimnya ke orang lain.
+
+### 3. Salin ke komputer
+
+Buka terminal di folder yang ruang kosongnya cukup dan bukan bagian dari repository. Ganti `NAMA_BUCKET` dengan nilai **Bucket** di kartu **Koneksi**, yang berawalan `b-`, bukan nama yang kamu buat sendiri di Sakala.
+
+```bash
+rclone size sakala:NAMA_BUCKET
+rclone copy sakala:NAMA_BUCKET ./salinan-bucket --progress
+```
+
+Perintah pertama menampilkan jumlah berkas (`Total objects`) dan ukurannya. Perintah kedua menyalin semuanya ke folder `salinan-bucket`. Kalau koneksi terputus, jalankan lagi perintah yang sama; berkas yang sudah selesai disalin akan dilewati.
+
+Pakai `copy`, jangan `sync`. `rclone sync` membuat tujuan sama persis dengan sumber, jadi ia **menghapus** berkas di tujuan yang tidak ada di sumber. Berkas yang terhapus dari bucket ikut hilang dari cadanganmu. Kalau sumber dan tujuan tertukar, `sync` dari folder kosong mengosongkan bucket.
+
+`copy` tidak menghapus, tetapi menimpa berkas bernama sama yang isinya sudah berubah. Untuk menyimpan beberapa cadangan, pakai folder baru setiap kali, misalnya `./salinan-bucket-2026-12-28`.
+
+### 4. Periksa hasilnya
+
+```bash
+rclone check sakala:NAMA_BUCKET ./salinan-bucket --one-way --download
+```
+
+Salinanmu lengkap kalau muncul `0 differences found` dan jumlah `matching files` sama dengan `Total objects` dari langkah 3. Perintah ini mengunduh isi bucket sekali lagi dan membandingkannya dengan salinanmu. Tanpa `--download`, sebagian berkas besar mungkin hanya dibandingkan ukurannya. `--one-way` membuat berkas lama yang hanya ada di folder salinan tidak dihitung sebagai kesalahan.
+
+Berkas yang diunggah atau dihapus aplikasimu selama penyalinan bisa membuat angkanya berbeda. Kalau kamu mau pindah, hentikan dulu upload di aplikasimu, lalu ulangi langkah 3 dan 4.
+
+### Menyalin ke penyedia S3 lain
+
+Buat bucket kosong di penyedia tujuan, lalu tambahkan blok kedua bernama `[tujuan]` di berkas konfigurasi yang sama. Isi `provider`, `endpoint`, `region`, dan kuncinya mengikuti [petunjuk rclone untuk penyedia itu](https://rclone.org/s3/). Tambahkan juga `no_check_bucket = true`, karena bucket-nya sudah kamu buat.
+
+```bash
+rclone copy sakala:NAMA_BUCKET tujuan:BUCKET_TUJUAN --metadata --progress
+rclone check sakala:NAMA_BUCKET tujuan:BUCKET_TUJUAN --one-way --download
+```
+
+Semua data lewat komputermu, jadi berkasnya diunduh lalu diunggah lagi. Setelah hasilnya cocok, ganti variabel aplikasimu seperti di [Penyimpanan File](/docs/penyimpanan-file).
+
+### Yang tidak ikut tersalin
+
+- **Versi lama.** Bucket terkelola hanya menyimpan versi terakhir setiap berkas. Berkas yang sudah ditimpa atau dihapus tidak bisa disalin lagi.
+- **Pengaturan akses dan link sementara.** Atur sendiri siapa yang boleh membuka berkas di tujuan. Link sementara yang sudah dibagikan tetap mengarah ke bucket di Sakala.
+- **Metadata, kalau disalin ke komputer.** Isi, nama, dan waktu berkas ikut, tetapi `Content-Type`, `Cache-Control`, dan metadata buatanmu tidak. Ke penyedia S3 lain, ketiganya ikut karena ada `--metadata`.
+- **Penanda folder,** yaitu objek kosong yang namanya diakhiri `/`. Berkas di dalam foldernya tetap disalin.
+- **Berkas yang namanya hanya berbeda huruf besar dan kecil,** misalnya `Foto.jpg` dan `foto.jpg`. Windows, dan macOS dengan pengaturan bawaannya, hanya bisa menyimpan salah satunya. rclone menulis `Duplicate object found in source` lalu tetap dianggap berhasil, jadi cocokkan jumlah berkas di langkah 4. Untuk kasus ini, salin dari Linux atau langsung ke penyedia S3 lain.
+- **Key yang sekaligus menjadi awalan key lain,** misalnya `a` di samping `a/b`, kalau disalin ke komputer. rclone berhenti dengan pesan `not a directory` untuk berkas itu.
+
+Di Windows, karakter yang dilarang di nama berkas, misalnya `:` dan `?`, diganti dengan karakter yang mirip. rclone mengembalikannya ke nama asli saat berkas disalin kembali ke bucket.
+
+### Menyalin kembali ke bucket
+
+Tukar urutannya. Jalankan dengan `--dry-run` dulu untuk melihat apa yang akan disalin tanpa mengubah apa pun:
+
+```bash
+rclone copy ./salinan-bucket sakala:NAMA_BUCKET --dry-run
+rclone copy ./salinan-bucket sakala:NAMA_BUCKET --progress
+rclone check ./salinan-bucket sakala:NAMA_BUCKET --one-way --download
+```
+
+Berkas bernama sama di bucket ditimpa, walaupun yang di bucket lebih baru. Kalau hanya mau mengisi berkas yang hilang, tambahkan `--ignore-existing` ke kedua perintah `copy`. [Kuota bucket](#kuota-dan-batas) tetap berlaku, dan `Content-Type` ditebak dari ekstensi berkasnya.
+
+### Setelah selesai
+
+Hapus kuncinya dari komputer kalau tidak dipakai lagi:
+
+```bash
+rclone config delete sakala
+```
+
+Folder salinan bisa berisi data pengguna aplikasimu, jadi simpan di tempat yang hanya bisa kamu buka. Kalau secret key sempat terlihat orang lain, [ganti secret key](#mengganti-secret-key).
 
 ## Yang belum didukung
 
 - **Bucket publik.** Semua bucket privat, tanpa akses anonim dan tanpa bucket policy.
 - **Hosting website statis** dari bucket.
 - **Upload langsung dari browser** ke bucket, karena pengaturan CORS belum tersedia. Untuk sekarang, kirim upload ke aplikasimu, lalu aplikasimu yang menyimpannya ke bucket.
-- **Unduh isi bucket dan pemulihan sendiri** dari Console.
+- **Unduh isi bucket dan pemulihan sendiri** dari Console. Untuk mengunduh, pakai cara di [Menyalin isi bucket](#menyalin-isi-bucket).
 - **Lebih dari satu bucket per proyek.**
 
 Alasan di balik batas-batas ini ada di [ADR-021](/docs/proyek/adr#adr-021--managed-object-storage-for-projects).
