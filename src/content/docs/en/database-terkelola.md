@@ -55,7 +55,7 @@ After attaching or detaching a database, press **Redeploy** on that project. As 
 
 Sakala does not run migrations by itself. Fill in **Release command** in the **Pengaturan** (settings) tab, for example `php artisan migrate --force` for Laravel or `npx prisma migrate deploy` for Prisma. It runs once per deployment, after the build and before the new version receives traffic. See [Databases and the Release Command](/en/docs/perintah-rilis).
 
-The database address is reachable only from applications running on Sakala, not from your laptop or another service, and the Console has no SQL console yet. So migrations and seed data must run through your application. If you need seed data, write a seeder that is safe to run repeatedly, for example one that only inserts when the table is still empty, because the release command runs on every deployment.
+The database address is reachable only from applications running on Sakala, not from your laptop or another service, and the Console has no SQL console yet. So migrations and seed data must run through your application. If you need seed data, write a seeder that is safe to run repeatedly, for example one that only inserts when the table is still empty, because the release command runs on every deployment. `pg_dump` has to run from a project on Sakala as well; [Taking Your Database Out](/en/docs/ambil-isi-database) shows how.
 
 ## Seeing the connection details
 
@@ -85,19 +85,19 @@ On the database page you can install `pgcrypto`, `citext`, `pg_trgm`, `unaccent`
 
 A small connection limit means your application must keep its connections small too. Multiply the maximum connections per process by the number of processes and replicas, and keep the total under 5. For Node with `pg`, that means a small `max` on the `Pool`. Connections refused by this limit usually show up in the log as `too many connections`.
 
-When the total size of the workspace's databases reaches 80% of the quota, owners and members are notified. At 100%, every database in that workspace is **Terkunci** (locked): applications cannot connect until the size drops or the quota is raised. Because applications cannot connect, the data cannot be reduced from the application either, so delete databases you do not use or ask a Sakala admin to raise the quota. Nightly backups keep running while locked.
+When the total size of the workspace's databases reaches 80% of the quota, owners and members are notified. At 100%, every database in that workspace is **Terkunci** (locked): applications cannot connect until the size drops or the quota is raised. Because applications cannot connect, the data cannot be reduced from the application either, so delete databases you do not use or ask a Sakala admin to raise the quota. You cannot take the content of a locked database out yourself either, so [take it out](/en/docs/ambil-isi-database) before the quota runs out, and do not delete a database whose content you still need. Nightly backups keep running while locked.
 
 ## Detaching and deleting
 
 **Lepas** (detach) on the database page disconnects the database from a project. The data stays, and the project stops receiving its connection variables after its next redeploy.
 
-A database that is still attached to a project cannot be deleted. Detach it from every project first, then press **Hapus database** (delete database). Deleting a database removes its data from the database server.
+A database that is still attached to a project cannot be deleted. If you still need its content, [take it out first](/en/docs/ambil-isi-database). Then detach it from every project and press **Hapus database** (delete database). Deleting a database removes its data from the database server.
 
 ## Backups and recovery
 
 Sakala's operators back up every database each night, encrypted. On `sakala.dev`, copies are kept for about one week on the database server, and another set for about two weeks on a separate server. So data written after the last backup, up to about one day, can be lost. Data you delete can also remain in the backups for that long.
 
-The Console has no dump download or restore button yet. If your data needs to be restored from a backup, a maintainer does it, and recovery is not guaranteed during the pilot. Questions about this can be asked in [GitHub Discussions, Q&A category](https://github.com/gmedia/sakala/discussions/categories/q-a). Discussions are public, so do not post a password, `DATABASE_URL`, or your data there.
+The Console has no dump download or restore button yet. You can still take the content out yourself through a temporary project; see [Taking Your Database Out](/en/docs/ambil-isi-database). If your data needs to be restored from a backup, a maintainer does it, and recovery is not guaranteed during the pilot. Questions about this can be asked in [GitHub Discussions, Q&A category](https://github.com/gmedia/sakala/discussions/categories/q-a). Discussions are public, so do not post a password, `DATABASE_URL`, or your data there.
 
 A restore always runs as your own database user, never as a superuser. What a dump contains, such as functions, triggers, and default values, runs during the restore with the privileges of the user doing it. If a restore ran as a superuser, code from one database would run as a superuser too, and could read or change other people's databases on the same server. The full reasoning is in [ADR-020](/en/docs/proyek/adr#adr-020--managed-postgresql-for-projects).
 

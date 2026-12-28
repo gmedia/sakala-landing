@@ -23,7 +23,7 @@ Panduan pakai:
 - [Deploy Pertamamu](/docs/deploy-pertama), langkah demi langkah sampai punya URL publik;
 - [Menyiapkan Dockerfile](/docs/dockerfile) dengan contoh yang sudah dicoba;
 - [Variabel dan secret](/docs/variabel-dan-secret), termasuk kapan perubahan butuh build ulang;
-- [Database terkelola](/docs/database-terkelola), yang masih pilot terbatas, dan [menghubungkan database eksternal](/docs/database-eksternal) sebagai pilihan lain;
+- [Database terkelola](/docs/database-terkelola), yang masih pilot terbatas, [mengambil isinya](/docs/ambil-isi-database), dan [menghubungkan database eksternal](/docs/database-eksternal) sebagai pilihan lain;
 - [Database dan perintah rilis](/docs/perintah-rilis), untuk menjalankan migration sekali setiap deployment;
 - [Penyimpanan file](/docs/penyimpanan-file), karena berkas di dalam container hilang begitu container berhenti;
 - [Bucket terkelola](/docs/bucket-terkelola), object storage S3 dari Sakala yang masih pilot terbatas;

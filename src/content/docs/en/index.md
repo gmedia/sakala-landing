@@ -24,7 +24,7 @@ Usage guides:
 - [Your First Deploy](/en/docs/deploy-pertama), step by step to a public URL;
 - [Preparing a Dockerfile](/en/docs/dockerfile), with examples that have been tried;
 - [Variables and secrets](/en/docs/variabel-dan-secret), including when a change needs a rebuild;
-- [Managed databases](/en/docs/database-terkelola), still a limited pilot, and [connecting an external database](/en/docs/database-eksternal) as the other option;
+- [Managed databases](/en/docs/database-terkelola), still a limited pilot, [taking their content out](/en/docs/ambil-isi-database), and [connecting an external database](/en/docs/database-eksternal) as the other option;
 - [Databases and the release command](/en/docs/perintah-rilis), to run migrations once per deployment;
 - [File storage](/en/docs/penyimpanan-file), because files inside a container are lost when it stops;
 - [Managed buckets](/en/docs/bucket-terkelola), S3 object storage from Sakala, still a limited pilot;

@@ -28,6 +28,13 @@ versinya di file ini.
   dengan gVisor, dan status sleep, batas build, serta domain terpisah
   diperbarui. FAQ dan beranda ikut menyebut kapan berkas hilang.
 
+### Added
+
+- Panduan Mengambil Isi Database (id dan en): membawa keluar isi database
+  terkelola lewat proyek sementara, memeriksa berkasnya sampai habis, dan
+  memulihkannya di laptop atau penyedia lain. Halaman Database Terkelola
+  menautkannya.
+
 ## [0.3.22] - 2026-12-22
 
 ### Changed
