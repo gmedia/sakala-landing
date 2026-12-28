@@ -248,7 +248,7 @@ export const homeId: HomeCopy = {
       },
       {
         q: "Bagaimana dengan data saya?",
-        a: "Berkas yang ditulis aplikasi ke dalam container hilang setiap kali deploy baru selesai, jadi simpan data di database. Selama pilot, jangan menyimpan data sensitif di Sakala. Data akunmu diatur di Pemberitahuan Privasi.",
+        a: "Berkas yang ditulis aplikasi ke dalam container hilang setiap kali container berhenti, misalnya saat proyek tidur atau di-restart, dan setiap kali ada deploy baru, jadi simpan data di database. Selama pilot, jangan menyimpan data sensitif di Sakala. Data akunmu diatur di Pemberitahuan Privasi.",
         link: { label: "Pemberitahuan Privasi", href: "/privasi" },
       },
       {
