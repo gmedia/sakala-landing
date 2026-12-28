@@ -69,7 +69,7 @@ Di **Environment variable (opsional)**, isi variabel berikut. Inilah yang dibutu
 
 | Nama                         | Isinya                                                                                                        |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `APP_KEY`                    | Buat di laptop dengan `php artisan key:generate --show`, lalu centang **Simpan sebagai secret**.              |
+| `APP_KEY`                    | Buat di laptop dengan `php artisan key:generate --show`, lalu biarkan **Simpan sebagai secret** tercentang.   |
 | `DB_CONNECTION`              | `pgsql`. Tanpa ini Laravel memakai default-nya sendiri, karena berkas `.env` tidak ikut ter-deploy.           |
 | `DB_HOST`, `DB_PORT`         | Alamat dan port database eksternalmu.                                                                         |
 | `DB_DATABASE`, `DB_USERNAME` | Nama database dan user-nya.                                                                                   |
@@ -78,9 +78,9 @@ Di **Environment variable (opsional)**, isi variabel berikut. Inilah yang dibutu
 
 Tambahkan juga variabel lain yang diminta `.env.example` aplikasimu. Untuk aplikasi yang terbuka di internet, isi `APP_ENV=production` dan `APP_DEBUG=false`, supaya pesan error tidak membocorkan detail aplikasi.
 
-Lalu tekan **Buat dan deploy**. Kalau tidak ada yang perlu dikonfirmasi, deploy pertama dimulai sendiri. Kalau muncul saran variabel atau pilihan database, periksa dulu, lalu tekan **Deploy sekarang**.
+Lalu tekan **Buat dan deploy**. Kalau tidak ada yang perlu dikonfirmasi, deploy pertama dimulai sendiri. Kalau muncul saran variabel atau pilihan database, periksa dulu, lalu tekan **Deploy sekarang**. Untuk database, pilih **Tanpa database**, karena panduan ini memakai database eksternal.
 
-**Yang seharusnya terlihat:** di tahap **Deploy**, hasil deteksi menunjukkan **Builder** berisi **Build otomatis dengan Railpack** dan **Framework** berisi Laravel. Setelah muncul **facility-api sudah live**, catat URL publik proyek ini.
+**Yang seharusnya terlihat:** di tahap **Deploy**, **Builder** berisi **Build otomatis dengan Railpack** dan **Framework** berisi Laravel. Kalau keduanya belum terlihat, buka **Hasil deteksi**. Setelah muncul **facility-api sudah live**, catat URL publik proyek ini.
 
 **Catatan soal Start command.** Biasanya Railpack sudah tahu cara menjalankan Laravel, jadi Start command dibiarkan kosong. Saat percobaan di atas, cara start bawaan itu masih punya bug di Sakala, yang sedang diperbaiki di agent. Kalau deployment API-mu gagal di tahap aplikasi mulai atau pengecekan aplikasi, dan log tidak menunjukkan kesalahan di kodemu, isi Start command sementara dengan `php artisan serve --host=0.0.0.0 --port=$PORT`, lalu kosongkan lagi setelah perbaikannya rilis. `php artisan serve` adalah server pengembangan, jadi jangan menganggapnya cara permanen.
 

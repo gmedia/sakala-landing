@@ -22,7 +22,7 @@ Panduan ini untuk kamu yang baru saja melihat deployment berstatus gagal. Yang k
 
 ## Mulai dari sini
 
-1. **Baca ringkasannya.** Buka tab **Riwayat**, pilih deployment yang gagal, lalu tekan **Lihat detail error**. Kamu akan melihat kode kegagalan, **Ringkasan**, **Detail error**, dan saran di bawahnya. **Detail error** memuat fakta konkret seperti port, status terakhir, exit code, atau batas memory, kadang dalam bahasa Inggris.
+1. **Baca ringkasannya.** Buka tab **Riwayat**, lalu pilih deployment yang gagal. Di bagian atas halamannya kamu akan melihat ringkasan, saran, kode kegagalan, dan detail error. Detail error memuat fakta konkret seperti port, status terakhir, exit code, atau batas memory, kadang dalam bahasa Inggris.
 2. **Baca panel Log.** Mulai dari baris terakhir sebelum berhenti. Log disimpan 7 hari.
 3. **Cari kodenya di halaman ini.** Tekan Ctrl+F lalu tempel kodenya, misalnya `runtime_build_failed`.
 4. **Perbaiki, commit, lalu deploy ulang.** Deploy ulang tanpa perubahan apa pun jarang menolong kalau penyebabnya ada di aplikasimu.

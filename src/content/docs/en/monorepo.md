@@ -68,20 +68,20 @@ Create a new project from your repository as usual. In the **Konfigurasi** (conf
 
 Under **Environment variable (opsional)**, fill in these variables. They are what the run on the example repository needed:
 
-| Name                         | Value                                                                                                                   |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `APP_KEY`                    | Generate it on your laptop with `php artisan key:generate --show`, and tick **Simpan sebagai secret** (save as secret). |
-| `DB_CONNECTION`              | `pgsql`. Without it Laravel uses its own default, because the `.env` file is not deployed.                              |
-| `DB_HOST`, `DB_PORT`         | Your external database's address and port.                                                                              |
-| `DB_DATABASE`, `DB_USERNAME` | The database name and its user.                                                                                         |
-| `DB_PASSWORD`                | The database password, as a secret.                                                                                     |
-| `RAILPACK_PHP_EXTENSIONS`    | `pdo_pgsql`. Asks Railpack to install the PHP extension for PostgreSQL. Without it Laravel cannot connect.              |
+| Name                         | Value                                                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_KEY`                    | Generate it on your laptop with `php artisan key:generate --show`, and leave **Simpan sebagai secret** (save as secret) ticked. |
+| `DB_CONNECTION`              | `pgsql`. Without it Laravel uses its own default, because the `.env` file is not deployed.                                      |
+| `DB_HOST`, `DB_PORT`         | Your external database's address and port.                                                                                      |
+| `DB_DATABASE`, `DB_USERNAME` | The database name and its user.                                                                                                 |
+| `DB_PASSWORD`                | The database password, as a secret.                                                                                             |
+| `RAILPACK_PHP_EXTENSIONS`    | `pdo_pgsql`. Asks Railpack to install the PHP extension for PostgreSQL. Without it Laravel cannot connect.                      |
 
 Also add any other variables your application's `.env.example` asks for. For an application open to the internet, set `APP_ENV=production` and `APP_DEBUG=false`, so error pages do not reveal details of the application.
 
-Then press **Buat dan deploy** (create and deploy). If there is nothing to confirm, the first deploy starts by itself. If variable suggestions or a database choice appear, check them first, then press **Deploy sekarang** (deploy now).
+Then press **Buat dan deploy** (create and deploy). If there is nothing to confirm, the first deploy starts by itself. If variable suggestions or a database choice appear, check them first, then press **Deploy sekarang** (deploy now). For the database, choose **Tanpa database** (no database), because this guide uses an external one.
 
-**What you should see:** in the **Deploy** stage, the detection result shows **Builder** as **Build otomatis dengan Railpack** (automatic build with Railpack) and **Framework** as Laravel. Once **facility-api sudah live** (facility-api is live) appears, note this project's public URL.
+**What you should see:** in the **Deploy** stage, **Builder** shows **Build otomatis dengan Railpack** (automatic build with Railpack) and **Framework** shows Laravel. If you do not see them, open **Hasil deteksi** (detection result). Once **facility-api sudah live** (facility-api is live) appears, note this project's public URL.
 
 **A note on Start command.** Railpack normally knows how to start Laravel, so Start command stays empty. During the run above, that default start still had a bug on Sakala, which is being fixed in the agent. If your API deployment fails while the application starts or is checked, and the log shows no error in your code, set Start command to `php artisan serve --host=0.0.0.0 --port=$PORT` for now, and clear it again once the fix is released. `php artisan serve` is a development server, so do not treat it as the permanent way.
 

@@ -23,7 +23,7 @@ This guide is for you if you have just seen a failed deployment. All you need is
 
 ## Start here
 
-1. **Read the summary.** Open the **Riwayat** (history) tab, choose the failed deployment, then press **Lihat detail error**. You will see the failure code, **Ringkasan** (the summary), **Detail error**, and advice below them. **Detail error** holds concrete facts such as the port, the last status, the exit code, or the memory limit, sometimes in English.
+1. **Read the summary.** Open the **Riwayat** (history) tab, then choose the failed deployment. At the top of its page you will see the summary, advice, the failure code, and the error detail. The error detail holds concrete facts such as the port, the last status, the exit code, or the memory limit, sometimes in English.
 2. **Read the Log panel.** Start from the last line before it stopped. Logs are kept for 7 days.
 3. **Find the code on this page.** Press Ctrl+F and paste the code, for example `runtime_build_failed`.
 4. **Fix it, commit, then deploy again.** Deploying again with no change rarely helps when the cause is in your application.
