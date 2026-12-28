@@ -35,7 +35,7 @@ Untuk perubahan kecil yang sudah kamu coba di laptop, proyek uji biasanya tidak 
 4. Nyalakan **Auto-deploy** kalau setiap push ke branch itu harus langsung di-deploy.
 5. Buka **Pengaturan lanjutan**, lalu samakan isinya dengan proyek utama, misalnya Root directory dan Release command. Pengaturan, worker, dan jadwal proyek utama tidak ikut tersalin.
 
-Biarkan halaman ini terbuka. Variabelnya diisi di langkah 2, sebelum kamu menekan tombol apa pun.
+Biarkan halaman ini terbuka. Variabelnya diisi di langkah 2, sebelum kamu menekan **Buat dan deploy**.
 
 ## Langkah 2: isi nilai uji, lalu deploy
 
@@ -47,9 +47,9 @@ Proyek uji mulai tanpa variabel, database, Valkey, atau bucket dari proyek utama
 
 Lalu tekan **Buat dan deploy**. Kelanjutannya sama seperti [deploy pertama](/docs/deploy-pertama#langkah-5-tahap-deploy).
 
-Kalau setelah itu muncul tahap **Persiapan**, periksa dulu sebelum menekan **Deploy sekarang**. Variabel dari `.env.example` di repository sudah terisi di sana, jadi pastikan tidak ada alamat atau nilai production. Kalau Sakala menawarkan database, pilih **Buat database baru untuk proyek ini**, atau **Tanpa database** kalau kamu memakai penyedia luar.
+Kalau setelah itu muncul tahap **Persiapan**, periksa dulu sebelum menekan **Deploy sekarang**. Sebagian besar variabel dari `.env.example` di repository sudah terisi di sana, jadi pastikan tidak ada alamat atau nilai production. Kalau Sakala menawarkan database, pilih **Buat database baru untuk proyek ini**, **Pakai database yang sudah ada** kalau database ujinya sudah kamu buat di Sakala, atau **Tanpa database** kalau kamu memakai penyedia luar.
 
-Database terkelola, Valkey, dan bucket juga bisa dipasang nanti lewat **Pasang ke proyek** di halamannya masing-masing. Satu database bisa dipasang ke beberapa proyek, jadi jangan memasang milik proyek utama ke proyek uji.
+Database terkelola, Valkey, dan bucket juga bisa dipasang nanti lewat **Pasang ke proyek** di halamannya masing-masing, lalu tekan **Redeploy** di proyek uji. Satu database bisa dipasang ke beberapa proyek, jadi jangan memasang milik proyek utama ke proyek uji.
 
 ## Langkah 3: coba dan perbaiki
 

@@ -36,7 +36,7 @@ For a small change you already tried on your laptop, you usually do not need one
 4. Turn on **Auto-deploy** if every push to that branch should deploy right away.
 5. Open **Pengaturan lanjutan** (advanced settings) and match the main project, for example its Root directory and Release command. The main project's settings, workers, and schedules are not copied.
 
-Keep this page open. You fill in the variables in step 2, before you press any button.
+Keep this page open. You fill in the variables in step 2, before you press **Buat dan deploy** (create and deploy).
 
 ## Step 2: fill in test values, then deploy
 
@@ -46,11 +46,11 @@ The test project starts without the main project's variables, database, Valkey, 
 - **Do not use production keys.** For payments, email, and other services, use the provider's test-mode keys. If you use **Tempel dari .env** (paste from .env), make sure it does not hold production values.
 - **Change variables that hold an address,** such as `APP_URL`, the API address, and the callback address for signing in with GitHub or Google. If `VITE_API_BASE_URL` still points at the production API, the test version changes real data.
 
-Then press **Buat dan deploy** (create and deploy). From there it works like your [first deploy](/en/docs/deploy-pertama#step-5-the-deploy-stage).
+Then press **Buat dan deploy**. From there it works like your [first deploy](/en/docs/deploy-pertama#step-5-the-deploy-stage).
 
-If a **Persiapan** (preparation) phase appears after that, check it before pressing **Deploy sekarang** (deploy now). Variables from the repository's `.env.example` are already filled in there, so make sure none of them holds a production address or value. If Sakala offers a database, choose **Buat database baru untuk proyek ini** (create a new database for this project), or **Tanpa database** (no database) if you use an external provider.
+If a **Persiapan** (preparation) phase appears after that, check it before pressing **Deploy sekarang** (deploy now). Most variables from the repository's `.env.example` are already filled in there, so make sure none of them holds a production address or value. If Sakala offers a database, choose **Buat database baru untuk proyek ini** (create a new database for this project), **Pakai database yang sudah ada** (use an existing database) if you already made a test database on Sakala, or **Tanpa database** (no database) if you use an external provider.
 
-You can also attach a managed database, Valkey, or bucket later through **Pasang ke proyek** (attach to a project) on its own page. One database can be attached to several projects, so do not attach the main project's to the test project.
+You can also attach a managed database, Valkey, or bucket later through **Pasang ke proyek** (attach to a project) on its own page, then press **Redeploy** in the test project. One database can be attached to several projects, so do not attach the main project's to the test project.
 
 ## Step 3: try it and fix it
 
