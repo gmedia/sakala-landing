@@ -49,8 +49,9 @@ What changes:
 - If you register with an email address and password and use an `.ac.id` campus
   address, the button that verifies your account email also turns on campus
   verification, without a code. The verification page and email say so, and you
-  can release it at any time in Settings, on the Kampus tab. Existing accounts
-  still use a code.
+  can release it at any time in Settings, on the Kampus tab. Accounts that sign
+  in with GitHub or Google, and accounts whose email was already verified, still
+  use a code.
 
 We are also sending this summary to the email of every verified account.
 Questions can go to [`privacy@sakala.dev`](mailto:privacy@sakala.dev).

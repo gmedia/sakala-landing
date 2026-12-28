@@ -47,8 +47,9 @@ Yang berubah:
 - Kalau kamu mendaftar dengan email dan kata sandi memakai alamat kampus
   `.ac.id`, tombol yang memverifikasi email akunmu juga menyalakan verifikasi
   kampus, tanpa kode. Halaman dan email verifikasinya menyebutkan hal itu, dan
-  kamu bisa melepasnya kapan saja di Pengaturan, tab Kampus. Akun yang sudah
-  ada tetap memakai kode.
+  kamu bisa melepasnya kapan saja di Pengaturan, tab Kampus. Akun yang masuk
+  lewat GitHub atau Google dan akun yang emailnya sudah terverifikasi sebelumnya
+  tetap memakai kode.
 
 Kami juga mengirim ringkasan ini ke email setiap akun yang sudah terverifikasi.
 Pertanyaan bisa dikirim ke [`privacy@sakala.dev`](mailto:privacy@sakala.dev).
