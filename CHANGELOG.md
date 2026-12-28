@@ -27,6 +27,10 @@ versinya di file ini.
 - Dokumen Security, MVP, dan Architecture: node runtime memakai Docker rootful
   dengan gVisor, dan status sleep, batas build, serta domain terpisah
   diperbarui. FAQ dan beranda ikut menyebut kapan berkas hilang.
+- Panduan monorepo mengikuti label dan langkah Console sekarang: **Buat dan
+  deploy**, **Simpan sebagai secret**, letak Root directory dan Release command,
+  dan baris push yang dilewati. Nama lama seperti Auto Detect, Logs, dan Kirim
+  Masukan juga diganti di panduan lain.
 
 ## [0.3.22] - 2026-12-22
 
