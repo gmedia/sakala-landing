@@ -537,6 +537,7 @@ export const id = {
     license: "Apache-2.0",
     sponsor: "Founding sponsor: GMEDIA",
     legalLabel: "Legal",
+    reportAbuse: "Laporkan penyalahgunaan",
   },
   legal: {
     eyebrow: "Dokumen hukum",

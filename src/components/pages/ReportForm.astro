@@ -1,0 +1,386 @@
+---
+import AbuseEmail from "../report/AbuseEmail.astro";
+import ReportFieldRow from "../report/ReportFieldRow.astro";
+import Container from "../ui/Container.astro";
+import PageHeader from "../ui/PageHeader.astro";
+import {
+  abuseEmail,
+  reportAction,
+  turnstileSiteKey,
+} from "../../data/abuse-report";
+import { links } from "../../data/links";
+import { localizePath, type Lang } from "../../i18n";
+import { useReportCopy } from "../../i18n/report";
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import {
+  reportCategories,
+  reportErrors,
+  reportLimits,
+  type ReportField,
+} from "../../lib/abuse-report";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = useReportCopy(lang);
+const { form, victim, guide } = copy;
+
+const breadcrumbs = [
+  { label: copy.home, href: localizePath("/", lang) },
+  { label: copy.eyebrow },
+];
+
+const mailto = `mailto:${abuseEmail}?subject=${encodeURIComponent(
+  copy.email.subject,
+)}&body=${encodeURIComponent(copy.email.body.join("\r\n\r\n\r\n"))}`;
+
+const row = (name: ReportField) => ({ name, ...form.fields[name] });
+const control =
+  "report-control block min-h-11 w-full rounded-xl border border-muted-2 bg-surface px-3.5 py-2.5 text-base text-ink";
+const notice = "scroll-mt-24 border-l-4 px-5 py-4 leading-7";
+---
+
+<LandingLayout
+  lang={lang}
+  title={copy.title}
+  description={copy.description}
+  availableLocales={["id", "en"]}
+  {breadcrumbs}
+>
+  <PageHeader
+    eyebrow={copy.eyebrow}
+    title={copy.heading}
+    lead={copy.lead}
+    {breadcrumbs}
+  />
+
+  <Container className="grid gap-14 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
+    <div class="min-w-0">
+      <!-- Jawaban API datang sebagai ?error=…; skrip membuka satu pesan. -->
+      {reportErrors.map((code) => (
+        <div
+          class:list={[notice, "mb-10 border-error bg-surface"]}
+          data-report-error={code}
+          tabindex="-1"
+          hidden
+        >
+          <h2 class="font-display text-lg font-bold text-error">
+            {copy.errors[code].title}
+          </h2>
+          {code === "invalid" && (
+            <ul class="mt-2 list-disc pl-5" data-error-links hidden />
+          )}
+          <p class="mt-2" data-restored hidden>
+            {copy.restored}
+          </p>
+          <p class="mt-2" data-not-restored>
+            {copy.notRestored}
+          </p>
+          <p class="mt-2">
+            {copy.errors[code].text} <AbuseEmail />.
+          </p>
+        </div>
+      ))}
+
+      <section
+        class:list={[notice, "border-warning bg-spark-soft"]}
+        aria-labelledby="korban"
+      >
+        <h2
+          class="scroll-mt-24 font-display text-xl font-bold text-ink"
+          id="korban"
+        >
+          {victim.title}
+        </h2>
+        <ul class="mt-4 list-none space-y-3 p-0">
+          {victim.steps.map(({ label, text, link }) => (
+            <li>
+              <strong class="font-semibold">{label}</strong> {text}{" "}
+              {link && (
+                <>
+                  <a
+                    class="font-semibold text-primary-dark underline underline-offset-4"
+                    href={link.href}
+                    rel="noreferrer"
+                    set:text={link.label}
+                  />
+                  <Fragment set:text={link.after} />
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-sm leading-6 text-muted">{victim.limit}</p>
+      </section>
+
+      <h2
+        class="mt-14 font-display text-2xl font-bold tracking-tight text-ink"
+        id="formulir"
+      >
+        {form.title}
+      </h2>
+
+      <p class="mt-3 leading-7 text-muted lg:hidden">
+        {copy.email.short} <AbuseEmail />.
+      </p>
+
+      <noscript>
+        <style is:inline>
+          [data-report-form] {
+            display: none;
+          }
+        </style>
+        <div class:list={[notice, "mt-6 border-warning bg-surface"]}>
+          <p class="font-semibold">{form.noScript.title}</p>
+          <p class="mt-2">
+            {form.noScript.text} <AbuseEmail />.
+          </p>
+        </div>
+      </noscript>
+
+      <form
+        class="mt-6 space-y-8"
+        action={reportAction}
+        method="post"
+        aria-labelledby="formulir"
+        data-report-form
+        data-too-long={form.tooLong}
+        data-locale={lang}
+      >
+        <input type="hidden" name="lang" value={lang} />
+
+        <ReportFieldRow {...row("target_url")}>
+          <input
+            class={control}
+            id="target_url"
+            name="target_url"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+            data-max={reportLimits.target_url}
+            aria-describedby="target_url-hint"
+          />
+        </ReportFieldRow>
+
+        <ReportFieldRow {...row("category")}>
+          <select
+            class={control}
+            id="category"
+            name="category"
+            required
+            aria-describedby="category-hint"
+          >
+            <option value="">{form.choose}</option>
+            {reportCategories.map((value) => (
+              <option value={value}>{form.categories[value]}</option>
+            ))}
+          </select>
+        </ReportFieldRow>
+
+        <ReportFieldRow {...row("description")}>
+          <textarea
+            class:list={[control, "min-h-40 resize-y leading-7"]}
+            id="description"
+            name="description"
+            rows="6"
+            required
+            data-max={reportLimits.description}
+            aria-describedby="description-hint"
+          />
+        </ReportFieldRow>
+
+        <!-- Jebakan bot: tidak terlihat, tidak bisa difokus, tidak dibacakan. -->
+        <div class="absolute -left-[9999px]" aria-hidden="true">
+          <label for="website">{form.trap}</label>
+          <input
+            id="website"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+            data-1p-ignore
+            data-lpignore="true"
+          />
+        </div>
+
+        <fieldset class="m-0 min-w-0 space-y-6 border-0 border-t border-border p-0 pt-8">
+          <legend class="float-left w-full font-display text-lg font-bold text-ink">
+            {form.contactTitle}
+          </legend>
+          <p class="clear-both pt-1 leading-7 text-muted">{form.contactNote}</p>
+          <ReportFieldRow {...row("reporter_email")} optional={form.optional}>
+            <input
+              class={control}
+              id="reporter_email"
+              name="reporter_email"
+              type="email"
+              autocomplete="email"
+              data-max={reportLimits.reporter_email}
+              aria-describedby="reporter_email-hint"
+            />
+          </ReportFieldRow>
+          <ReportFieldRow {...row("reporter_name")} optional={form.optional}>
+            <input
+              class={control}
+              id="reporter_name"
+              name="reporter_name"
+              type="text"
+              autocomplete="name"
+              data-max={reportLimits.reporter_name}
+              aria-describedby="reporter_name-hint"
+            />
+          </ReportFieldRow>
+        </fieldset>
+
+        <div class="border-t border-border pt-8">
+          <h3 class="font-display text-lg font-bold text-ink">
+            {form.checkTitle}
+          </h3>
+          <p class="mt-1 text-sm leading-6 text-muted">
+            {form.checkNote}{" "}
+            <a
+              class="text-primary-dark underline underline-offset-4"
+              href="https://www.cloudflare.com/turnstile-privacy-policy/"
+              rel="noreferrer"
+              set:text={form.checkPolicy}
+            />
+            .
+          </p>
+          <div
+            class="turnstile-box cf-turnstile mt-4"
+            data-sitekey={turnstileSiteKey}
+            data-size="flexible"
+            data-theme="light"
+            data-language={lang}
+          ></div>
+          <div role="alert">
+            <p
+              class="mt-4 font-semibold leading-7 text-error"
+              data-check-missing
+              hidden
+            >
+              {form.checkMissing} <AbuseEmail />.
+            </p>
+            <p
+              class="mt-4 font-semibold leading-7 text-error"
+              data-check-pending
+              hidden
+            >
+              {form.checkPending} <AbuseEmail />.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <button
+            class="btn inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl border border-primary bg-primary px-6 py-3 text-sm font-semibold text-white hover:border-primary-dark hover:bg-primary-dark"
+            type="submit"
+            data-submitting={form.submitting}
+          >
+            {form.submit}
+          </button>
+          <p class="mt-4 text-sm leading-6 text-muted">{form.draftNote}</p>
+        </div>
+      </form>
+    </div>
+
+    <aside class="space-y-10 text-sm leading-6 lg:border-l lg:border-border lg:pl-8">
+      <section>
+        <h2 class="font-display text-base font-bold text-ink">
+          {copy.email.title}
+        </h2>
+        <p class="mt-2 text-muted">{copy.email.text}</p>
+        <p class="mt-2">
+          <AbuseEmail />
+        </p>
+        <p class="mt-2">
+          <a
+            class="inline-flex min-h-11 items-center text-primary-dark underline underline-offset-4"
+            href={mailto}
+          >
+            {copy.email.link}
+          </a>
+        </p>
+      </section>
+      <section>
+        <h2 class="font-display text-base font-bold text-ink">{guide.title}</h2>
+        <ul class="mt-2 list-disc space-y-2 pl-4 text-muted">
+          {guide.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <p class="mt-4 text-muted">
+          <strong class="font-semibold text-ink">{guide.childTitle}.</strong>{" "}
+          {guide.child}
+        </p>
+      </section>
+      <section>
+        <h2 class="font-display text-base font-bold text-ink">
+          {guide.afterTitle}
+        </h2>
+        <ul class="mt-2 list-disc space-y-2 pl-4 text-muted">
+          {guide.after.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <p class="mt-3">
+          <a
+            class="text-primary-dark underline underline-offset-4"
+            href={localizePath("/penggunaan-wajar", lang)}
+          >
+            {guide.policyLink}
+          </a>
+        </p>
+      </section>
+      <section>
+        <h2 class="font-display text-base font-bold text-ink">
+          {guide.securityTitle}
+        </h2>
+        <p class="mt-2 text-muted">
+          {guide.security}{" "}
+          <a
+            class="text-primary-dark underline underline-offset-4"
+            href={links.githubSecurity}
+            set:text={guide.securityLink}
+          />
+          .
+        </p>
+      </section>
+    </aside>
+  </Container>
+</LandingLayout>
+
+<script>
+  import "../../scripts/abuse-report-form";
+</script>
+<!-- Hanya halaman ini yang memuat Turnstile. `defer` tanpa `async` supaya ia
+     berjalan setelah skrip di atas. -->
+<script
+  is:inline
+  defer
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+></script>
+
+<style>
+  .report-control[aria-invalid="true"] {
+    border-color: var(--color-error);
+    border-width: 2px;
+  }
+
+  /* Widget Turnstile selebar 300 px atau lebih. Di layar 320 px kolomnya hanya
+     272 px, jadi kotaknya boleh memakai sebagian jarak tepi halaman. */
+  .turnstile-box {
+    min-height: 65px;
+  }
+
+  @media (width < 22rem) {
+    .turnstile-box {
+      margin-inline: -14px;
+    }
+  }
+</style>

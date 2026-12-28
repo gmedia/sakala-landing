@@ -29,19 +29,36 @@ export function getLangFromUrl(url: URL): Lang {
   return maybeLang in languages ? (maybeLang as Lang) : defaultLang;
 }
 
+/**
+ * Halaman yang path-nya diterjemahkan, dari path Indonesia ke path bahasa lain
+ * tanpa prefix. Halaman lain memakai path yang sama di semua bahasa. Path
+ * laporan ditetapkan API, yang mengembalikan pelapor ke halaman ini.
+ */
+const translatedPaths: Partial<Record<Lang, Record<string, string>>> = {
+  en: {
+    "/lapor": "/report",
+    "/lapor/terima-kasih": "/report/thank-you",
+  },
+};
+
 /** Strips the locale prefix so a path can be re-localized to another language. */
 export function stripLocale(pathname: string): string {
   const segments = pathname.split("/").filter(Boolean);
-  if (segments[0] && segments[0] in languages && segments[0] !== defaultLang) {
-    segments.shift();
+  const prefix = segments[0];
+  if (!prefix || !(prefix in languages) || prefix === defaultLang) {
+    return `/${segments.join("/")}`;
   }
-  return `/${segments.join("/")}`;
+  const path = `/${segments.slice(1).join("/")}`;
+  const translated = Object.entries(translatedPaths[prefix as Lang] ?? {});
+  return translated.find(([, target]) => target === path)?.[0] ?? path;
 }
 
 /** Trailing slash dipertahankan agar hreflang identik dengan canonical
  *  yang dihasilkan Astro. */
 export function localizePath(pathname: string, lang: Lang): string {
-  const segments = stripLocale(pathname).split("/").filter(Boolean);
+  const basePath = stripLocale(pathname);
+  const path = translatedPaths[lang]?.[basePath] ?? basePath;
+  const segments = path.split("/").filter(Boolean);
   const base = segments.length ? `/${segments.join("/")}` : "";
   const prefixed = lang === defaultLang ? base : `/${lang}${base}`;
   if (prefixed === "") return "/";
