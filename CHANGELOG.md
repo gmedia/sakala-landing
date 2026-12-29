@@ -19,6 +19,16 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Changed
+
+- Pemberitahuan Privasi `privasi-v7`, [TANGGAL BERLAKU]: laporan
+  penyalahgunaan, tanda terimanya, dan banding; Cloudflare Turnstile dan salinan
+  sementara isian formulir di tab browser; jumlah koneksi keluar per proyek dan
+  menit; pemeriksaan CPU; kemungkinan penangguhan otomatis dan hak meminta orang
+  meninjaunya; laporan di alert Telegram; masa simpan, ekspor, dan
+  penghapusannya; serta verifikasi kampus tanpa kode untuk akun yang mendaftar
+  memakai alamat kampus. Entri changelog situs `privasi-v7` (id dan en).
+
 ## [0.3.23] - 2026-12-29
 
 ### Changed
