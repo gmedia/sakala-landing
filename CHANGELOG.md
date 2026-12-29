@@ -19,6 +19,8 @@ versinya di file ini.
 
 ## [Unreleased]
 
+## [0.3.23] - 2026-12-29
+
 ### Changed
 
 - Pemberitahuan Privasi `privasi-v7`, [TANGGAL BERLAKU]: laporan
@@ -819,7 +821,8 @@ sampai workflow release (#1 sampai #21).
   Source (#19).
 - Dependency diperbarui ke versi terbaru (#13).
 
-[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.22...HEAD
+[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.23...HEAD
+[0.3.23]: https://github.com/gmedia/sakala-landing/compare/v0.3.22...v0.3.23
 [0.3.22]: https://github.com/gmedia/sakala-landing/compare/v0.3.21...v0.3.22
 [0.3.21]: https://github.com/gmedia/sakala-landing/compare/v0.3.20...v0.3.21
 [0.3.20]: https://github.com/gmedia/sakala-landing/compare/v0.3.19...v0.3.20
