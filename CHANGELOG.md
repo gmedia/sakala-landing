@@ -19,8 +19,6 @@ versinya di file ini.
 
 ## [Unreleased]
 
-## [0.3.23] - 2026-12-29
-
 ### Changed
 
 - Pemberitahuan Privasi `privasi-v7`, [TANGGAL BERLAKU]: laporan
@@ -30,6 +28,11 @@ versinya di file ini.
   meninjaunya; laporan di alert Telegram; masa simpan, ekspor, dan
   penghapusannya; serta verifikasi kampus tanpa kode untuk akun yang mendaftar
   memakai alamat kampus. Entri changelog situs `privasi-v7` (id dan en).
+
+## [0.3.23] - 2026-12-29
+
+### Changed
+
 - Pemberitahuan Privasi `privasi-v6`, diumumkan 29 Desember 2026 dan berlaku 5
   Januari 2027: bagian baru "Token API", "Verifikasi dua langkah", "Metrik dan
   pemakaian harian" (disimpan 13 bulan, dengan pemberitahuan kuota workspace),
