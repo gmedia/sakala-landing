@@ -35,7 +35,7 @@ Satu akun bisa memiliki sampai 2 workspace tim. Admin Sakala bisa memberi worksp
 
 Setiap container worker juga memakai satu slot container yang berjalan bersamaan. Jarak antar-run sebuah jadwal paling dekat 15 menit. Rinciannya ada di [Worker dan Jadwal](/docs/worker-dan-jadwal#batas).
 
-Untuk batas build per jam, setiap deployment yang mem-build image dihitung, termasuk yang gagal. [Redeploy tanpa build](/docs/variabel-dan-secret#redeploy-tanpa-build), yang memakai ulang image yang sedang dipakai, tidak dihitung. Kalau batasnya tercapai, deployment baru ditolak sampai deployment paling lama di 60 menit terakhir keluar dari hitungan. Push yang seharusnya memicu deploy otomatis pada saat itu dilewati, dan kamu mendapat notifikasi.
+Untuk batas build per jam, setiap deployment yang mem-build image dihitung, termasuk yang gagal. [Redeploy tanpa build](/docs/variabel-dan-secret#redeploy-tanpa-build), yang memakai ulang image yang sedang dipakai, tidak dihitung. Kalau batasnya tercapai, deployment baru ditolak sampai deployment paling lama di 60 menit terakhir keluar dari hitungan. Push yang seharusnya memicu deploy otomatis pada saat itu menunggu giliran, dan deployment-nya mulai sendiri setelah ada tempat. Hanya push terbaru yang menunggu, paling lama 24 jam. Kalau akhirnya tidak bisa di-deploy, kamu mendapat notifikasi.
 
 ## Batas per container
 

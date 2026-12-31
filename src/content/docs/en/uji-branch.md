@@ -64,7 +64,7 @@ If **Auto-deploy** is on, a push to that branch updates the test project. If not
 2. Wait until the test project's deployment has finished, then merge your branch into `main` on GitHub.
 3. If the main project has **Auto-deploy** on, the merge starts a new deployment. If it is off, or no deployment appears in **Riwayat** (history), press **Redeploy** in the main project.
 
-The waiting matters in a team workspace, because by default only one deployment is processed at a time. A push that arrives while that limit is reached is skipped, not queued.
+Waiting gets the new live version out sooner, above all in a team workspace, because by default only one deployment is processed at a time. If your merge arrives while that limit is reached, the push waits for its turn and its deployment starts by itself once there is room.
 
 The main project runs its own deployment from `main`, with its own variables and database. So check the live application again once that deployment succeeds.
 

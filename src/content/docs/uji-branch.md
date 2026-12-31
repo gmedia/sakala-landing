@@ -63,7 +63,7 @@ Kalau **Auto-deploy** menyala, push ke branch itu memperbarui proyek uji. Kalau 
 2. Tunggu sampai deployment proyek uji selesai, lalu merge branch-mu ke `main` di GitHub.
 3. Kalau **Auto-deploy** proyek utama menyala, merge itu memulai deployment baru. Kalau mati, atau deployment-nya tidak muncul di **Riwayat**, tekan **Redeploy** di proyek utama.
 
-Langkah menunggu itu penting di workspace tim, karena bawaannya hanya satu deployment yang diproses bersamaan. Push yang datang saat batas itu penuh dilewati, bukan mengantre.
+Menunggu membuat versi baru aplikasi live lebih cepat jadi, terutama di workspace tim, karena bawaannya hanya satu deployment yang diproses bersamaan. Kalau merge-mu masuk saat batas itu penuh, push-nya menunggu giliran dan deployment-nya mulai sendiri setelah ada tempat.
 
 Proyek utama menjalankan deployment-nya sendiri dari `main`, dengan variabel dan database miliknya. Jadi periksa lagi aplikasi live setelah deployment berhasil.
 

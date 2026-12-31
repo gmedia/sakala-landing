@@ -36,7 +36,7 @@ One account can own up to 2 team workspaces. Sakala admins can give a specific w
 
 Every worker container also takes one slot of the containers running at the same time. Runs of a schedule are at least 15 minutes apart. The details are in [Workers and Schedules](/en/docs/worker-dan-jadwal#limits).
 
-For the builds-per-hour limit, every deployment that builds an image counts, including failed ones. A [redeploy without a build](/en/docs/variabel-dan-secret#redeploy-without-a-build), which reuses the image in use, does not count. Once the limit is reached, new deployments are refused until the oldest deployment in the last 60 minutes drops out of the count. A push that would trigger an automatic deploy during that time is skipped, and you get a notification.
+For the builds-per-hour limit, every deployment that builds an image counts, including failed ones. A [redeploy without a build](/en/docs/variabel-dan-secret#redeploy-without-a-build), which reuses the image in use, does not count. Once the limit is reached, new deployments are refused until the oldest deployment in the last 60 minutes drops out of the count. A push that would trigger an automatic deploy during that time waits for its turn, and its deployment starts by itself once there is room. Only the latest push waits, for up to 24 hours. If it cannot be deployed in the end, you get a notification.
 
 ## Limits per container
 

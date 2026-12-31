@@ -51,6 +51,9 @@ versinya di file ini.
 
 ### Changed
 
+- Batas Pilot dan panduan uji branch (id dan en) menjelaskan bahwa push yang
+  datang saat batas deployment atau batas build penuh menunggu giliran, bukan
+  dilewati (API #312).
 - Hub docs (id dan en) menautkan panduan Log dan Uptime. Rollback dan
   Restart serta Saat Deploy Gagal (id dan en) menautkan ke panduan itu.
 - Batas Pilot (id dan en) memisahkan batas log build (10 MB per deployment)
