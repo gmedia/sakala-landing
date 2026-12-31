@@ -21,16 +21,35 @@ versinya di file ini.
 
 ### Fixed
 
+- Panduan monorepo mengikuti label dan langkah Console sekarang: **Buat dan
+  deploy**, **Simpan sebagai secret**, letak Root directory dan Release command,
+  dan baris push yang dilewati. Nama lama seperti Auto Detect, Logs, dan Kirim
+  Masukan juga diganti di panduan lain.
+
+## [0.3.23] - 2026-12-29
+
+### Changed
+
+- Pemberitahuan Privasi `privasi-v6`, diumumkan 29 Desember 2026 dan berlaku 5
+  Januari 2027: bagian baru "Token API", "Verifikasi dua langkah", "Metrik dan
+  pemakaian harian" (disimpan 13 bulan, dengan pemberitahuan kuota workspace),
+  dan "Pemantauan layanan" (log pembatasan jaringan paling lama 14 hari, alert
+  Telegram, dan halaman status di GitHub). Telegram ditambahkan ke "Pihak
+  lain". Metrik proyek, log pembatasan jaringan, dan salinan log container di server aplikasi sudah berjalan sebelumnya
+  tetapi baru ditulis di versi ini, dan kapan jejak audit mencatat alamat IP
+  diperbaiki. `privasi-v5` berlaku 29 Desember 2026 sampai 4 Januari 2027.
+  Daftar email menyebut ajakan verifikasi email kampus, paling banyak sekali per
+  akun.
+  Entri changelog situs `privasi-v6` (id dan en).
+
+### Fixed
+
 - Dokumen Security, MVP, dan Batas Pilot: lalu lintas keluar container sudah
   dibatasi sejak 19 November 2026, dan berkas di dalam container juga hilang
   saat proyek tidur, di-restart, atau crash.
 - Dokumen Security, MVP, dan Architecture: node runtime memakai Docker rootful
   dengan gVisor, dan status sleep, batas build, serta domain terpisah
   diperbarui. FAQ dan beranda ikut menyebut kapan berkas hilang.
-- Panduan monorepo mengikuti label dan langkah Console sekarang: **Buat dan
-  deploy**, **Simpan sebagai secret**, letak Root directory dan Release command,
-  dan baris push yang dilewati. Nama lama seperti Auto Detect, Logs, dan Kirim
-  Masukan juga diganti di panduan lain.
 
 ## [0.3.22] - 2026-12-22
 
@@ -802,7 +821,8 @@ sampai workflow release (#1 sampai #21).
   Source (#19).
 - Dependency diperbarui ke versi terbaru (#13).
 
-[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.22...HEAD
+[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.23...HEAD
+[0.3.23]: https://github.com/gmedia/sakala-landing/compare/v0.3.22...v0.3.23
 [0.3.22]: https://github.com/gmedia/sakala-landing/compare/v0.3.21...v0.3.22
 [0.3.21]: https://github.com/gmedia/sakala-landing/compare/v0.3.20...v0.3.21
 [0.3.20]: https://github.com/gmedia/sakala-landing/compare/v0.3.19...v0.3.20
