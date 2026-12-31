@@ -1,6 +1,6 @@
 ---
 title: "Architecture Decision Records"
-description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, proposed managed object storage, worker processes and scheduled jobs, proposed managed Valkey, and proposed runtime log search and uptime notifications."
+description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, proposed managed object storage, worker processes and scheduled jobs, managed Valkey, custom domains for projects, campus email verification for personal workspaces, and proposed runtime log search and uptime notifications."
 track: proyek
 section: sistem
 order: 6
@@ -1561,11 +1561,13 @@ above in three small ways, recorded in the Agent contract:
 
 ## ADR-023 — Managed Valkey for Projects
 
-**Status:** Proposed (drafted 2026-11-24 for stage 1 of the roadmap; the
-maintainer's decisions of that day are recorded below; built and tested on
-staging, and off on `sakala.dev` until a privacy notice version that covers
-Valkey is in force; becomes Accepted when the first managed Valkey serves a
-project in production)
+**Status:** Accepted (14 December 2026). Turned on for `sakala.dev` on
+14 December 2026 (`SAKALA_VALKEY_ENABLED=true`) once `privasi-v4` took
+effect, with a 384 MB node pool on the runtime node (`10.213.0.0/16`),
+nightly encrypted backups + off-host pull, a verified production restore
+drill (`VALKEY_RESTORE_OK` under `runsc`), and the first limited pilot quota
+(1 store × 64 MB) granted to `GMEDIA - PT Media Sarana Data` (default quota 0).
+Drafted 2026-11-24.
 
 ### Context
 
@@ -1842,6 +1844,439 @@ No dates; each step starts after the previous one.
    workers, and a schedule in `gmedia/sakala-examples`.
 6. Staging end to end, then a production pilot for one workspace after stage
    0 of the roadmap is closed and the privacy notice version is in force.
+
+## ADR-024 — Custom Domains for Projects
+
+**Status:** Accepted (14 December 2026). Turned on for `sakala.dev` on
+14 December 2026 (`SAKALA_CUSTOM_DOMAINS_ENABLED=true`) once `privasi-v4`
+took effect, with local recursive resolver Unbound, host Caddy step 0
+(no global `acme_dns`), and `sakala-edge v0.23.0` active, with a default
+quota of 1 custom domain per workspace. Drafted 2026-11-25.
+
+### Context
+
+Every project is reachable at `<slug>.sakala.app` and nowhere else. Students
+with a domain of their own, for a portfolio for example, cannot use it
+([sakala-api#120](https://github.com/gmedia/sakala-api/issues/120)). The
+roadmap sets the frame: ownership proven with a TXT record holding a random
+token before any route is active, a domain verified on one project refused
+for another, a CNAME to Sakala Edge, automatic TLS through ACME at the edge,
+a per-workspace limit in limit profiles, and periodic re-checks that disable
+(never silently delete) a domain that loses verification.
+
+Facts that shape the design (observed on 2026-11-25 unless marked):
+
+- **TLS today is one wildcard.** Host Caddy on the app node holds
+  `*.sakala.app` through a Cloudflare DNS-01 challenge, and `sakala-edge`
+  renders one host matcher per project inside that wildcard site (ADR-019).
+  A matcher for an outside name inside that site never matches.
+- **The edge contract rejects whole tables.** `sakala-edge` refuses the
+  entire route table when one host is not exactly one label under the
+  project domain, and ignores fields it does not know. Custom domains cannot
+  join the existing `routes` array without taking every route down on an
+  older Edge.
+- **A global DNS challenge.** The production host Caddy sets the global
+  option `acme_dns cloudflare`, which Caddy documents as applying to all
+  ACME transactions. Certificates for outside domains would most likely be
+  attempted through DNS-01 at Cloudflare and always fail. DNS-01 is not
+  possible for a zone Sakala does not control.
+- **The node router picks a project by `Host`.** The Agent writes one route
+  file per project with the project domain as the site address, and rebuilds
+  it on wake and restart from a container label. The idle-sleep traffic
+  count is keyed by host through the same label, and the sleeping page calls
+  the wake endpoint with the slug taken from the project domain.
+- **Self-host already guards issuance.** The single-node installer issues
+  on-demand certificates only for names the router has a route for, through
+  Caddy's `ask`, and proposes an API endpoint that would also answer for
+  verified custom domains later.
+- **Let's Encrypt limits** (documentation checked 2026-11-25): 300 new
+  orders per account per 3 hours, 50 new certificates per registered domain
+  per 7 days across all accounts, 5 per exact set of names per 7 days, 5
+  authorization failures per name per account per hour; renewals through
+  ARI are exempt. Default lifetime drops to 64 days in February 2027 and 45
+  days in February 2028.
+
+### Options considered
+
+Who issues certificates:
+
+1. **On-demand TLS with `ask` answered by the API.** One static catch-all
+   site; certificates only for names that are visited. Every handshake with
+   an unknown server name calls the API, the first visitor waits for
+   issuance and gets a TLS error if it fails, and Caddy does not document
+   whether `ask` is consulted again before a renewal.
+2. **On-demand TLS with `ask` answered by `sakala-edge` from its table.** No
+   API load and works during an API outage, but adds a listening port to a
+   service that has none, and keeps the first-visitor wait.
+3. **One explicit site per verified domain, rendered by `sakala-edge`, with
+   certificates managed by Caddy.** The Edge already reloads Caddy whenever
+   the table changes and knows the exact list. No issuance oracle;
+   certificates are obtained when a domain becomes active; a removed domain
+   stops being renewed because its site is gone. Costs a larger reload.
+4. **DNS-01 through a delegated `_acme-challenge` CNAME** into a Sakala
+   zone. The only way to wildcard custom domains or a certificate before
+   the DNS switch, at the cost of one more record per user and the
+   Cloudflare token answering for tenant names.
+5. **A managed product** such as Cloudflare for SaaS. Little to operate, but
+   proprietary, unavailable to self-host operators (ADR-017), priced per
+   hostname, and it would make Cloudflare a processor of project traffic.
+
+How the application sees the host:
+
+1. **The Edge rewrites `Host` to `<slug>.sakala.app`** and passes the
+   original in `X-Forwarded-Host`. No Agent change, but applications that
+   build URLs from `Host` redirect visitors to the Sakala address, and
+   frameworks that compare `Origin` with `Host` for CSRF reject forms.
+2. **The node router knows custom domains as extra site addresses** of the
+   project, so the application receives the original `Host`.
+
+What the user points at Sakala:
+
+1. **A and AAAA records with the edge addresses.** Every address change or
+   added Edge would require every user to edit DNS, and a record left on a
+   reused address is a takeover path.
+2. **A CNAME to `<slug>.sakala.app`.** Resolves today, but breaks when the
+   project domain moves, as it did from `run.sakala.dev` in November 2026.
+3. **A CNAME to a per-project target** such as `<id>.edge.sakala.app`.
+   Allows steering each project to a region later without user changes;
+   random names are harder to support over chat, and there are no regions
+   yet.
+4. **A CNAME to one stable name, `edge.sakala.app`.**
+
+### Decision
+
+Certificate option 3, host option 2, target option 4, with TXT ownership.
+
+- **Ownership.** A custom domain belongs to a project. Adding one creates a
+  `pending` claim with a 128-bit random token for that claim only. The user
+  publishes `_sakala.<domain>` TXT `sakala-verify=<token>`. The TXT record
+  sits on its own label because a CNAME cannot share a name with any other
+  record. Several claims for the same name may be pending at once, so
+  nobody can lock a domain by claiming it first; the first to verify wins,
+  enforced by a partial unique index on verified names. A name verified on
+  any project is refused with `409`.
+- **Pointing.** CNAME only, as decided by the maintainer. A subdomain needs a
+  CNAME chain that reaches `edge.sakala.app` (staging:
+  `edge.staging.sakala.app`); an `A` record with the edge address is
+  refused, because it breaks when the address changes. An apex domain needs
+  a DNS provider with CNAME flattening, ALIAS, or ANAME: the check accepts a
+  CNAME to the target or, for a flattened answer, every A and AAAA address
+  of the domain being one of the addresses `edge.sakala.app` resolves to at
+  that moment. A literal `A` record with the same address cannot be told
+  apart and is accepted with a warning in the Console. Users whose provider
+  cannot flatten use `www` and redirect the apex at their provider. The
+  Console never shows Sakala's IP addresses.
+- **Why a CNAME.** It does not hide the edge address; the target resolves to
+  it, as `*.sakala.app` does today. The reasons are that Sakala can move or
+  add Edge hosts by changing one record it controls, users make fewer
+  mistakes copying a name than an address, and no user DNS points at an
+  address Sakala may give up. `edge.sakala.app` gets an explicit DNS-only
+  record rather than relying on the wildcard, and `edge` joins the reserved
+  project slugs.
+- **Readiness.** A domain becomes `verified` only when ownership (TXT),
+  pointing (CNAME or flattened addresses), and CAA (no record forbidding
+  Let's Encrypt) pass together. Checking the pointing before the route goes
+  live keeps Caddy from requesting certificates for names whose traffic
+  still goes elsewhere, which would only fail validation. Checks query the
+  domain's authoritative name servers, so a cached negative answer does not
+  delay a user who checks too early. Pending claims are checked every minute
+  for 30 minutes and on demand, then every 15 minutes, and become `failed`
+  with a reason after 72 hours.
+- **Re-checks and disabling.** Verified domains are re-checked every 6
+  hours. Any result other than a pass starts a clock; a pass clears it. At
+  24 hours the workspace owners and the person who added the domain get an
+  email; at 72 hours the domain becomes `disabled`, its routes are removed,
+  and they get a second email. Disabled domains are re-checked daily for 30
+  days and return to `verified` on their own when DNS is right again. A
+  domain is never deleted automatically. Another project may claim a
+  disabled name with its own token; the old claim then becomes `released`
+  and its owners are told. All durations are configurable.
+- **Edge.** The route table gains a separate `custom_routes` array (with its
+  own expected minimum) that older `sakala-edge` versions ignore. A domain
+  is listed while verified and its project is not deleted; without a
+  workload its upstream list is empty and the site answers with the same
+  not-found page as the wildcard. `sakala-edge` renders one site per domain
+  into its own include file, validated separately so a bad custom route
+  never holds back project routes. The site trusts no proxy, so forwarded
+  headers are overwritten as on `*.sakala.app`.
+- **TLS.** Caddy on the Edge host manages each custom site's certificate
+  through HTTP-01 or TLS-ALPN-01, with Let's Encrypt as the only, explicit,
+  issuer. Certificates live in Caddy's storage on that host and are not
+  backed up, because reissuing is cheaper than restoring. The global
+  `acme_dns` option is replaced with explicit `tls { dns cloudflare ... }`
+  blocks in the sites that use it before any custom domain is served. Sakala
+  adds no HSTS header to custom domains; an application's own HSTS passes
+  through unchanged.
+- **Node router.** Every command that writes a project route (`DeployProject`,
+  `WakeProject`, `RestartProject`, `SleepProject`) carries the project's
+  current `custom_domains`, and a new `UpdateProjectDomains` rewrites the
+  route without a redeploy. The Agent refuses a custom domain under a
+  platform suffix or already present in another project's route file, and
+  counts requests to custom hosts toward the project's idle-sleep traffic.
+  Nodes advertise the `custom-domains` capability; the protocol revision is
+  unchanged.
+- **Removal.** Deleting a domain or its project removes the Edge site within
+  about 10 seconds and the router entry on the next command. The name can
+  then be claimed elsewhere, again only with TXT. `<slug>.sakala.app` keeps
+  working throughout.
+- **Quota.** A new limit profile field, `max_custom_domains`, counts every
+  claim that is not deleted, pending included. Null follows a global
+  default.
+- **Who may change domains.** The roles that may update the project; viewers
+  can read the records. Sakala admins can disable a domain with a reason,
+  recorded in the audit log.
+
+### Maintainer decisions (2026-11-25)
+
+- The core team implements custom domains in full; the issue is no longer
+  open to outside contributors.
+- CNAME only in v1. Sakala never asks users to publish A or AAAA records
+  with its addresses. Subdomains use a CNAME to a stable target; apex domains
+  only through CNAME flattening, ALIAS, or ANAME, verified by the resolved
+  addresses; otherwise `www` with a redirect at the user's provider. The TXT
+  token stays required.
+- **Default quota:** 1 domain per workspace on hosted; an admin can set 0
+  per limit profile.
+- **TXT record:** stays required and is re-checked with the CNAME every 6
+  hours.
+- **Grace period:** warn at 24 hours, disable at 72 hours, reactivate
+  automatically for 30 days; never deleted automatically.
+- **Certificate path:** explicit sites per domain at the Edge (option 3), not
+  on-demand TLS with an `ask` endpoint.
+- **Privacy notice:** the Let's Encrypt recipient joins the version planned
+  for managed Valkey; production custom domains wait for it to take effect.
+- **Port 80:** checked on 25 November 2026; both the staging and the
+  production origin answer on port 80 from the internet.
+- **Slug `edge`:** `edge.sakala.app` and `edge.staging.sakala.app` already
+  have A records, so the API reserves the project slug `edge`.
+
+### Consequences
+
+- One more strong dependency for visitors of a custom domain: the user's own
+  DNS. Let's Encrypt, the API, and the DNS checker are weak dependencies,
+  because issued certificates and the Edge snapshot keep serving.
+- The domain name goes to Let's Encrypt and appears in public Certificate
+  Transparency logs. That is a new recipient outside Indonesia, so the
+  privacy notice needs a new version before production.
+- Many custom subdomains under one registered domain share Let's Encrypt's
+  50 new certificates per week, including the owner's own certificates.
+  Classes using campus subdomains should keep `<slug>.sakala.app`.
+- Each table change reloads Caddy with one site per custom domain. The
+  reload time is measured on staging; a sustained reload above about 2
+  seconds, or more than about 1,000 domains, reopens certificate option 2.
+- A second Edge (stage 6 of the roadmap) needs shared certificate storage,
+  because an ACME challenge can reach an Edge that did not start the order.
+- No wildcard custom domains and no certificate before the DNS switch; a
+  move from another host has a short gap of the old record's TTL plus up to
+  about a minute.
+- Users behind Cloudflare's proxy (orange cloud) must switch it off for the
+  domain in v1; the check reports the addresses as pointing elsewhere.
+- Self-host stays as it is in v1. Its existing `ask` site would cover custom
+  domains once the router knows them, through one catch-all on-demand site.
+
+### Plan
+
+1. **Deployment.** Replace the global `acme_dns` with per-site `tls` blocks
+   and prove on staging that existing certificates are reused; add the
+   static custom-domain site file and the empty include; create
+   `edge.sakala.app` and `edge.staging.sakala.app`.
+2. **Agent.** `custom_routes` rendering in `sakala-edge`; the
+   `custom-domains` capability, `custom_domains` on route-writing commands,
+   `UpdateProjectDomains`, and traffic counting in the Agent.
+3. **API.** Domain claims, checks, re-checks, notices, quota, admin disable,
+   and `custom_routes`, behind `SAKALA_CUSTOM_DOMAINS_ENABLED`, off by
+   default.
+4. **Console.** A Domains panel in project settings that explains apex and
+   subdomains differently, with copyable records, status, and reasons.
+5. **Landing.** A user guide for two or three DNS providers common among
+   students, and the privacy notice.
+6. **Staging** with a real test domain (subdomain, flattened apex, removed
+   TXT and CNAME, sleep and wake, replicas, deletion, API outage), then
+   production after stage 0 of the roadmap and the privacy notice.
+
+## ADR-025 — Campus Email Verification for Personal Workspaces
+
+**Status:** Accepted (14 December 2026). Turned on for `sakala.dev` on
+14 December 2026 (`SAKALA_CAMPUS_VERIFICATION_ENABLED=true`) once
+`privasi-v4` took effect, with `.ac.id` suffix, an active cap of 20
+accounts, and the `"Kampus terverifikasi"` limit profile (1 database,
+256 MB) installed. Drafted 2026-11-30.
+
+### Context
+
+Managed databases, buckets, and Valkey stores have a default quota of 0 on
+hosted Sakala. Only workspaces with a limit profile set by an admin can
+create them (ADR-020, ADR-021, ADR-023). Interns from a university asked for
+a personal database each, and opening the default quota to every account
+would hand the shared runtime node to anyone who signs up. Proof of a campus
+email address, as student programmes elsewhere use it, gives the first
+audience of Sakala Learn a little more capacity without opening it to all.
+
+Facts that shape the design (observed on 2026-11-30 unless marked):
+
+- **A limit profile is one whole row per workspace.** A workspace has one
+  `limit_profile_id`; fields left empty follow the global default, except
+  the five base limits (projects, running containers, concurrent
+  deployments, memory, CPU), which are required.
+- **The profile is read in SQL as well as in PHP.** Idle sleep groups
+  workspaces by `limit_profile_id` in a query, so a profile computed only
+  when limits are read would be wrong there.
+- **Lower limits do not undo what exists, except for database storage.** A
+  sweep runs every minute and locks every database of a workspace at or
+  above its storage quota (the role turns `NOLOGIN`, nightly backups keep
+  running) and unlocks them when the quota rises again. With the production
+  default of 0 MB, a workspace that loses its profile has its databases
+  locked within a minute, and nothing is deleted.
+- **Valkey and buckets have no quota lock.** A Valkey store is locked only by
+  an admin or a suspension; a bucket relies on the node's hard quota.
+- **Valkey budget.** A store takes `maxmemory` plus 64 MB from the node
+  budget. The production budget of 384 MB minus the two planned 64 MB pilot
+  stores leaves 128 MB: room for one 32 MB store.
+- **PostgreSQL connections.** The production instance allows 50
+  connections with 3 reserved, has 512 MB of memory, and every tenant
+  database gets `CONNECTION LIMIT 5`. The current pilot can use up to 20 of
+  the remaining 47.
+- **Email verification today uses GET links** that apply the change when
+  opened. Mail security scanners at universities may open such links on
+  their own. Accounts created through GitHub get a verified email from
+  GitHub, which does not prove the person still holds that address.
+- **The Public Suffix List is already shipped** with the API for custom
+  domains; `ac.id` and `sch.id` are ICANN suffixes in it.
+
+### Options considered
+
+What proves the address:
+
+1. **A signed link**, like email verification today. Familiar, but a scanner
+   opening the link verifies an account for whoever typed the address.
+2. **A link to a Console page with a confirm button** (POST) for the same
+   signed-in account. Safe against scanners, but fails when the email is
+   opened on a device that is not signed in.
+3. **A 6-digit code typed in the Console.** Safe against scanners and works
+   across devices; needs attempt limits.
+4. **Sign-in with the campus Google or Microsoft tenant.** Strong signal,
+   but needs an OAuth app per provider and does not cover campuses on other
+   mail systems.
+
+Where the profile lives:
+
+1. **Computed when limits are read** from the account's verification. No
+   change to stored profiles, but wrong for idle sleep, which reads profiles
+   in SQL, and invisible in the admin pages.
+2. **Written to `limit_profile_id`**, like an admin profile, with a column
+   recording who set it.
+
+Which address:
+
+1. **Only the account's primary email.** Many accounts come from GitHub with
+   a personal address, and changing the primary email would change the
+   campus status.
+2. **A separate campus address per account**, which may be the same as the
+   primary email.
+
+### Decision
+
+Proof option 3, profile option 2, address option 2.
+
+- **Who.** An account verifies one campus address. The address matches when
+  its host, parsed against the ICANN section of the Public Suffix List, has
+  a public suffix in `SAKALA_CAMPUS_EMAIL_SUFFIXES` (`ac.id` on hosted,
+  empty by default) and a registrable domain above it. The registrable
+  domain identifies the institution, so `mhs.example.ac.id` and
+  `student.example.ac.id` are one institution. An entry may also be a
+  registrable domain, so a self-hosting campus can accept only its own.
+- **Proof.** A 6-digit code sent to the address, valid 30 minutes, at most 5
+  attempts, stored as an HMAC. The email holds fixed text only, never a name
+  or other text an account controls. A primary email under `.ac.id` is
+  offered as a suggestion, and a code is still sent.
+- **One address, one account.** A partial unique index on the canonical
+  address (local part without `+tag`) covers verified claims and claims in
+  their grace period. Several pending claims may exist for one address, so
+  nobody can lock out the owner by claiming first. When the address is held
+  by another account, the API answers the same `202`, sends no code, and
+  tells the address that it is in use.
+- **Benefit.** A normal limit profile marked with
+  `limit_profiles.automatic_grant = 'campus_email'`, applied to the
+  account's personal workspace. Admins edit its values like any profile.
+  The base limits become nullable so the profile can follow the defaults of
+  an ordinary account. Team workspaces are never touched.
+- **Admin profiles win.** `workspaces.limit_profile_source` records `admin`
+  or `institution`. Verification applies the campus profile only to a
+  workspace without a profile; expiry removes it only when its source is
+  `institution`; an admin removing a profile from a verified account puts
+  the campus profile back. Existing profiles are marked `admin` by the
+  migration.
+- **Validity.** 12 months, renewable from 60 days before. Reminders go to
+  the account and campus addresses 30 and 7 days before. At expiry a
+  30-day grace period starts with the profile still applied; at its end the
+  profile is removed, the existing sweep locks the databases, and the owner
+  is told that nothing was deleted and that verifying again unlocks them.
+  Releasing a verification by choice starts the same grace period, and the
+  address stays unavailable to other accounts until it ends. An admin may
+  revoke a verification for abuse, with a reason, which removes the profile
+  at once.
+- **Capacity.** `SAKALA_CAMPUS_VERIFICATION_MAX_ACTIVE` caps verified and
+  grace claims; a full cap refuses new requests before any email is sent,
+  and admins are told at 80 %. Renewals are not refused.
+- **Abuse controls.** Admins can block a host suffix (for example a
+  subdomain whose mailboxes anyone can create) and are told when one
+  institution gains more than 10 verifications in 24 hours. Codes are rate
+  limited per account, per address, per institution, and per day overall,
+  so a flood cannot use up the email quota that password resets share.
+  Audit events record account IDs and the institution domain, never the
+  address.
+- **Flag.** `SAKALA_CAMPUS_VERIFICATION_ENABLED`, off by default. The campus
+  profile is created by an explicit command, so a self-hosted installation
+  never gets one by accident.
+
+### Consequences
+
+- The binding limit is PostgreSQL connections, not disk. Twenty databases
+  at five connections each could reach 100 against 27 left after the
+  pilot; typical use is far lower because idle projects sleep, but a class
+  deadline could exhaust connections for every tenant. The cap starts small
+  and rises only after peak connections are measured.
+- Valkey and buckets are not part of the campus profile until their budgets
+  allow it; adding them later needs a quota lock for both.
+- Graduates whose campus keeps their mailbox pass renewal. Renewal proves
+  the mailbox still works, not that the person is still enrolled.
+- Two aliases of one mailbox can verify two accounts; the cap bounds the
+  effect.
+- Locked databases keep using disk. No automatic deletion in this version;
+  admins review databases locked for more than 90 days and email the owner
+  14 days before any deletion.
+- New personal data (campus address, institution, dates) needs a privacy
+  notice version before production.
+- Schools extend the same table: a teacher's `.sch.id` address or a TXT
+  record on the school's domain (the ADR-024 checker) grants a school team
+  workspace rather than a personal profile. Students under 18 need a legal
+  answer on consent before that design.
+
+### Open questions (owner: maintainer)
+
+- Profile contents (proposed: 1 database, 256 MB in total, no Valkey or
+  buckets, other limits as an ordinary account).
+- Cap on active verifications (proposed: 20 in production, 5 on staging).
+- Whether all `.ac.id` domains qualify (proposed: yes, with the cap and a
+  block list).
+- Proof by code instead of a link (proposed: code).
+- Grace period and locked-database review (proposed: 30 days; review after
+  90 days locked).
+- Privacy notice version (proposed: the version planned for managed Valkey
+  and custom domains, if its text is still open; otherwise the next one).
+
+### Plan
+
+1. **API.** Claims, matching, code delivery and confirmation, the profile
+   source column, the daily sweep for reminders, grace, and removal, admin
+   revoke and block list, behind the flag.
+2. **Console.** A Campus tab in account settings, a step from the database
+   page when the quota is 0, and admin views for claims and domains.
+3. **Landing.** A short guide and the privacy notice.
+4. **Staging** with email written to the log, an accelerated expiry, the
+   cap, the block list, admin-profile precedence, and team workspaces left
+   alone; production after the privacy notice takes effect, with one intern
+   testing delivery to a real campus mailbox.
 
 ## ADR-027 — Runtime Log Search and Uptime Notifications
 

@@ -41,6 +41,85 @@ versinya di file ini.
 - Hub docs (id dan en) menautkan panduan Log dan Uptime. Rollback dan
   Restart serta Saat Deploy Gagal (id dan en) menautkan ke panduan itu.
 
+## [0.3.23] - 2026-12-29
+
+### Changed
+
+- Pemberitahuan Privasi `privasi-v6`, diumumkan 29 Desember 2026 dan berlaku 5
+  Januari 2027: bagian baru "Token API", "Verifikasi dua langkah", "Metrik dan
+  pemakaian harian" (disimpan 13 bulan, dengan pemberitahuan kuota workspace),
+  dan "Pemantauan layanan" (log pembatasan jaringan paling lama 14 hari, alert
+  Telegram, dan halaman status di GitHub). Telegram ditambahkan ke "Pihak
+  lain". Metrik proyek, log pembatasan jaringan, dan salinan log container di server aplikasi sudah berjalan sebelumnya
+  tetapi baru ditulis di versi ini, dan kapan jejak audit mencatat alamat IP
+  diperbaiki. `privasi-v5` berlaku 29 Desember 2026 sampai 4 Januari 2027.
+  Daftar email menyebut ajakan verifikasi email kampus, paling banyak sekali per
+  akun.
+  Entri changelog situs `privasi-v6` (id dan en).
+
+### Fixed
+
+- Dokumen Security, MVP, dan Batas Pilot: lalu lintas keluar container sudah
+  dibatasi sejak 19 November 2026, dan berkas di dalam container juga hilang
+  saat proyek tidur, di-restart, atau crash.
+- Dokumen Security, MVP, dan Architecture: node runtime memakai Docker rootful
+  dengan gVisor, dan status sleep, batas build, serta domain terpisah
+  diperbarui. FAQ dan beranda ikut menyebut kapan berkas hilang.
+
+## [0.3.22] - 2026-12-22
+
+### Changed
+
+- Pemberitahuan Privasi `privasi-v5`, diumumkan 22 Desember 2026 dan berlaku
+  29 Desember 2026: log runtime disimpan 7 hari sejak setiap baris ditulis
+  dengan batas 4 MB per proyek per hari, bisa dicari dan dibaca semua anggota
+  workspace termasuk pengamat; pemeriksaan uptime `GET /` dengan User-Agent
+  `sakala-uptime`, data yang disimpan (status terakhir dan catatan gangguan 30
+  hari), dan email aplikasi tidak menjawab; log tidak ikut dicadangkan;
+  pemeriksaan DNS Sakala Edge untuk Googlebot dan bingbot saat aplikasi tidur
+  lewat Google Public DNS atau Cloudflare DNS (keduanya ditambahkan ke "Pihak
+  lain"), dengan alamat yang tidak lolos dicatat sebagai jaringan /24 atau /48
+  dan log Edge disimpan paling lama 14 hari. Juga memperbaiki siapa yang bisa
+  melihat log dan nilai variabel di workspace tim, dan resolver yang dipakai
+  untuk memeriksa custom domain (Unbound milik Sakala). `privasi-v4` berlaku 14
+  sampai 24 Desember 2026. Entri changelog situs `privasi-v5` (id dan en).
+
+## [0.3.21] - 2026-12-14
+
+### Added
+
+- Entri changelog situs untuk rilis 14 Desember 2026 (id dan en): custom domain
+  (1 per workspace, resolver DNS lokal Unbound), verifikasi email kampus
+  `.ac.id` (batas awal 20 aktif, profil 1 database 256 MB), pilot terbatas
+  Valkey terkelola (`GMEDIA - PT Media Sarana Data`, 1 store 64 MB), serta API
+  `v0.15.0`, Console `v0.16.0`, dan Agent & Edge `v0.23.0`.
+- ADR-025 (Accepted): verifikasi email kampus untuk workspace pribadi.
+  Pengguna membuktikan alamat `.ac.id` dengan kode 6 digit yang diketik di
+  Console, lalu workspace pribadinya mendapat profil batas "Kampus
+  terverifikasi" (satu database 256 MB). Satu alamat hanya untuk satu
+  akun, profil yang dipasang admin selalu menang, dan workspace tim tidak
+  tersentuh. Verifikasi berlaku 12 bulan dengan masa tenggang 30 hari;
+  setelah itu database dikunci, tidak dihapus. Diaktifkan di production pada
+  14 Desember 2026 di bawah `privasi-v4` dengan batas awal 20 akun aktif.
+  Roadmap menautkannya.
+- ADR-024 (Accepted): custom domain untuk project. Kepemilikan dibuktikan
+  dengan record TXT berisi token acak per klaim, dan domain diarahkan hanya
+  dengan CNAME ke `edge.sakala.app` (apex lewat CNAME flattening, ALIAS, atau
+  ANAME), sesuai keputusan maintainer 25 November 2026. Domain baru aktif
+  setelah TXT, arah DNS, dan CAA cocok; diperiksa ulang setiap 6 jam dan
+  dinonaktifkan dengan email setelah 72 jam gagal, tidak pernah dihapus
+  otomatis. Sakala Edge menulis satu site per domain dan Caddy mengurus
+  sertifikat Let's Encrypt-nya, tanpa on-demand TLS. Diaktifkan di production
+  pada 14 Desember 2026 di bawah `privasi-v4` dengan kuota bawaan 1 domain
+  per workspace. Roadmap menautkannya.
+
+### Changed
+
+- ADR-023 (Managed Valkey) ditandai Accepted (14 Desember 2026, pilot untuk
+  `GMEDIA - PT Media Sarana Data`, 1 store × 64 MB, pool node 384 MB, drill
+  restore `VALKEY_RESTORE_OK` di `runsc`) dan halaman docs Valkey diperbarui
+  menjadi pilot terbatas yang dibuka di `sakala.dev`.
+
 ## [0.3.20] - 2026-12-07
 
 ### Added
@@ -241,6 +320,8 @@ versinya di file ini.
   dan bucket saat proyek atau akun dihapus. `privasi-v2` berlaku 30 November
   sampai 6 Desember 2026.
 - Astro 7.4.13 dan `@astrojs/sitemap` 3.7.6 (#100).
+
+> > > > > > > origin/main
 
 ## [0.3.13] - 2026-11-24
 
@@ -755,7 +836,10 @@ sampai workflow release (#1 sampai #21).
   Source (#19).
 - Dependency diperbarui ke versi terbaru (#13).
 
-[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.20...HEAD
+[Unreleased]: https://github.com/gmedia/sakala-landing/compare/v0.3.23...HEAD
+[0.3.23]: https://github.com/gmedia/sakala-landing/compare/v0.3.22...v0.3.23
+[0.3.22]: https://github.com/gmedia/sakala-landing/compare/v0.3.21...v0.3.22
+[0.3.21]: https://github.com/gmedia/sakala-landing/compare/v0.3.20...v0.3.21
 [0.3.20]: https://github.com/gmedia/sakala-landing/compare/v0.3.19...v0.3.20
 [0.3.19]: https://github.com/gmedia/sakala-landing/compare/v0.3.18...v0.3.19
 [0.3.18]: https://github.com/gmedia/sakala-landing/compare/v0.3.17...v0.3.18

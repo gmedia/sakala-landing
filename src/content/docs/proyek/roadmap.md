@@ -93,6 +93,10 @@ Detail di [Sakala Learn](/docs/proyek/feature-education).
 
 **Status per 24 November 2026:** belum dibangun. Dikerjakan setelah layanan
 aplikasi (lihat [urutan setelah pilot publik](#urutan-setelah-pilot-publik)).
+Verifikasi email kampus untuk workspace pribadi tersedia untuk akhiran
+`.ac.id` dengan profil "Kampus terverifikasi" sejak 14 Desember 2026
+([ADR-025](/docs/proyek/adr#adr-025--campus-email-verification-for-personal-workspaces),
+Accepted).
 
 ### Horizon C — Self-host satu node
 
@@ -120,10 +124,10 @@ tetapi belum dicoba di server sungguhan.
 lewat GitHub App, metrik dasar per proyek (CPU, memori, replika, dan restart,
 sejak 19 November 2026), serta rollback ke versi sebelumnya dan Restart tanpa
 build (sejak 23 November 2026, lihat
-[Rollback dan Restart](/docs/rollback-dan-restart)) sudah tersedia. Custom
-domain belum ada, dan sekarang direncanakan sebagai bagian dari layanan
-aplikasi yang dikerjakan berikutnya. Visibilitas pemakaian yang lebih lengkap
-belum.
+[Rollback dan Restart](/docs/rollback-dan-restart)) sudah tersedia. Custom domain ([ADR-024](/docs/proyek/adr#adr-024--custom-domains-for-projects),
+Accepted) tersedia di `sakala.dev` sejak 14 Desember 2026 dengan kuota bawaan
+satu domain per workspace (lihat [Custom Domain](/docs/custom-domain)).
+Visibilitas pemakaian yang lebih lengkap belum.
 
 ### Horizon E — Explore dan ekosistem
 
@@ -162,9 +166,10 @@ Accepted) tersedia di `sakala.dev` sejak 30 November 2026, dengan panduan di
 [Worker dan Jadwal](/docs/worker-dan-jadwal). Kuota bawaannya satu container
 worker, dua jadwal aktif dengan jarak paling dekat 15 menit, dan satu run
 bersamaan per workspace. Valkey terkelola
-([ADR-023](/docs/proyek/adr#adr-023--managed-valkey-for-projects), Proposed)
-dikerjakan berikutnya, sebagai bagian dari layanan aplikasi. Layanan lain
-belum.
+([ADR-023](/docs/proyek/adr#adr-023--managed-valkey-for-projects), Accepted)
+dibuka sebagai pilot terbatas di `sakala.dev` sejak 14 Desember 2026
+(lihat [Valkey Terkelola](/docs/valkey-terkelola)) dengan kuota bawaan 0.
+Layanan lain belum.
 
 ### Horizon H — Platformisasi
 
