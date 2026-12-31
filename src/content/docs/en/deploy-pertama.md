@@ -114,7 +114,7 @@ You are taken to the deployment detail page. You may leave this page, because th
 
 - **A status banner.** **Deployment mengantre** means it is waiting for a server. **Deployment sedang berjalan** names the stage in progress.
 - **Timeline,** with the stages Menunggu antrean (queued), Menyalin repository (copying the repository), Build proyek (build), Deploy proyek (deploy), Mengecek aplikasi (checking the application), and Menyiapkan routing (preparing the route). Railpack builds also pass through Menganalisis proyek (analysing).
-- **Logs,** which grow while the deployment runs. At first it may only read **Menunggu log...** (waiting for logs).
+- **Log,** which grows while the deployment runs. At first it may only read **Menunggu log...** (waiting for logs).
 
 The **Mengecek aplikasi** stage sends a request to `/`. A status under 500 passes. Only then does Sakala move traffic to your application.
 
@@ -161,10 +161,10 @@ Changes in the **Variabel** (variables) and **Pengaturan** tabs also only apply 
 | Repository            | **Instalasi GitHub tidak aktif** (GitHub installation inactive) | Press **Hubungkan ulang GitHub** (reconnect GitHub)                                                                                                          |
 | URL GitHub publik     | The repository cannot be checked                                | Make sure the address is right and opens without logging in, or use **Dari GitHub**                                                                          |
 | Deploy, fetching      | A code starting with `repository_`                              | See [Repository and GitHub](/en/docs/deploy-gagal#repository-and-github)                                                                                     |
-| Deploy, build         | `runtime_build_failed`                                          | Read the Logs, then see [`runtime_build_failed`](/en/docs/deploy-gagal#runtime_build_failed)                                                                 |
+| Deploy, build         | `runtime_build_failed`                                          | Read the Log panel, then see [`runtime_build_failed`](/en/docs/deploy-gagal#runtime_build_failed)                                                            |
 | Deploy, app start     | `runtime_app_not_listening`                                     | See [`runtime_app_not_listening`](/en/docs/deploy-gagal#runtime_app_not_listening) and [the port rules](/en/docs/dockerfile#why-the-address-and-port-matter) |
 | Deploy, queue         | **Deployment mengantre** and it does not move                   | See [A deployment stuck in the queue](/en/docs/deploy-gagal#a-deployment-stuck-in-the-queue)                                                                 |
-| Application, database | An error page, or connections refused in the Logs               | See [If the connection fails](/en/docs/database-eksternal#if-the-connection-fails)                                                                           |
+| Application, database | An error page, or connections refused in the log                | See [If the connection fails](/en/docs/database-eksternal#if-the-connection-fails)                                                                           |
 
 Still stuck? See [Unrecognised failures](/en/docs/deploy-gagal#unrecognised-failures).
 

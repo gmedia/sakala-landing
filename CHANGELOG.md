@@ -19,12 +19,21 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Fixed
+
+- Panduan monorepo mengikuti label dan langkah Console sekarang: **Buat dan
+  deploy**, **Simpan sebagai secret**, letak Root directory dan Release command,
+  dan baris push yang dilewati. Nama lama seperti Auto Detect, Logs, dan Kirim
+  Masukan juga diganti di panduan lain.
+
 ### Added
 
 - Halaman panduan "Mencoba Branch Sebelum Live" (id dan en) di
   `/docs/uji-branch`: proyek kedua dari repository yang sama dengan branch
   lain, nilai uji, alamat publik, merge ke branch utama, penghapusan proyek
   uji, dan batasnya. Hub docs, Deploy Pertamamu, dan FAQ menautkannya.
+- Panduan Bucket Terkelola (id dan en): menyalin isi bucket ke komputer atau ke
+  penyedia S3 lain dengan rclone, memeriksa hasilnya, dan menyalinnya kembali.
 
 ## [0.3.23] - 2026-12-29
 

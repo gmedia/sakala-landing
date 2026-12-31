@@ -19,7 +19,7 @@ By the end of this guide your repository has a Dockerfile that runs on your lapt
 
 This guide is for you if you have a small web application and want to control how it is built. You do not need to be good at Docker already. If your repository has no Dockerfile, Sakala uses Railpack, a tool that works out the build automatically, so a Dockerfile is optional.
 
-If there is a file named exactly `Dockerfile` in the repository root, or in the project's Root Directory, Sakala always uses it. Nothing overrides that choice.
+If there is a file named exactly `Dockerfile` in the repository root, or in the project's Root directory, Sakala always uses it. Nothing overrides that choice.
 
 ## What you need
 
@@ -98,7 +98,7 @@ Before moving traffic to a new version, Sakala sends an HTTP request to `/` on y
 2. If that field is empty, and the last stage of your Dockerfile declares exactly one port with `EXPOSE`, for example `EXPOSE 80`, that port is used. If the last stage has no `EXPOSE` at all, Sakala uses the port of its base image, so `FROM nginx:alpine` alone means port 80.
 3. Otherwise, 3000.
 
-Sakala reads `EXPOSE` when it detects the project's stack, which happens when the project is created, when the Root Directory changes, and when you press **Deteksi ulang**. The base image's port is read only for images on common public registries (Docker Hub, GitHub, Quay, Amazon ECR Public, Microsoft, and GitLab), and only when the last stage has no `EXPOSE` of its own. Values from an `ARG` or `ENV` set in the Dockerfile are read too. Two or more ports, for example `EXPOSE 80 443`, keep Sakala on 3000, so fill in the **Port** field. The project page shows the port that will be used, and a change in **Pengaturan** applies from the next deployment.
+Sakala reads `EXPOSE` when it detects the project's stack, which happens when the project is created, when the Root directory changes, and when you press **Deteksi ulang**. The base image's port is read only for images on common public registries (Docker Hub, GitHub, Quay, Amazon ECR Public, Microsoft, and GitLab), and only when the last stage has no `EXPOSE` of its own. Values from an `ARG` or `ENV` set in the Dockerfile are read too. Two or more ports, for example `EXPOSE 80 443`, keep Sakala on 3000, so fill in the **Port** field. The project page shows the port that will be used, and a change in **Pengaturan** applies from the next deployment.
 
 For code you write yourself, read `PORT` and do not hard-code the number. For an image whose port is fixed, such as `nginx` on port 80, usually nothing is needed. If it was not picked up, write `EXPOSE` with that port or fill in the **Port** field.
 

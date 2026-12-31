@@ -44,7 +44,7 @@ Clear the field when you no longer need it.
 
 ## What happens during a deployment
 
-Once the image is ready, Sakala runs the release command in a temporary container. This also applies to a [redeploy without a build](/en/docs/variabel-dan-secret#redeploy-without-a-build): the image is reused, but the release command still runs, for example so migrations run on a database that was just attached. That container uses the same image, environment variables, and network as your application, and is removed once the command finishes. Its output goes to the **Logs** panel on the deployment detail page, with `[release]` at the start of each line.
+Once the image is ready, Sakala runs the release command in a temporary container. This also applies to a [redeploy without a build](/en/docs/variabel-dan-secret#redeploy-without-a-build): the image is reused, but the release command still runs, for example so migrations run on a database that was just attached. That container uses the same image, environment variables, and network as your application, and is removed once the command finishes. Its output goes to the **Log** panel on the deployment detail page, with `[release]` at the start of each line.
 
 If the command finishes with exit code 0, Sakala goes on to start the new version as usual. If the exit code is anything else, the deployment fails with the code `release_command_failed`, and the exit code is shown in **Detail error**. The new version is not started, and the previous version, if there is one, keeps serving visitors.
 

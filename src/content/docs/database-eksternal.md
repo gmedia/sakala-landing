@@ -161,7 +161,7 @@ unset DATABASE_URL
 
 ## Kalau koneksinya gagal
 
-Cari pesannya di panel **Logs** pada detail deployment. Pesan di bawah ini muncul dari percobaan dengan library `pg`, kecuali baris timeout, sertifikat, dan `too many connections` yang belum kami coba. Library lain memakai kata yang sedikit berbeda.
+Cari pesannya di panel **Log** pada detail deployment. Pesan di bawah ini muncul dari percobaan dengan library `pg`, kecuali baris timeout, sertifikat, dan `too many connections` yang belum kami coba. Library lain memakai kata yang sedikit berbeda.
 
 | Pesan di log                                  | Artinya                                       | Yang perlu dilakukan                                                                 |
 | --------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------ |
