@@ -113,7 +113,7 @@ Kamu dibawa ke halaman detail deployment. Halaman ini boleh ditinggal, karena de
 
 - **Banner status.** **Deployment mengantre** berarti deployment menunggu server. **Deployment sedang berjalan** menyebut tahap yang sedang dikerjakan.
 - **Timeline,** dengan tahap Menunggu antrean, Menyalin repository, Build proyek, Deploy proyek, Mengecek aplikasi, dan Menyiapkan routing. Build dengan Railpack juga melewati Menganalisis proyek.
-- **Logs,** yang bertambah selama deployment berjalan. Awalnya mungkin hanya tertulis **Menunggu log...**.
+- **Log,** yang bertambah selama deployment berjalan. Awalnya mungkin hanya tertulis **Menunggu log...**.
 
 Tahap **Mengecek aplikasi** mengirim permintaan ke `/`. Status di bawah 500 berarti lolos. Baru setelah itu Sakala mengalihkan trafik ke aplikasimu.
 
@@ -160,10 +160,10 @@ Perubahan di tab **Variabel** dan **Pengaturan** juga baru berlaku di deployment
 | Repository             | **Instalasi GitHub tidak aktif**            | Tekan **Hubungkan ulang GitHub**                                                                                                                         |
 | URL GitHub publik      | Repository tidak bisa diperiksa             | Pastikan alamatnya benar dan bisa dibuka tanpa login, atau pakai **Dari GitHub**                                                                         |
 | Deploy, ambil source   | Kode yang diawali `repository_`             | Lihat [Repository dan GitHub](/docs/deploy-gagal#repository-dan-github)                                                                                  |
-| Deploy, build          | `runtime_build_failed`                      | Baca Logs, lalu lihat [`runtime_build_failed`](/docs/deploy-gagal#runtime_build_failed)                                                                  |
+| Deploy, build          | `runtime_build_failed`                      | Baca panel Log, lalu lihat [`runtime_build_failed`](/docs/deploy-gagal#runtime_build_failed)                                                             |
 | Deploy, aplikasi mulai | `runtime_app_not_listening`                 | Lihat [`runtime_app_not_listening`](/docs/deploy-gagal#runtime_app_not_listening) dan [aturan port](/docs/dockerfile#kenapa-alamat-dan-port-itu-penting) |
 | Deploy, antrean        | **Deployment mengantre** dan tidak bergerak | Lihat [Deployment tertahan di antrean](/docs/deploy-gagal#deployment-tertahan-di-antrean)                                                                |
-| Aplikasi, database     | Halaman error, atau koneksi ditolak di Logs | Lihat [Kalau koneksinya gagal](/docs/database-eksternal#kalau-koneksinya-gagal)                                                                          |
+| Aplikasi, database     | Halaman error, atau koneksi ditolak di log  | Lihat [Kalau koneksinya gagal](/docs/database-eksternal#kalau-koneksinya-gagal)                                                                          |
 
 Masih buntu? Lihat [Kegagalan yang belum dikenali](/docs/deploy-gagal#kegagalan-yang-belum-dikenali).
 

@@ -43,7 +43,7 @@ Kosongkan field-nya kalau kamu tidak lagi membutuhkannya.
 
 ## Yang terjadi saat deployment
 
-Setelah image siap, Sakala menjalankan perintah rilis di container sementara. Ini juga berlaku untuk [redeploy tanpa build](/docs/variabel-dan-secret#redeploy-tanpa-build): image-nya dipakai ulang, tetapi perintah rilisnya tetap dijalankan, misalnya supaya migration berjalan di database yang baru dipasang. Container itu memakai image, environment variable, dan jaringan yang sama dengan aplikasimu, lalu dihapus setelah perintahnya selesai. Output-nya masuk ke panel **Logs** di detail deployment, dengan awalan `[release]` di setiap baris.
+Setelah image siap, Sakala menjalankan perintah rilis di container sementara. Ini juga berlaku untuk [redeploy tanpa build](/docs/variabel-dan-secret#redeploy-tanpa-build): image-nya dipakai ulang, tetapi perintah rilisnya tetap dijalankan, misalnya supaya migration berjalan di database yang baru dipasang. Container itu memakai image, environment variable, dan jaringan yang sama dengan aplikasimu, lalu dihapus setelah perintahnya selesai. Output-nya masuk ke panel **Log** di detail deployment, dengan awalan `[release]` di setiap baris.
 
 Kalau perintahnya selesai dengan exit code 0, Sakala lanjut menjalankan versi baru seperti biasa. Kalau exit code-nya selain 0, deployment gagal dengan kode `release_command_failed`, dan exit code-nya tertulis di **Detail error**. Versi baru tidak dijalankan, dan versi sebelumnya, kalau ada, tetap melayani pengunjung.
 
