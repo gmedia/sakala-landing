@@ -1,6 +1,6 @@
 ---
 title: "Architecture Decision Records"
-description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, proposed managed object storage, worker processes and scheduled jobs, managed Valkey, custom domains for projects, campus email verification for personal workspaces, and proposed runtime log search and uptime notifications."
+description: "Architecture and product decisions with their status, context, alternatives, and consequences — from separating console and API to workload isolation, quotas, the shared public domain, the hosted plus self-host model, workspace ownership, the edge routing tier with replicas and regions, managed PostgreSQL for projects, proposed managed object storage, worker processes and scheduled jobs, managed Valkey, custom domains for projects, campus email verification for personal workspaces, and runtime log search and uptime notifications."
 track: proyek
 section: sistem
 order: 6
@@ -2280,12 +2280,13 @@ Proof option 3, profile option 2, address option 2.
 
 ## ADR-027 — Runtime Log Search and Uptime Notifications
 
-**Status:** Proposed (drafted 2026-12-05 for stage 5 of the roadmap; the
-maintainer followed the design's recommendations on every open question that
-day, recorded below; built behind two flags that are off by default, and off
-on `sakala.dev` until a privacy notice version that covers runtime log search
-and uptime checks is in force; becomes Accepted when both flags are on in
-production)
+**Status:** Accepted (29 December 2026). Turned on for `sakala.dev` on
+29 December 2026 at 08.00 WIB (`SAKALA_RUNTIME_LOG_SEARCH_ENABLED=true`,
+`SAKALA_UPTIME_ALERTS_ENABLED=true`, and a 60-second check interval on the
+Agent), once `privasi-v5` took effect. That day the maintainer used log search
+in the production Console; the uptime emails had been sent on staging only.
+Drafted 2026-12-05, when the maintainer followed the design's recommendation
+on every open question (recorded below).
 
 ### Context
 
@@ -2417,7 +2418,8 @@ answers `404`.
 - **Which checks count.** Only checks of the active deployment from the node
   that serves it, while the project is active, running, and not deploying.
   Otherwise the project is not monitored, and an open incident closes
-  without an email. A round with at least 4 checks of which half or more
+  without an email. A static site that the node serves as files, without a
+  container, is not checked either. A round with at least 4 checks of which half or more
   failed is ignored as a node or router problem, and the API logs
   `uptime.platform_guard`.
 - **State.** 3 failed checks in a row turn the status to down and open an

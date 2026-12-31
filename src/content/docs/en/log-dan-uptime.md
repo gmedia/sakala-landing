@@ -11,7 +11,7 @@ lang: en
 
 Runtime logs are everything your application writes to stdout and stderr while it runs, after the deploy has finished. In the **Log** tab you can search them across every deployment of a project, up to 7 days back. The uptime check opens your application's home page every minute and tells you through the bell and by email when the application stops answering.
 
-> **Not active on `sakala.dev` yet.** Runtime log search and uptime notifications are switched on only after the version of the [Privacy Notice](/en/privasi) that covers them is in force. Until then the **Log** tab, the **Uptime** card, and the **Aplikasi tidak menjawab** notification row do not appear in the Console. Runtime logs can still be read in each deployment's log, in the **Riwayat** (history) tab.
+> **Active on `sakala.dev` since 29 December 2026.** The data both features store is described in the [Privacy Notice](/en/privasi). If your project was last deployed before that date, [redeploy it once](#redeploy-projects-from-before-29-december-2026). On a Sakala you run yourself (self-host), both stay off until its operator turns them on.
 
 ## Searching runtime logs
 
@@ -58,9 +58,9 @@ Build and release command logs do not count toward this limit.
 
 If your logs fill up often, have your application write less. For example, turn off `debug` level logging in production, or do not log every successful request.
 
-### Redeploy once after this is switched on
+### Redeploy projects from before 29 December 2026
 
-Containers deployed before this feature was switched on still follow the earlier rule: their runtime logs share a 10 MB limit with that deployment's build log, and stop being sent once it is used up. After the feature is switched on, press **Redeploy** once for each running project. A redeploy usually [skips the build](/en/docs/variabel-dan-secret#redeploy-without-a-build), so it is quick. A restart alone is not enough, because the containers keep the old deployment's settings.
+Runtime log search was switched on at `sakala.dev` on 29 December 2026 at 08.00 WIB (01.00 UTC). Containers deployed before that still follow the earlier rule: their runtime logs share a 10 MB limit with that deployment's build log, and stop being sent once it is used up. Press **Redeploy** once for each project you have not deployed again since then. A redeploy usually [skips the build](/en/docs/variabel-dan-secret#redeploy-without-a-build), so it is quick. A restart alone is not enough, because the containers keep the old deployment's settings.
 
 ## Who can search
 
@@ -87,16 +87,18 @@ Not checked:
 
 - projects that are asleep, stopped, being deployed, or suspended;
 - workers, because a worker has no address;
+- static sites served directly as files, without a container. Their **Log** tab is empty too, because no process writes logs;
+- pages other than the home page. The address checked is always `/` and cannot be changed yet;
 - containers that started less than 30 seconds ago, so the application has time to get ready.
 
 The check does not count as a visit, so your project can still [sleep](/en/docs/batas-pilot#projects-sleep-after-30-minutes-without-visitors) when nobody visits, and a sleeping project is not woken up.
 
-The results are in the **Metrik** tab, on the **Uptime** card: the current status (**Menjawab** for answering, **Tidak menjawab** for not answering, **Menunggu pemeriksaan** for waiting for a check, or **Tidak dipantau** for not monitored, with the reason), when it was last checked, the total downtime, and the outages of the last 7 days. Every member of the workspace can see this card.
+The results are in the **Metrik** tab, on the **Uptime** card: the current status (**Menjawab** for answering, **Tidak menjawab** for not answering, **Menunggu pemeriksaan** for waiting for a check, or **Tidak dipantau** for not monitored, with the reason), when it was last checked, the total downtime, and the outages of the last 7 days. While your application keeps answering, the time of the last check is updated at most every 5 minutes, although the checks still run every 60 seconds. Every member of the workspace can see this card.
 
 ### When you hear about it
 
 - **Not answering:** after 3 failed checks in a row, about 3 minutes after your application stops answering. The email says since when and why, and links to the runtime logs around that time.
-- **Answering again:** after 2 successful checks in a row. This email is sent only if the "not answering" email for the same outage was sent.
+- **Answering again:** after 2 successful checks in a row. This email is sent only if the "not answering" email for the same outage was sent. If the checks stop for more than 5 minutes, for example because you stopped the project, the outage is closed without this notice.
 - **Combined:** for each recipient and project, an email of the same kind is sent at most once every 30 minutes. Other outages within that window are not emailed separately, but they are counted and mentioned in the next email. The bell still gets every notice.
 - **When your application crashes:** while Sakala records that your application stopped by itself (crashed), its check results do not count, so the only email is the one saying it stopped by itself. You can still get both emails for one chain of events: if your application stops answering first and then dies, the "not answering" email comes first, and if it runs again after a crash but still does not answer, the "not answering" email follows, because the problem is a different one.
 

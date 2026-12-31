@@ -10,7 +10,7 @@ order: 4.9
 
 Log runtime adalah semua yang ditulis aplikasimu ke stdout dan stderr selama berjalan, setelah deploy selesai. Di tab **Log**, kamu bisa mencarinya di semua deployment proyek sampai 7 hari ke belakang. Pemeriksaan uptime membuka halaman utama aplikasimu setiap menit dan memberi tahu lewat lonceng dan email kalau aplikasinya berhenti menjawab.
 
-> **Belum aktif di `sakala.dev`.** Pencarian log runtime dan notifikasi uptime baru dinyalakan setelah versi [Pemberitahuan Privasi](/privasi) yang mencakup keduanya berlaku. Sampai saat itu, tab **Log**, kartu **Uptime**, dan baris notifikasi **Aplikasi tidak menjawab** tidak muncul di Console. Log runtime tetap bisa dibaca di log setiap deployment, di tab **Riwayat**.
+> **Aktif di `sakala.dev` sejak 29 Desember 2026.** Data yang disimpan kedua fitur ini dijelaskan di [Pemberitahuan Privasi](/privasi). Kalau proyekmu terakhir di-deploy sebelum tanggal itu, [deploy ulang sekali](#deploy-ulang-proyek-dari-sebelum-29-desember-2026). Di Sakala yang kamu jalankan sendiri (self-host), keduanya mati sampai pengelolanya menyalakan.
 
 ## Mencari log runtime
 
@@ -57,9 +57,9 @@ Log build dan perintah rilis tidak dihitung dalam batas ini.
 
 Kalau log-mu sering penuh, kurangi yang ditulis aplikasimu. Misalnya, matikan log level `debug` di production, atau jangan mencatat setiap request yang berhasil.
 
-### Deploy ulang sekali setelah fitur ini menyala
+### Deploy ulang proyek dari sebelum 29 Desember 2026
 
-Container yang di-deploy sebelum fitur ini menyala masih memakai aturan lama: log runtime-nya berbagi batas 10 MB dengan log build deployment itu, dan berhenti terkirim begitu batas itu habis. Setelah fitur ini menyala, tekan **Redeploy** sekali untuk setiap proyek yang berjalan. Redeploy biasanya [tanpa build](/docs/variabel-dan-secret#redeploy-tanpa-build), jadi cepat. Restart saja tidak cukup, karena container-nya tetap memakai pengaturan deployment lama.
+Pencarian log runtime menyala di `sakala.dev` pada 29 Desember 2026 pukul 08.00 WIB. Container yang di-deploy sebelum itu masih memakai aturan lama: log runtime-nya berbagi batas 10 MB dengan log build deployment itu, dan berhenti terkirim begitu batas itu habis. Tekan **Redeploy** sekali untuk setiap proyek yang belum di-deploy lagi sejak saat itu. Redeploy biasanya [tanpa build](/docs/variabel-dan-secret#redeploy-tanpa-build), jadi cepat. Restart saja tidak cukup, karena container-nya tetap memakai pengaturan deployment lama.
 
 ## Siapa yang bisa mencari
 
@@ -86,16 +86,18 @@ Yang tidak diperiksa:
 
 - proyek yang tidur, berhenti, sedang di-deploy, atau ditangguhkan;
 - worker, karena worker tidak punya alamat;
+- situs statis yang disajikan langsung sebagai file, tanpa container. Tab **Log**-nya juga kosong, karena tidak ada proses yang menulis log;
+- halaman selain halaman utama. Alamat yang diperiksa selalu `/` dan belum bisa diganti;
 - container yang baru menyala kurang dari 30 detik, supaya aplikasi punya waktu untuk siap.
 
 Pemeriksaan ini tidak dihitung sebagai kunjungan, jadi proyekmu tetap bisa [tidur](/docs/batas-pilot#proyek-tidur-setelah-30-menit-tanpa-pengunjung) saat tidak ada pengunjung, dan proyek yang tidur tidak dibangunkan.
 
-Hasilnya ada di tab **Metrik**, di kartu **Uptime**: status saat ini (**Menjawab**, **Tidak menjawab**, **Menunggu pemeriksaan**, atau **Tidak dipantau** beserta alasannya), kapan terakhir diperiksa, total gangguan, dan daftar gangguan 7 hari terakhir. Semua anggota workspace bisa melihat kartu ini.
+Hasilnya ada di tab **Metrik**, di kartu **Uptime**: status saat ini (**Menjawab**, **Tidak menjawab**, **Menunggu pemeriksaan**, atau **Tidak dipantau** beserta alasannya), kapan terakhir diperiksa, total gangguan, dan daftar gangguan 7 hari terakhir. Selama aplikasimu menjawab, waktu pemeriksaan terakhir diperbarui paling sering setiap 5 menit, walaupun pemeriksaannya tetap setiap 60 detik. Semua anggota workspace bisa melihat kartu ini.
 
 ### Kapan kabarnya datang
 
 - **Tidak menjawab:** setelah 3 pemeriksaan gagal berturut-turut, sekitar 3 menit setelah aplikasimu berhenti menjawab. Email-nya menyebut sejak kapan dan alasannya, lalu menautkan ke log runtime di sekitar waktu itu.
-- **Menjawab lagi:** setelah 2 pemeriksaan berhasil berturut-turut. Email ini hanya dikirim kalau email "tidak menjawab" untuk gangguan yang sama sudah terkirim.
+- **Menjawab lagi:** setelah 2 pemeriksaan berhasil berturut-turut. Email ini hanya dikirim kalau email "tidak menjawab" untuk gangguan yang sama sudah terkirim. Kalau pemeriksaannya berhenti lebih dari 5 menit, misalnya karena proyeknya kamu hentikan, gangguannya ditutup tanpa kabar ini.
 - **Digabung:** untuk setiap penerima dan proyek, email sejenis dikirim paling banyak sekali per 30 menit. Gangguan lain dalam jendela itu tidak dikirim tersendiri, tetapi dihitung dan disebut di email berikutnya. Lonceng tetap mendapat setiap kabar.
 - **Saat aplikasi crash:** selama Sakala mencatat aplikasimu berhenti sendiri (crash), hasil pemeriksaannya tidak dihitung, jadi kabarnya hanya email bahwa aplikasimu berhenti sendiri. Kamu tetap bisa mendapat kedua email untuk satu rangkaian masalah: kalau aplikasimu berhenti menjawab dulu lalu mati, email "tidak menjawab" datang lebih dulu, dan kalau setelah crash aplikasinya menyala lagi tetapi tetap tidak menjawab, email "tidak menjawab" menyusul, karena masalahnya sudah berbeda.
 

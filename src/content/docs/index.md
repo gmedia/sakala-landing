@@ -31,7 +31,7 @@ Panduan pakai:
 - [Valkey terkelola](/docs/valkey-terkelola), penyimpanan kompatibel Redis untuk antrean dan cache yang masih pilot terbatas;
 - [Custom domain](/docs/custom-domain), untuk memakai domain milikmu di samping alamat `sakala.app`;
 - [Rollback dan Restart](/docs/rollback-dan-restart), untuk kembali ke versi sebelumnya atau menyalakan ulang container tanpa build;
-- [Log dan uptime](/docs/log-dan-uptime), untuk mencari log runtime 7 hari dan mendapat kabar saat aplikasimu berhenti menjawab, belum aktif di `sakala.dev`;
+- [Log dan uptime](/docs/log-dan-uptime), untuk mencari log runtime 7 hari dan mendapat kabar saat aplikasimu berhenti menjawab;
 - [Saat deploy gagal](/docs/deploy-gagal), untuk membaca kode kegagalan dan memperbaikinya.
 
 Yang tetap berguna walau kamu akhirnya memakai platform lain:

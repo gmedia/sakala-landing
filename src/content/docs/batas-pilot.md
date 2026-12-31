@@ -47,7 +47,9 @@ Untuk batas build per jam, setiap deployment yang mem-build image dihitung, term
 | Waktu build                 | 10 menit                              | —                         |
 | Waktu start sampai sehat    | 2 menit                               | —                         |
 | Waktu total satu deployment | 15 menit                              | —                         |
-| Log yang tersimpan          | 7 hari, maksimal 10 MB per deployment | —                         |
+| Log build                   | 7 hari, maksimal 10 MB per deployment | —                         |
+
+Log runtime, yaitu yang ditulis aplikasimu selama berjalan, disimpan 7 hari dengan batas 4 MB per proyek per hari. Rinciannya ada di [Log dan Uptime](/docs/log-dan-uptime#batas-4-mb-per-hari).
 
 ## Proyek tidur setelah 30 menit tanpa pengunjung
 

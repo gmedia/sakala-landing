@@ -28,10 +28,10 @@ versinya di file ini.
   setiap 60 detik dengan User-Agent `sakala-uptime`; kapan email tidak
   menjawab dan menjawab lagi dikirim; cara mematikan email; baris
   pemeriksaan yang disembunyikan dari pencarian; dan deploy ulang sekali
-  setelah fitur ini menyala. Ditandai belum aktif di `sakala.dev` sampai
-  versi Pemberitahuan Privasi yang mencakupnya berlaku.
-- ADR-027 (Proposed): pencarian log runtime dan notifikasi uptime. Log
-  runtime tetap di tabel `deployment_logs` dengan retensi bergulir per baris
+  untuk proyek dari sebelum fitur ini menyala di `sakala.dev` pada 29
+  Desember 2026.
+- ADR-027 (Accepted 29 Desember 2026): pencarian log runtime dan notifikasi
+  uptime. Log runtime tetap di tabel `deployment_logs` dengan retensi bergulir per baris
   dan budget harian per proyek; pemeriksaan uptime dijalankan agent dari
   dalam node dan dilaporkan lewat heartbeat. Memuat keputusan maintainer 5
   Desember 2026.
@@ -40,6 +40,8 @@ versinya di file ini.
 
 - Hub docs (id dan en) menautkan panduan Log dan Uptime. Rollback dan
   Restart serta Saat Deploy Gagal (id dan en) menautkan ke panduan itu.
+- Batas Pilot (id dan en) memisahkan batas log build (10 MB per deployment)
+  dari batas log runtime (4 MB per proyek per hari).
 
 ## [0.3.23] - 2026-12-29
 
