@@ -28,6 +28,10 @@ versinya di file ini.
 
 ### Added
 
+- Halaman panduan "Mencoba Branch Sebelum Live" (id dan en) di
+  `/docs/uji-branch`: proyek kedua dari repository yang sama dengan branch
+  lain, nilai uji, alamat publik, merge ke branch utama, penghapusan proyek
+  uji, dan batasnya. Hub docs, Deploy Pertamamu, dan FAQ menautkannya.
 - Panduan Bucket Terkelola (id dan en): menyalin isi bucket ke komputer atau ke
   penyedia S3 lain dengan rclone, memeriksa hasilnya, dan menyalinnya kembali.
 

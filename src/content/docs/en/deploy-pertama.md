@@ -170,4 +170,4 @@ Still stuck? See [Unrecognised failures](/en/docs/deploy-gagal#unrecognised-fail
 
 ## Next steps
 
-You now have the basic flow. Next, use your own application with help from [Preparing a Dockerfile](/en/docs/dockerfile), or connect data through [Managed Databases](/en/docs/database-terkelola) or [Connecting an external database](/en/docs/database-eksternal). If anything confuses you during the pilot, tell us through the **Kirim masukan** (send feedback) menu in the Console.
+You now have the basic flow. Next, use your own application with help from [Preparing a Dockerfile](/en/docs/dockerfile), or connect data through [Managed Databases](/en/docs/database-terkelola) or [Connecting an external database](/en/docs/database-eksternal). Once other people use your application, read how to [try a branch before it goes live](/en/docs/uji-branch). If anything confuses you during the pilot, tell us through the **Kirim masukan** (send feedback) menu in the Console.
