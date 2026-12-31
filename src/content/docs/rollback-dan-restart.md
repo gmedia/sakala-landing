@@ -40,7 +40,7 @@ Pilih **Restart** dari menu di sebelah tombol **Redeploy**, lalu konfirmasi. Sak
 
 Restart tidak mengganti kode dan tidak memakai perubahan variabel yang belum diterapkan. Kalau kamu baru mengubah variabel, pakai **Redeploy**. Restart juga tidak menjalankan [perintah rilis](/docs/perintah-rilis).
 
-Restart hanya tersedia saat proyek berjalan atau crash. Proyek yang tidur tidak perlu di-restart, karena ia menyala sendiri saat dikunjungi. Kalau proyekmu crash karena kesalahan di kode, ia bisa crash lagi setelah restart, jadi baca dulu log deployment yang sedang melayani. Setiap restart tercatat di grafik **Restart** pada tab **Metrik**, satu per replika.
+Restart hanya tersedia saat proyek berjalan atau crash. Proyek yang tidur tidak perlu di-restart, karena ia menyala sendiri saat dikunjungi. Kalau proyekmu crash karena kesalahan di kode, ia bisa crash lagi setelah restart, jadi baca dulu log deployment yang sedang melayani, atau cari pesan error-nya di tab **Log** (lihat [Log dan Uptime](/docs/log-dan-uptime)). Setiap restart tercatat di grafik **Restart** pada tab **Metrik**, satu per replika.
 
 ## Kembalikan ke versi sebelumnya
 
@@ -78,4 +78,4 @@ Restart, rollback, redeploy, dan proyek yang tidur lalu bangun lagi semuanya men
 
 ## Langkah berikutnya
 
-Kalau deployment barunya gagal, bukan sekadar bermasalah setelah live, baca [Saat Deploy Gagal](/docs/deploy-gagal) untuk membaca kode kegagalannya. Versi lama tetap melayani selama deploy yang gagal itu.
+Kalau deployment barunya gagal, bukan sekadar bermasalah setelah live, baca [Saat Deploy Gagal](/docs/deploy-gagal) untuk membaca kode kegagalannya. Versi lama tetap melayani selama deploy yang gagal itu. Untuk mencari log aplikasi yang sedang berjalan dan mendapat kabar saat aplikasinya berhenti menjawab, baca [Log dan Uptime](/docs/log-dan-uptime).

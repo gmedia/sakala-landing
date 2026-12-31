@@ -48,7 +48,9 @@ For the builds-per-hour limit, every deployment that builds an image counts, inc
 | Build time                    | 10 minutes                           | —                   |
 | Time from start to healthy    | 2 minutes                            | —                   |
 | Total time for one deployment | 15 minutes                           | —                   |
-| Logs kept                     | 7 days, at most 10 MB per deployment | —                   |
+| Build logs                    | 7 days, at most 10 MB per deployment | —                   |
+
+Runtime logs, what your application writes while it runs, are kept for 7 days, up to 4 MB per project per day. The details are in [Logs and Uptime](/en/docs/log-dan-uptime#a-4-mb-daily-limit).
 
 ## Projects sleep after 30 minutes without visitors
 

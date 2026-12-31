@@ -28,12 +28,33 @@ versinya di file ini.
 
 ### Added
 
+- Halaman panduan "Log dan Uptime" (id dan en) di `/docs/log-dan-uptime`:
+  mencari log runtime di tab **Log** dengan rentang, stream, dan proses;
+  retensi 7 hari per baris; batas 4 MB per proyek per hari UTC dan apa yang
+  terjadi saat penuh; siapa yang bisa mencari; pemeriksaan uptime `GET /`
+  setiap 60 detik dengan User-Agent `sakala-uptime`; kapan email tidak
+  menjawab dan menjawab lagi dikirim; cara mematikan email; baris
+  pemeriksaan yang disembunyikan dari pencarian; dan deploy ulang sekali
+  untuk proyek dari sebelum fitur ini menyala di `sakala.dev` pada 29
+  Desember 2026.
+- ADR-027 (Accepted 29 Desember 2026): pencarian log runtime dan notifikasi
+  uptime. Log runtime tetap di tabel `deployment_logs` dengan retensi bergulir per baris
+  dan budget harian per proyek; pemeriksaan uptime dijalankan agent dari
+  dalam node dan dilaporkan lewat heartbeat. Memuat keputusan maintainer 5
+  Desember 2026.
 - Halaman panduan "Mencoba Branch Sebelum Live" (id dan en) di
   `/docs/uji-branch`: proyek kedua dari repository yang sama dengan branch
   lain, nilai uji, alamat publik, merge ke branch utama, penghapusan proyek
   uji, dan batasnya. Hub docs, Deploy Pertamamu, dan FAQ menautkannya.
 - Panduan Bucket Terkelola (id dan en): menyalin isi bucket ke komputer atau ke
   penyedia S3 lain dengan rclone, memeriksa hasilnya, dan menyalinnya kembali.
+
+### Changed
+
+- Hub docs (id dan en) menautkan panduan Log dan Uptime. Rollback dan
+  Restart serta Saat Deploy Gagal (id dan en) menautkan ke panduan itu.
+- Batas Pilot (id dan en) memisahkan batas log build (10 MB per deployment)
+  dari batas log runtime (4 MB per proyek per hari).
 
 ## [0.3.23] - 2026-12-29
 
