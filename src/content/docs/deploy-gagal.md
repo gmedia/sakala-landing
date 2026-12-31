@@ -8,7 +8,7 @@ order: 5
 
 # Saat Deploy Gagal
 
-Deploy yang gagal hampir selalu bisa ditelusuri dari dua tempat: ringkasan di halaman detail deployment dan panel Logs di bawahnya. Halaman ini memandumu dari kode kegagalan ke penyebab, cara mengecek, dan cara memperbaikinya.
+Deploy yang gagal hampir selalu bisa ditelusuri dari dua tempat: ringkasan di halaman detail deployment dan panel Log di bawahnya. Halaman ini memandumu dari kode kegagalan ke penyebab, cara mengecek, dan cara memperbaikinya.
 
 Versi lama tidak ikut rusak. Sakala baru mengalihkan trafik setelah versi baru menjawab, jadi kalau project-mu pernah berhasil di-deploy, versi terakhir yang berhasil tetap melayani pengunjung selama kamu memperbaiki.
 
@@ -22,8 +22,8 @@ Panduan ini untuk kamu yang baru saja melihat deployment berstatus gagal. Yang k
 
 ## Mulai dari sini
 
-1. **Baca ringkasannya.** Buka tab **Riwayat Deployment**, pilih deployment yang gagal, lalu tekan **Lihat detail error**. Kamu akan melihat kode kegagalan, **Ringkasan**, **Detail error**, dan saran di bawahnya. **Detail error** memuat fakta konkret seperti port, status terakhir, exit code, atau batas memory, kadang dalam bahasa Inggris.
-2. **Baca panel Logs.** Mulai dari baris terakhir sebelum berhenti. Log disimpan 7 hari.
+1. **Baca ringkasannya.** Buka tab **Riwayat**, lalu pilih deployment yang gagal. Di bagian atas halamannya kamu akan melihat ringkasan, saran, kode kegagalan, dan detail error. Detail error memuat fakta konkret seperti port, status terakhir, exit code, atau batas memory, kadang dalam bahasa Inggris.
+2. **Baca panel Log.** Mulai dari baris terakhir sebelum berhenti. Log disimpan 7 hari.
 3. **Cari kodenya di halaman ini.** Tekan Ctrl+F lalu tempel kodenya, misalnya `runtime_build_failed`.
 4. **Perbaiki, commit, lalu deploy ulang.** Deploy ulang tanpa perubahan apa pun jarang menolong kalau penyebabnya ada di aplikasimu.
 
@@ -122,25 +122,25 @@ Kalau `docker build` gagal, itu kegagalan build. Kalau `curl` gagal atau menjawa
 
 - **Yang terlihat:** "Deployment gagal saat proses build aplikasi."
 - **Penyebab:** Salah satu langkah build berhenti dengan error. Yang sering terjadi: `package-lock.json` tidak ter-commit, dependency tidak bisa diunduh, nama berkas di `COPY` salah, atau script build gagal. `Dockerfile` berupa symlink ke luar repository juga berakhir di sini.
-- **Cek:** Baca baris terakhir di panel Logs, lalu ulangi dengan [perintah di laptop](#mencoba-ulang-di-laptop). `git status --short` menunjukkan berkas yang belum ter-commit.
+- **Cek:** Baca baris terakhir di panel Log, lalu ulangi dengan [perintah di laptop](#mencoba-ulang-di-laptop). `git status --short` menunjukkan berkas yang belum ter-commit.
 - **Perbaiki:** Perbaiki di repository, commit, lalu deploy ulang. Lihat [Menyiapkan Dockerfile](/docs/dockerfile).
 
 #### Dockerfile tidak terpakai
 
 Kasus ini tidak punya kode sendiri. Kalau Sakala tidak menemukan berkas bernama persis `Dockerfile`, ia memakai Railpack, jadi yang kamu lihat adalah hasil build yang tidak sesuai harapan, atau `runtime_build_failed`.
 
-- **Penyebab:** Namanya `dockerfile` dengan huruf kecil, berkasnya belum ter-commit, atau letaknya bukan di root repository maupun di Root Directory project.
-- **Cek:** Lihat baris **Builder** di tahap Auto Detect, yang harus berbunyi **Dockerfile terdeteksi**. Lalu jalankan `git ls-files | grep -i dockerfile` dan pastikan ejaan serta letaknya.
+- **Penyebab:** Namanya `dockerfile` dengan huruf kecil, berkasnya belum ter-commit, atau letaknya bukan di root repository maupun di Root directory project.
+- **Cek:** Lihat baris **Builder** di tahap **Deploy** saat proyek dibuat, yang harus berbunyi **Dockerfile terdeteksi**. Lalu jalankan `git ls-files | grep -i dockerfile` dan pastikan ejaan serta letaknya.
 - **Perbaiki:** Ganti nama atau pindahkan berkasnya, commit, lalu deploy ulang.
 
 #### `runtime_root_directory_invalid`
 
 - **Yang terlihat:** "Direktori root project tidak menunjuk folder yang bisa dipakai di repository."
-- **Penyebab:** Root Directory project menunjuk folder yang tidak ada di branch ini, bukan folder, atau berupa symlink ke luar repository.
+- **Penyebab:** Root directory project menunjuk folder yang tidak ada di branch ini, bukan folder, atau berupa symlink ke luar repository.
 - **Cek:** Jalankan `git ls-tree -d HEAD apps/web`, dengan `apps/web` diganti folder yang kamu isi. Kalau tidak ada hasil, foldernya tidak ada di commit itu.
-- **Perbaiki:** Di tab **Pengaturan**, perbaiki kolom **Root Directory**, misalnya `apps/web`, atau kosongkan untuk memakai root repository. Simpan, lalu tekan **Redeploy**.
+- **Perbaiki:** Di tab **Pengaturan**, perbaiki kolom **Root directory**, misalnya `apps/web`, atau kosongkan untuk memakai root repository. Simpan, lalu tekan **Redeploy**.
 
-Repository-mu berisi beberapa aplikasi? Lihat [Men-deploy monorepo](/docs/monorepo), termasuk batasnya. Build hanya melihat isi Root Directory, kecuali package di workspace JavaScript, yang dibangun dari root workspace beserta lockfile-nya. Yang terakhir ini membutuhkan sakala-agent versi terbaru (v0.13.0 atau lebih baru).
+Repository-mu berisi beberapa aplikasi? Lihat [Men-deploy monorepo](/docs/monorepo), termasuk batasnya. Build hanya melihat isi Root directory, kecuali package di workspace JavaScript, yang dibangun dari root workspace beserta lockfile-nya. Yang terakhir ini membutuhkan sakala-agent versi terbaru (v0.13.0 atau lebih baru).
 
 ### Perintah rilis
 
@@ -150,14 +150,14 @@ Kode di bagian ini hanya muncul kalau project-mu mengisi perintah rilis, yaitu f
 
 - **Yang terlihat:** "Perintah rilis keluar dengan kode selain 0, jadi versi baru tidak dijalankan."
 - **Penyebab:** Perintah rilis selesai dengan exit code selain 0. Contohnya: migration gagal, environment variable koneksi database belum diisi, database tidak bisa dihubungi, atau alat yang dipanggil tidak ada di image.
-- **Cek:** Lihat exit code di **Detail error**, lalu baca baris berawalan `[release]` di panel Logs. Exit code 127 biasanya berarti perintahnya, atau `sh`, tidak ditemukan di image.
+- **Cek:** Lihat exit code di **Detail error**, lalu baca baris berawalan `[release]` di panel Log. Exit code 127 biasanya berarti perintahnya, atau `sh`, tidak ditemukan di image.
 - **Perbaiki:** Perbaiki migration di repository, atau ubah **Release command** di tab **Pengaturan**, lalu deploy ulang. Kalau migration sudah sebagian berjalan, periksa dulu skema database sebelum mencoba lagi.
 
 #### `release_command_timeout`
 
 - **Yang terlihat:** "Perintah rilis melewati batas waktu, jadi versi baru tidak dijalankan."
 - **Penyebab:** Perintah rilis belum selesai sampai batas waktunya habis. Batas ini ditentukan operator Sakala, defaultnya 600 detik, dan tidak bisa diubah dari project. Ini bisa terjadi kalau perintahnya menunggu input, menjalankan server, atau migration-nya memproses tabel besar terlalu lama.
-- **Cek:** Baca baris terakhir berawalan `[release]` di panel Logs untuk melihat langkah yang lambat.
+- **Cek:** Baca baris terakhir berawalan `[release]` di panel Log untuk melihat langkah yang lambat.
 - **Perbaiki:** Pastikan perintahnya selesai sendiri, tidak menunggu input, dan tidak menjalankan server. Pecah migration yang lama menjadi beberapa deployment. Lalu deploy ulang.
 
 ### Aplikasi saat mulai
@@ -166,14 +166,14 @@ Kode di bagian ini hanya muncul kalau project-mu mengisi perintah rilis, yaitu f
 
 - **Yang terlihat:** "Aplikasi berhenti sendiri sesaat setelah dijalankan."
 - **Penyebab:** Proses aplikasi berhenti selama tahap start, dan satu kali restart saja sudah dihitung crash. Yang sering terjadi: environment variable belum diisi, koneksi ke database gagal saat mulai, image butuh izin yang dibatasi Sakala seperti image `nginx` biasa, atau start command dipakai pada image tanpa `sh`.
-- **Cek:** Baca baris terakhir di panel Logs. Di laptop, jalankan `docker inspect --format '{{.State.ExitCode}}' coba-sakala` sebelum menghapus container.
+- **Cek:** Baca baris terakhir di panel Log. Di laptop, jalankan `docker inspect --format '{{.State.ExitCode}}' coba-sakala` sebelum menghapus container.
 - **Perbaiki:** Lengkapi variabel di tab **Variabel**, jangan biarkan aplikasi berhenti hanya karena database belum tersambung, atau kosongkan **Start command** di tab **Pengaturan** kalau image-mu tidak punya `sh`. Lalu deploy ulang. Lihat [Menghubungkan database eksternal](/docs/database-eksternal).
 
 #### `runtime_app_exec_denied`
 
 - **Yang terlihat:** "Perintah start aplikasi ditolak karena meminta hak sistem yang tidak diizinkan Sakala."
 - **Penyebab:** Kernel menolak menjalankan program di image dengan pesan `Operation not permitted`, biasanya dengan exit code 126. Demi keamanan, container di Sakala hanya mendapat sekumpulan kecil capability Linux, yaitu potongan hak root yang diberikan satu per satu. Program yang meminta capability di luar daftar itu ditolak saat dijalankan, misalnya biner yang diberi `setcap cap_net_raw+ep` atau perintah yang memakai `sudo`.
-- **Cek:** Cari baris `Operation not permitted` di panel Logs dan lihat program apa yang disebut di baris itu. Di Dockerfile atau **Start command**, cari `setcap` dan `sudo`. [Perintah di laptop](#mencoba-ulang-di-laptop) memakai pembatasan yang sama, jadi kegagalannya juga muncul di sana.
+- **Cek:** Cari baris `Operation not permitted` di panel Log dan lihat program apa yang disebut di baris itu. Di Dockerfile atau **Start command**, cari `setcap` dan `sudo`. [Perintah di laptop](#mencoba-ulang-di-laptop) memakai pembatasan yang sama, jadi kegagalannya juga muncul di sana.
 - **Perbaiki:** Hapus `sudo` dari start command, buang capability dari program dengan `setcap -r` di Dockerfile, atau pakai image lain yang tidak membutuhkannya. Aplikasi tidak butuh hak tambahan untuk mendengarkan di port dari `PORT`. Lalu deploy ulang.
 
 #### `runtime_port_conflict`
@@ -196,7 +196,7 @@ Kode di bagian ini hanya muncul kalau project-mu mengisi perintah rilis, yaitu f
 
 - **Yang terlihat:** "Aplikasi merespons pengecekan dari Sakala dengan error server (status 500 ke atas)."
 - **Penyebab:** `/` terus menjawab 5xx sampai batas waktu. Biasanya halaman itu memanggil database atau layanan lain yang gagal.
-- **Cek:** Jalankan `curl -i http://127.0.0.1:3000/` di laptop, lalu baca error-nya di panel Logs. Status di bawah 500, termasuk 404, sudah lolos.
+- **Cek:** Jalankan `curl -i http://127.0.0.1:3000/` di laptop, lalu baca error-nya di panel Log. Status di bawah 500, termasuk 404, sudah lolos.
 - **Perbaiki:** Perbaiki error-nya, atau buat `/` tidak bergantung pada layanan lain, lalu deploy ulang.
 
 #### `runtime_app_host_blocked`
@@ -219,7 +219,7 @@ Kode di bagian ini hanya muncul kalau project-mu mengisi perintah rilis, yaitu f
 
 - **Yang terlihat:** "Build atau start aplikasi melewati batas waktu yang ditetapkan Sakala."
 - **Penyebab:** Nilai default pilot adalah 10 menit untuk build, 2 menit untuk start sampai menjawab, dan 15 menit untuk keseluruhan. Batas ini tidak bisa diubah dari project.
-- **Cek:** Lihat tahap yang lambat di panel Logs, lalu ukur dengan `time docker build --no-cache -t coba-sakala .` di laptop. Laptopmu bisa lebih cepat dari server, karena CPU di Sakala dibatasi.
+- **Cek:** Lihat tahap yang lambat di panel Log, lalu ukur dengan `time docker build --no-cache -t coba-sakala .` di laptop. Laptopmu bisa lebih cepat dari server, karena CPU di Sakala dibatasi.
 - **Perbaiki:** Kurangi dependency dan langkah build, atau percepat start aplikasi, lalu deploy ulang.
 
 #### `runtime_app_out_of_memory`
@@ -266,12 +266,12 @@ Deployment yang menunggu server tidak punya batas waktu, jadi ia bisa bertahan d
 
 Kode apa pun yang tidak tercantum di halaman ini masuk kategori `unknown`, dengan ringkasan "Deployment gagal karena terjadi kesalahan yang belum dikenali." Sakala belum tahu apakah sebabnya ada di aplikasimu atau di server.
 
-1. Baca panel Logs, karena jawabannya mungkin ada di sana.
+1. Baca panel Log, karena jawabannya mungkin ada di sana.
 2. Deploy ulang sekali. Hasilnya tidak dijamin.
 3. Kalau gagal lagi, catat kode kegagalan, nama project, waktu kejadian, dan baris log yang relevan, tanpa nilai secret.
-4. Ceritakan lewat menu **Kirim Masukan** di Console, atau buka [issue di `sakala-api`](https://github.com/gmedia/sakala-api/issues). Issue bersifat publik, jadi periksa lagi isinya.
+4. Ceritakan lewat menu **Kirim masukan** di Console, atau buka [issue di `sakala-api`](https://github.com/gmedia/sakala-api/issues). Issue bersifat publik, jadi periksa lagi isinya.
 
-Form **Kirim Masukan** di Console, juga tautan **Kirim masukan** di halaman deployment yang sudah selesai, membantu tim memperbaiki Sakala. Form itu bukan jalur bantuan, jadi kamu belum tentu mendapat balasan. Jangan menulis secret di sana. Belum ada janji waktu respons atau layanan dukungan resmi, karena Sakala masih dalam tahap pengembangan.
+Form **Kirim masukan** di Console, juga tautan **Kirim masukan** di halaman deployment yang sudah selesai, membantu tim memperbaiki Sakala. Form itu bukan jalur bantuan, jadi kamu belum tentu mendapat balasan. Jangan menulis secret di sana. Belum ada janji waktu respons atau layanan dukungan resmi, karena Sakala masih dalam tahap pengembangan.
 
 ## Pastikan sudah pulih
 

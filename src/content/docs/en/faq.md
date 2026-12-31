@@ -37,6 +37,10 @@ Before using it for a demo or grading, keep in mind that projects sleep after 30
 
 If your class needs different limits or you have other questions, ask in [GitHub Discussions, Q&A category](https://github.com/gmedia/sakala/discussions/categories/q-a). Discussions are public, so do not post student data, passwords, or tokens there.
 
+## Does Sakala create a preview for every pull request?
+
+No. To try changes at a separate address, create a second project from the same repository on another branch. That project uses one project from your quota, and you fill in its variables yourself. The steps are in [Trying a Branch Before It Goes Live](/en/docs/uji-branch).
+
 ## Why open source?
 
 Deployment teaches more when its flow, contracts, and technical trade-offs can be read and improved together.

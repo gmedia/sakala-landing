@@ -9,7 +9,7 @@ lang: en
 
 # When a Deploy Fails
 
-A failed deploy can almost always be traced from two places: the summary on the deployment detail page and the Logs panel below it. This page takes you from the failure code to the cause, how to check it, and how to fix it.
+A failed deploy can almost always be traced from two places: the summary on the deployment detail page and the Log panel below it. This page takes you from the failure code to the cause, how to check it, and how to fix it.
 
 The old version does not break with it. Sakala only moves traffic after the new version answers, so if your project has deployed successfully before, the last good version keeps serving visitors while you fix things.
 
@@ -23,8 +23,8 @@ This guide is for you if you have just seen a failed deployment. All you need is
 
 ## Start here
 
-1. **Read the summary.** Open the **Riwayat Deployment** tab, choose the failed deployment, then press **Lihat detail error**. You will see the failure code, **Ringkasan** (the summary), **Detail error**, and advice below them. **Detail error** holds concrete facts such as the port, the last status, the exit code, or the memory limit, sometimes in English.
-2. **Read the Logs panel.** Start from the last line before it stopped. Logs are kept for 7 days.
+1. **Read the summary.** Open the **Riwayat** (history) tab, then choose the failed deployment. At the top of its page you will see the summary, advice, the failure code, and the error detail. The error detail holds concrete facts such as the port, the last status, the exit code, or the memory limit, sometimes in English.
+2. **Read the Log panel.** Start from the last line before it stopped. Logs are kept for 7 days.
 3. **Find the code on this page.** Press Ctrl+F and paste the code, for example `runtime_build_failed`.
 4. **Fix it, commit, then deploy again.** Deploying again with no change rarely helps when the cause is in your application.
 
@@ -123,25 +123,25 @@ If `docker build` fails, it is a build failure. If `curl` fails or answers 5xx, 
 
 - **What you see:** "Deployment gagal saat proses build aplikasi." (the deployment failed while building the application)
 - **Cause:** A build step stopped with an error. Common ones: `package-lock.json` was not committed, a dependency could not be downloaded, a file name in `COPY` is wrong, or the build script failed. A `Dockerfile` that is a symlink leading outside the repository ends up here too.
-- **Check:** Read the last line in the Logs panel, then repeat with the [laptop commands](#trying-it-again-on-your-laptop). `git status --short` shows files that were not committed.
+- **Check:** Read the last line in the Log panel, then repeat with the [laptop commands](#trying-it-again-on-your-laptop). `git status --short` shows files that were not committed.
 - **Fix:** Fix it in the repository, commit, then deploy again. See [Preparing a Dockerfile](/en/docs/dockerfile).
 
 #### Dockerfile not used
 
 This case has no code of its own. If Sakala does not find a file named exactly `Dockerfile`, it uses Railpack, so what you see is a build result you did not expect, or `runtime_build_failed`.
 
-- **Cause:** It is named `dockerfile` in lowercase, it has not been committed, or it is not in the repository root or the project's Root Directory.
-- **Check:** Look at the **Builder** row in the Auto Detect stage, which should read **Dockerfile terdeteksi**. Then run `git ls-files | grep -i dockerfile` and confirm the spelling and location.
+- **Cause:** It is named `dockerfile` in lowercase, it has not been committed, or it is not in the repository root or the project's Root directory.
+- **Check:** Look at the **Builder** row in the **Deploy** stage while creating the project, which should read **Dockerfile terdeteksi**. Then run `git ls-files | grep -i dockerfile` and confirm the spelling and location.
 - **Fix:** Rename or move the file, commit, then deploy again.
 
 #### `runtime_root_directory_invalid`
 
 - **What you see:** "Direktori root project tidak menunjuk folder yang bisa dipakai di repository." (the project's root directory does not point at a usable folder in the repository)
-- **Cause:** The project's Root Directory points at a folder that does not exist on this branch, is not a folder, or is a symlink leading outside the repository.
+- **Cause:** The project's Root directory points at a folder that does not exist on this branch, is not a folder, or is a symlink leading outside the repository.
 - **Check:** Run `git ls-tree -d HEAD apps/web`, with `apps/web` replaced by the folder you set. If nothing comes back, the folder is not in that commit.
-- **Fix:** In the **Pengaturan** tab, correct the **Root Directory** field, for example `apps/web`, or clear it to use the repository root. Save, then press **Redeploy**.
+- **Fix:** In the **Pengaturan** tab, correct the **Root directory** field, for example `apps/web`, or clear it to use the repository root. Save, then press **Redeploy**.
 
-Does your repository hold several applications? See [Deploying a Monorepo](/en/docs/monorepo), including its limits. The build only sees the Root Directory, except a package in a JavaScript workspace, which is built from the workspace root with its lockfile. That needs the latest sakala-agent (v0.13.0 or later).
+Does your repository hold several applications? See [Deploying a Monorepo](/en/docs/monorepo), including its limits. The build only sees the Root directory, except a package in a JavaScript workspace, which is built from the workspace root with its lockfile. That needs the latest sakala-agent (v0.13.0 or later).
 
 ### Release command
 
@@ -151,14 +151,14 @@ The codes in this section only appear if your project sets a release command, th
 
 - **What you see:** "Perintah rilis keluar dengan kode selain 0, jadi versi baru tidak dijalankan." (the release command exited with a non-zero code, so the new version was not started)
 - **Cause:** The release command finished with a non-zero exit code. For example: a migration failed, the database connection variables are not set, the database cannot be reached, or the tool it calls is not in the image.
-- **Check:** Look at the exit code in **Detail error**, then read the lines starting with `[release]` in the Logs panel. Exit code 127 usually means the command, or `sh`, was not found in the image.
+- **Check:** Look at the exit code in **Detail error**, then read the lines starting with `[release]` in the Log panel. Exit code 127 usually means the command, or `sh`, was not found in the image.
 - **Fix:** Fix the migration in the repository, or change **Release command** in the **Pengaturan** tab, then deploy again. If a migration ran partway, check the database schema before trying again.
 
 #### `release_command_timeout`
 
 - **What you see:** "Perintah rilis melewati batas waktu, jadi versi baru tidak dijalankan." (the release command passed its time limit, so the new version was not started)
 - **Cause:** The release command had not finished when its time limit ran out. The limit is set by the Sakala operator, 600 seconds by default, and cannot be changed from the project. This can happen when the command waits for input, starts a server, or a migration works through a large table for too long.
-- **Check:** Read the last lines starting with `[release]` in the Logs panel to find the slow step.
+- **Check:** Read the last lines starting with `[release]` in the Log panel to find the slow step.
 - **Fix:** Make sure the command finishes on its own, does not wait for input, and does not start a server. Split a long migration across several deployments. Then deploy again.
 
 ### The application on start
@@ -167,14 +167,14 @@ The codes in this section only appear if your project sets a release command, th
 
 - **What you see:** "Aplikasi berhenti sendiri sesaat setelah dijalankan." (the application stopped by itself shortly after starting)
 - **Cause:** The application process stopped during the start stage, and a single restart already counts as a crash. Common ones: an environment variable is not set, the database connection failed on start, the image needs permissions Sakala restricts, like the regular `nginx` image, or a start command is used on an image without `sh`.
-- **Check:** Read the last line in the Logs panel. On your laptop, run `docker inspect --format '{{.State.ExitCode}}' coba-sakala` before removing the container.
+- **Check:** Read the last line in the Log panel. On your laptop, run `docker inspect --format '{{.State.ExitCode}}' coba-sakala` before removing the container.
 - **Fix:** Fill in the variables in the **Variabel** (variables) tab, do not let the application exit just because the database is not connected yet, or clear **Start command** in the **Pengaturan** tab if your image has no `sh`. Then deploy again. See [Connecting an external database](/en/docs/database-eksternal).
 
 #### `runtime_app_exec_denied`
 
 - **What you see:** "Perintah start aplikasi ditolak karena meminta hak sistem yang tidak diizinkan Sakala." (the start command was refused because it asks for system privileges Sakala does not allow)
 - **Cause:** The kernel refused to run a program in the image with `Operation not permitted`, usually with exit code 126. For security, containers on Sakala get only a small set of Linux capabilities, the pieces of root privilege that can be granted one by one. A program that asks for a capability outside that set is refused when it runs, for example a binary marked with `setcap cap_net_raw+ep` or a command that uses `sudo`.
-- **Check:** Look for the `Operation not permitted` line in the Logs panel and the program it names. Search the Dockerfile or **Start command** for `setcap` and `sudo`. The [laptop commands](#trying-it-again-on-your-laptop) apply the same restrictions, so the failure shows up there too.
+- **Check:** Look for the `Operation not permitted` line in the Log panel and the program it names. Search the Dockerfile or **Start command** for `setcap` and `sudo`. The [laptop commands](#trying-it-again-on-your-laptop) apply the same restrictions, so the failure shows up there too.
 - **Fix:** Remove `sudo` from the start command, drop the capability from the program with `setcap -r` in the Dockerfile, or use another image that does not need it. The application needs no extra privilege to listen on the port from `PORT`. Then deploy again.
 
 #### `runtime_port_conflict`
@@ -197,7 +197,7 @@ The codes in this section only appear if your project sets a release command, th
 
 - **What you see:** "Aplikasi merespons pengecekan dari Sakala dengan error server (status 500 ke atas)." (the application answered Sakala's check with a server error, status 500 or above)
 - **Cause:** `/` kept answering 5xx until the deadline. Usually that page calls a database or another service that fails.
-- **Check:** Run `curl -i http://127.0.0.1:3000/` on your laptop, then read the error in the Logs panel. A status under 500, including 404, already passes.
+- **Check:** Run `curl -i http://127.0.0.1:3000/` on your laptop, then read the error in the Log panel. A status under 500, including 404, already passes.
 - **Fix:** Fix the error, or make `/` independent of other services, then deploy again.
 
 #### `runtime_app_host_blocked`
@@ -220,7 +220,7 @@ The codes in this section only appear if your project sets a release command, th
 
 - **What you see:** "Build atau start aplikasi melewati batas waktu yang ditetapkan Sakala." (the build or start passed the time limit Sakala set)
 - **Cause:** The pilot defaults are 10 minutes for the build, 2 minutes from start until it answers, and 15 minutes overall. These limits cannot be changed from a project.
-- **Check:** Look for the slow stage in the Logs panel, then measure with `time docker build --no-cache -t coba-sakala .` on your laptop. Your laptop can be faster than the server, because CPU on Sakala is limited.
+- **Check:** Look for the slow stage in the Log panel, then measure with `time docker build --no-cache -t coba-sakala .` on your laptop. Your laptop can be faster than the server, because CPU on Sakala is limited.
 - **Fix:** Cut dependencies and build steps, or speed up the application's start, then deploy again.
 
 #### `runtime_app_out_of_memory`
@@ -267,12 +267,12 @@ A deployment waiting for a server has no deadline, so it can sit at **Deployment
 
 Any code not listed on this page falls into the `unknown` category, with the summary "Deployment gagal karena terjadi kesalahan yang belum dikenali." (the deployment failed because of an error not recognised yet). Sakala does not know whether the cause is in your application or on the server.
 
-1. Read the Logs panel, because the answer may be there.
+1. Read the Log panel, because the answer may be there.
 2. Deploy again once. The result is not guaranteed.
 3. If it fails again, note the failure code, the project name, the time, and the relevant log lines, without secret values.
-4. Tell us through the **Kirim Masukan** (send feedback) menu in the Console, or open an [issue on `sakala-api`](https://github.com/gmedia/sakala-api/issues). Issues are public, so check the contents again.
+4. Tell us through the **Kirim masukan** (send feedback) menu in the Console, or open an [issue on `sakala-api`](https://github.com/gmedia/sakala-api/issues). Issues are public, so check the contents again.
 
-The **Kirim Masukan** form in the Console, and the **Kirim masukan** link on a finished deployment page, help the team improve Sakala. The form is not a support channel, so you may not get a reply. Do not write secrets there. There is no promised response time or official support, because Sakala is still in development.
+The **Kirim masukan** form in the Console, and the **Kirim masukan** link on a finished deployment page, help the team improve Sakala. The form is not a support channel, so you may not get a reply. Do not write secrets there. There is no promised response time or official support, because Sakala is still in development.
 
 ## Confirm it has recovered
 

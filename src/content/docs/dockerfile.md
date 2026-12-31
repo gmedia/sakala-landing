@@ -18,7 +18,7 @@ Di akhir panduan ini repository-mu punya Dockerfile yang berjalan di laptop dan 
 
 Panduan ini untuk kamu yang punya aplikasi web kecil dan ingin mengatur sendiri cara membangunnya. Kamu tidak perlu sudah mahir Docker. Kalau repository-mu tidak punya Dockerfile, Sakala memakai Railpack, yaitu alat yang menyusun cara build secara otomatis, jadi Dockerfile tidak wajib.
 
-Kalau ada berkas bernama persis `Dockerfile` di root repository, atau di Root Directory project, Sakala selalu memakainya. Tidak ada pilihan lain yang menimpanya.
+Kalau ada berkas bernama persis `Dockerfile` di root repository, atau di Root directory project, Sakala selalu memakainya. Tidak ada pilihan lain yang menimpanya.
 
 ## Yang perlu disiapkan
 
@@ -97,7 +97,7 @@ Sebelum mengalihkan trafik ke versi baru, Sakala mengirim permintaan HTTP ke `/`
 2. Kalau kolom itu kosong, dan stage terakhir Dockerfile-mu menulis tepat satu port lewat `EXPOSE`, misalnya `EXPOSE 80`, port itulah yang dipakai. Kalau stage terakhir tidak menulis `EXPOSE` sama sekali, Sakala memakai port dari base image-nya, jadi `FROM nginx:alpine` saja sudah berarti port 80.
 3. Selain itu, 3000.
 
-Sakala membaca `EXPOSE` saat mendeteksi stack proyek, yaitu saat proyek dibuat, saat Root Directory diganti, dan saat kamu menekan **Deteksi ulang**. Port dari base image hanya dibaca untuk image di registry publik yang umum (Docker Hub, GitHub, Quay, Amazon ECR Public, Microsoft, dan GitLab), dan hanya kalau stage terakhir tidak menulis `EXPOSE` sendiri. Nilai dari `ARG` atau `ENV` yang diisi di Dockerfile ikut terbaca. Dua port atau lebih, misalnya `EXPOSE 80 443`, membuat Sakala tetap memakai 3000, jadi isi kolom **Port**. Halaman proyek menampilkan port yang akan dipakai, dan perubahan di **Pengaturan** berlaku mulai deployment berikutnya.
+Sakala membaca `EXPOSE` saat mendeteksi stack proyek, yaitu saat proyek dibuat, saat Root directory diganti, dan saat kamu menekan **Deteksi ulang**. Port dari base image hanya dibaca untuk image di registry publik yang umum (Docker Hub, GitHub, Quay, Amazon ECR Public, Microsoft, dan GitLab), dan hanya kalau stage terakhir tidak menulis `EXPOSE` sendiri. Nilai dari `ARG` atau `ENV` yang diisi di Dockerfile ikut terbaca. Dua port atau lebih, misalnya `EXPOSE 80 443`, membuat Sakala tetap memakai 3000, jadi isi kolom **Port**. Halaman proyek menampilkan port yang akan dipakai, dan perubahan di **Pengaturan** berlaku mulai deployment berikutnya.
 
 Untuk kode yang kamu tulis sendiri, baca `PORT` dan jangan menulis angkanya secara tetap. Untuk image yang port-nya sudah tetap, seperti `nginx` di port 80, biasanya tidak perlu apa-apa. Kalau ternyata belum terbaca, tulis `EXPOSE` dengan port itu atau isi kolom **Port**.
 
