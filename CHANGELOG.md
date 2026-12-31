@@ -19,6 +19,13 @@ versinya di file ini.
 
 ## [Unreleased]
 
+### Fixed
+
+- Panduan monorepo mengikuti label dan langkah Console sekarang: **Buat dan
+  deploy**, **Simpan sebagai secret**, letak Root directory dan Release command,
+  dan baris push yang dilewati. Nama lama seperti Auto Detect, Logs, dan Kirim
+  Masukan juga diganti di panduan lain.
+
 ### Added
 
 - Panduan Bucket Terkelola (id dan en): menyalin isi bucket ke komputer atau ke

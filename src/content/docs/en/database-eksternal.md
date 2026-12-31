@@ -162,7 +162,7 @@ unset DATABASE_URL
 
 ## If the connection fails
 
-Look for the message in the **Logs** panel on the deployment detail page. The messages below came from trials with the `pg` library, except the timeout, certificate, and `too many connections` rows, which have not been tried. Other libraries word them slightly differently.
+Look for the message in the **Log** panel on the deployment detail page. The messages below came from trials with the `pg` library, except the timeout, certificate, and `too many connections` rows, which have not been tried. Other libraries word them slightly differently.
 
 | Message in the log                            | What it means                                  | What to do                                                                          |
 | --------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------- |
