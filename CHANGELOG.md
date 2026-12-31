@@ -26,6 +26,11 @@ versinya di file ini.
   dan baris push yang dilewati. Nama lama seperti Auto Detect, Logs, dan Kirim
   Masukan juga diganti di panduan lain.
 
+### Added
+
+- Panduan Bucket Terkelola (id dan en): menyalin isi bucket ke komputer atau ke
+  penyedia S3 lain dengan rclone, memeriksa hasilnya, dan menyalinnya kembali.
+
 ## [0.3.23] - 2026-12-29
 
 ### Changed
